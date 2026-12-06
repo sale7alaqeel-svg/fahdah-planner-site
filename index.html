@@ -107,13 +107,14 @@ html.anim .rv{visibility:hidden}
 .hero .lead{font-size:18px;margin-top:18px;color:#D8BBA6}
 .place{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:15px;color:#D8BBA6}
 .place svg{width:18px;height:18px;color:var(--gold)}
-.links{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:12px;max-width:470px}
+.links{list-style:none;margin:30px 0 0;margin-inline-start:auto;padding:0;display:grid;gap:12px;width:100%;max-width:440px}
 .lk{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;min-height:62px;padding:10px 18px;border-radius:18px;text-decoration:none;border:1px solid rgba(201,163,106,.42);background:rgba(255,255,255,.035);transition:transform .45s var(--ease),background .45s,border-color .45s}
 .lk .ic{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(201,163,106,.15);color:var(--cream)}
 .lk .ic svg{width:20px;height:20px}
+.lk>span:not(.ic){flex:1;text-align:center;padding-inline-end:22px}
 .lk b{font-weight:500;font-size:17px;display:block;line-height:1.3}
-.lk small{display:block;font-size:13px;color:#C7A894;direction:ltr;text-align:right}
-.lk .ar{margin-inline-start:auto;opacity:.7;width:18px;height:18px;transition:transform .45s var(--ease)}
+.lk small{display:block;font-size:13px;color:#C7A894;direction:ltr;text-align:center}
+.lk .ar{flex:none;opacity:.7;width:18px;height:18px;transition:transform .45s var(--ease)}
 .lk.main{background:linear-gradient(135deg,#F1DDC4,#C9A36A);color:var(--wine3);border-color:transparent;box-shadow:0 16px 40px -18px rgba(201,163,106,.7)}
 .lk.main .ic{background:rgba(57,0,15,.12);color:var(--wine)}
 .lk.main small{color:#5B2A2A}
@@ -139,7 +140,7 @@ html.anim .rv{visibility:hidden}
 .name .en b{font-weight:700;font-size:1.14em}
 @keyframes shiny{to{background-position:-150% 0}}
 .name .rule{display:block;width:120px;height:1px;margin:12px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-.name .ar2{display:block;margin-top:10px;font:500 15px var(--serif);color:#C7A894}
+.name .ar2{display:block;margin:0 0 8px;font:600 clamp(28px,3.4vw,40px)/1.3 var(--serif);background:linear-gradient(100deg,#C9A36A 0%,#C9A36A 38%,#FFF6E8 50%,#C9A36A 62%,#C9A36A 100%);background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shiny 5s linear 2.6s infinite}
 .cue{position:absolute;bottom:calc(20px + var(--sab));inset-inline:0;margin:auto;width:max-content;font-size:13px;color:#C7A894;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:6px}
 .cue span{width:1px;height:30px;background:linear-gradient(var(--gold),transparent);transform-origin:top;animation:cue 2.4s ease-in-out infinite}
 @keyframes cue{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
@@ -151,14 +152,15 @@ html.anim .rv{visibility:hidden}
   .hero .lead{margin-inline:auto}.links{margin-inline:auto}.place{justify-content:center}
   .cue{display:none}}
 
-/* ribbon */
-.ribbon{background:var(--wine3);color:var(--gold);border-block:1px solid rgba(201,163,106,.28);overflow:hidden;padding:16px 0}
-.track{display:flex;width:max-content;animation:marq 48s linear infinite}
-.track span{display:flex;align-items:center;gap:28px;padding-inline-end:28px;white-space:nowrap;font:500 19px var(--serif)}
-.track em{font:600 15px var(--latin);letter-spacing:.3em;font-style:normal;direction:ltr}
-.track i{width:6px;height:6px;transform:rotate(45deg);border:1px solid currentColor;flex:none}
-@keyframes marq{to{transform:translateX(33.3333%)}}
-@media(hover:hover){.ribbon:hover .track{animation-play-state:paused}}
+/* satin gift ribbon */
+.ribbon{position:relative;z-index:2;height:24px;background:
+  repeating-linear-gradient(100deg,rgba(255,248,232,0) 0 90px,rgba(255,248,232,.16) 140px,rgba(255,248,232,0) 200px 260px),
+  linear-gradient(180deg,#B8925A 0%,#DDBF8A 30%,#E9D2A6 50%,#D6B57E 70%,#A9824C 100%);
+  box-shadow:0 6px 14px -8px rgba(40,0,10,.55)}
+.ribbon::before{content:"";position:absolute;inset:4px 0;border-block:1px dashed rgba(255,246,228,.38)}
+.ribbon .bow{position:absolute;left:50%;top:50%;width:92px;height:56px;transform:translate(-50%,-50%);filter:drop-shadow(0 4px 6px rgba(40,0,10,.35))}
+.ribbon::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,250,240,.4) 50%,transparent 60%);background-size:250% 100%;background-position:130% 0;animation:satin 10s ease-in-out 2s infinite;pointer-events:none}
+@keyframes satin{0%{background-position:130% 0}40%,100%{background-position:-130% 0}}
 
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
@@ -170,6 +172,8 @@ html:not(.anim) .stepsw .ln{transform:none}
 .steps{display:grid;gap:14px;margin:0;padding:0;list-style:none}
 .steps li{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;padding:18px 20px;border:1px solid var(--line);border-radius:20px;background:var(--paper)}
 .steps .d{position:relative;z-index:1;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);background:var(--paper);color:var(--goldD);font:600 16px var(--serif)}
+.steps li>div{text-align:center;align-self:center;padding-inline-end:40px}
+@media(max-width:600px){.steps li>div{padding-inline-end:6px}}
 .steps h3{font-size:20px}.steps p{margin:4px 0 0;color:var(--mute);font-size:16px}
 @media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}}
 
@@ -253,7 +257,8 @@ html:not(.anim) .stepsw .ln{transform:none}
 @media(hover:hover){.soc a:hover{background:rgba(235,211,188,.1);transform:translateY(-2px)}}
 .soc svg{width:20px;height:20px}
 .foot p{margin:4px 0}
-.foot .sm{font-size:13px;opacity:.8;margin-top:18px}
+.foot .cr{margin-top:18px}
+.foot .sm{font-size:13px;opacity:.8;margin-top:4px}
 
 .fab{position:fixed;bottom:calc(18px + var(--sab));left:calc(18px + var(--sal));z-index:30;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#F1DDC4,#C9A36A);color:var(--wine3);box-shadow:0 12px 28px -8px rgba(0,0,0,.5);opacity:0;transform:translateY(18px) scale(.9);pointer-events:none;transition:opacity .5s var(--ease),transform .5s var(--ease)}
 .fab.on{opacity:1;transform:none;pointer-events:auto}
@@ -307,9 +312,8 @@ html:not(.anim) .stepsw .ln{transform:none}
   <canvas id="dust" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="copy">
-      <p class="kicker">للحفلات والمناسبات النسائية</p>
       <h1 id="h1"><span class="w">نرتّب</span> <span class="w">تفاصيل</span> <span class="w gl">مناسبتكِ</span><br><span class="w">لتعيشي</span> <span class="w">فرحتها</span></h1>
-      <p class="lead">من طاولة الضيافة إلى آخر وردة، نجهّز مناسبتكِ كاملة في بيتكِ أو استراحتكِ أو شاليهكِ، بذوقٍ راقٍ وترتيبٍ يليق بضيوفكِ.</p>
+      <p class="lead">من طاولة الضيافة إلى آخر وردة، تحرص فهدة بلانر على تجهيز كافة تفاصيل مناسبتكِ، بإتقانٍ وجمالٍ يليقُ بكِ.</p>
       <span class="place"><svg><use href="#i-pin"/></svg>بريدة، ونغطي محافظات القصيم</span>
       <ul class="links" id="links">
         <li><a class="lk main" href="https://wa.me/966531307477?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AA%D9%86%D8%B3%D9%8A%D9%82%20%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A9" target="_blank" rel="noopener"><span class="ic"><svg><use href="#i-wa"/></svg></span><span><b>احجزي عبر واتساب</b><small>053 130 7477</small></span><svg class="ar"><use href="#i-ar"/></svg></a></li>
@@ -328,26 +332,26 @@ html:not(.anim) .stepsw .ln{transform:none}
         </svg>
         <div class="emb"><img src="assets/emblem.webp" alt="" width="520" height="653"></div>
       </div>
-      <p class="name"><span class="en" lang="en"><b>F</b>AHDAH <b>P</b>LANNER</span><span class="rule"></span><span class="ar2">فهدة بلانر</span></p>
+      <p class="name"><span class="ar2">فهدة بلانر</span><span class="en" lang="en"><b>F</b>AHDAH <b>P</b>LANNER</span></p>
     </div>
   </div>
   <a class="cue" href="#about">اكتشفي أكثر<span></span></a>
 </section>
 
-<div class="ribbon" aria-hidden="true"><div class="track" id="track"></div></div>
+<div class="ribbon" aria-hidden="true"><svg class="bow" viewBox="0 0 92 56"><defs><linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EED9B0"/><stop offset=".55" stop-color="#D3B07A"/><stop offset="1" stop-color="#A47C46"/></linearGradient></defs><path fill="url(#bg1)" d="M46 28C38 14 22 4 10 8 2 11 2 24 8 31c6 7 22 6 38-3Z"/><path fill="url(#bg1)" d="M46 28c8-14 24-24 36-20 8 3 8 16 2 23-6 7-22 6-38-3Z"/><path fill="none" stroke="rgba(120,85,40,.45)" stroke-width="1" d="M44 27C34 18 22 12 13 14M48 27c10-9 22-15 31-13"/><path fill="url(#bg1)" d="M41 30 32 52l7-2 4 5 4-24ZM51 30l9 22-7-2-4 5-4-24Z"/><rect x="39" y="21" width="14" height="14" rx="4" fill="url(#bg1)" stroke="rgba(120,85,40,.5)" stroke-width="1"/></svg></div>
 
 <section class="band" id="about">
   <div class="wrap about">
     <div>
       <div class="orn rv"><i></i></div>
-      <p class="stmt" id="stmt">أنتِ تحتفلين ونحن نرتّب. نخطط لمناسبتكِ ونوفّر كل تجهيزاتها، ونرتّبها في مكانها قبل وصول ضيوفكِ، ليبقى لكِ الوقت والراحة وفرحة اللحظة.</p>
+      <p class="stmt" id="stmt">تزدان فرحة المناسبة ببالٍ هادئ، واستمتاعٍ باللحظة. نؤمن في فهدة بلانر أنكِ أولى الحضور بالاستمتاع بمناسبتكِ الغالية، لذا: نخطط، ونرتّب، ونجهّز كافة احتياجاتها لتكتمل لحظتكِ بكل حب.</p>
     </div>
     <div class="stepsw" id="steps">
       <span class="ln" aria-hidden="true"></span>
       <ol class="steps">
-        <li class="rv"><span class="d">١</span><div><h3>تواصلين معنا</h3><p>عبر واتساب، وتخبريننا بنوع المناسبة وتاريخها ومكانها.</p></div></li>
-        <li class="rv"><span class="d">٢</span><div><h3>نتفق على التنسيق</h3><p>نختار معكِ الطاولات والورد والضيافة بما يناسب ذوقكِ وعدد ضيوفكِ.</p></div></li>
-        <li class="rv"><span class="d">٣</span><div><h3>نجهّز كل شيء</h3><p>نصل قبل المناسبة ونرتّب التفاصيل كاملة، ثم نتولى الترتيب بعدها.</p></div></li>
+        <li class="rv"><span class="d">١</span><div><h3>حيّاكِ معنا</h3><p>عبر الواتساب، زوّدينا بنوع المناسبة، وتاريخها ومكانها، وخلّي الباقي علينا.</p></div></li>
+        <li class="rv"><span class="d">٢</span><div><h3>نتفق على التنسيق</h3><p>نختار معكِ الورد، وطاولات الخدمة، والضيافة بما يتناسب مع ذوقكِ وعدد ضيوفكِ.</p></div></li>
+        <li class="rv"><span class="d">٣</span><div><h3>نجهّز كل شيء</h3><p>نصل قبل بدء مناسبتكِ، نرتّبها، ونتأكد أن كل شيء في مكانه الصحيح، وأنها جاهزة تمامًا لكِ ولضيوفكِ.</p></div></li>
       </ol>
     </div>
   </div>
@@ -428,10 +432,9 @@ html:not(.anim) .stepsw .ln{transform:none}
     <a href="https://www.snapchat.com/add/fahdah.planner" target="_blank" rel="noopener" aria-label="سناب شات"><svg><use href="#i-sc"/></svg></a>
     <a href="https://www.instagram.com/fahdah.planner" target="_blank" rel="noopener" aria-label="إنستقرام"><svg><use href="#i-ig"/></svg></a>
   </nav>
-  <p>مؤسسة فهدة بلانر للحفلات والمناسبات</p>
-  <p>بريدة، منطقة القصيم · واتساب الأعمال <span dir="ltr">053 130 7477</span></p>
   <p>الوظائف: <a class="jl" href="mailto:info@fahdahplanner.sa" dir="ltr">info@fahdahplanner.sa</a></p>
-  <p class="sm">سجل تجاري <span dir="ltr">7055584366</span> · fahdahplanner.sa · © ٢٠٢٦</p>
+  <p class="cr">جميع الحقوق محفوظة لمؤسسة فهدة بلانر للحفلات والمناسبات <span dir="ltr">2026</span></p>
+  <p class="sm">السجل التجاري: <span dir="ltr">7055584366</span></p>
 </footer>
 
 <a class="fab" id="fab" href="https://wa.me/966531307477" target="_blank" rel="noopener" aria-label="تواصلي معنا عبر واتساب"><svg><use href="#i-wa"/></svg></a>
@@ -469,7 +472,6 @@ $('#ven').innerHTML=[['v-home','المنازل'],['v-tent','الاستراحات
 const gal=['طاولة الضيافة','ركن القهوة','تنسيق الورد','ستاند الترحيب','صواني الحلا والشوكلت','استقبال المولود'];
 const g=$('#gal');
 g.innerHTML=gal.map(t=>`<figure class="ph rv"><div class="pic"><img src="assets/emblem.webp" alt="" loading="lazy" width="520" height="653"><span class="soon">الصورة قريبًا</span></div><figcaption>${t}</figcaption></figure>`).join('');
-$('#track').innerHTML='<span><b>فهدة بلانر</b><i></i><em>FAHDAH PLANNER</em><i></i>تنسيق الحفلات والمناسبات<i></i>بريدة · القصيم<i></i></span>'.repeat(6);
 /* split the statement into words, never letters: Arabic letters join */
 const st=$('#stmt');st.innerHTML=st.textContent.trim().split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(' ');
 
@@ -501,7 +503,6 @@ if(window.gsap&&window.ScrollTrigger&&!reduced){
   gsap.timeline({delay:1.75,defaults:{ease:E}})
     .from('#mark .frame',{autoAlpha:0,scale:.94,duration:1.2})
     .from('#mark .name',{autoAlpha:0,y:14,duration:.9},'-=.7')
-    .from('.kicker',{autoAlpha:0,y:16,duration:.7},'<-.2')
     .from('#h1 .w',{autoAlpha:0,y:26,filter:'blur(10px)',duration:.9,stagger:.09,clearProps:'filter'},'-=.5')
     .from('.copy .lead,.copy .place',{autoAlpha:0,y:18,duration:.8,stagger:.1},'-=.55')
     .from('#links li',{autoAlpha:0,y:20,duration:.7,stagger:.08},'-=.5');
