@@ -232,7 +232,7 @@ input[dir=ltr]{text-align:right}
 <script>
 /* رابط سكربت Google Apps الذي يستقبل الطلبات ويرسلها إلى info@fahdahplanner.sa.
    إذا كان فارغًا يفتح الزر بريد المتقدّم برسالة جاهزة بدل الإرسال المباشر. */
-const ENDPOINT='';
+const ENDPOINT='https://script.google.com/macros/s/AKfycbyyWjzrjzuyqARPLOeGN5-42L3O702pqTRxmJU9Rg21RzlAd1blOKR1GtwfPZjpzeOm/exec';
 const TO='info@fahdahplanner.sa', MAX=5*1024*1024;
 const $=s=>document.querySelector(s), f=$('#form');
 const show=(el,on,input)=>{el.classList.toggle('on',on);if(input){input.required=on;if(!on)input.value=''}};
