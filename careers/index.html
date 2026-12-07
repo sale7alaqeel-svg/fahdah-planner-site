@@ -118,13 +118,12 @@ input[dir=ltr]{text-align:right}
 
 <main>
   <section class="intro">
-    <p class="kicker">قدّم الآن</p>
-    <h1>قدّم على <b>وظيفة</b></h1>
-    <p>نبحث عن أشخاص يحبّون التفاصيل ويتقنون الضيافة، ليشاركونا صناعة لحظات فرح لا تُنسى في مناسبات القصيم.</p>
+    <h1>حيّاك في <b>فهدة</b></h1>
+    <p>نبحث عمّن يشاركنا الشغف بالجمال، والإتقان في العمل، وسعة الخاطر في التعامل.</p>
     <ul class="facts">
-      <li>املأ النموذج وأرفق سيرتك الذاتية بصيغة PDF.</li>
-      <li>يصل طلبك مباشرة إلى فريق فهدة بلانر.</li>
-      <li>نتواصل معك حين يتوفر شاغر للوظيفة التي اخترتها.</li>
+      <li>عرّفنا بنفسك، وبالشيء اللي تتقنه وتحبّه.</li>
+      <li>يحظى طلبك باهتمام فريق فهدة بلانر.</li>
+      <li>نتطلّع للتواصل معك متى ما تهيّأت فرصة تناسب مهاراتك.</li>
     </ul>
   </section>
 
@@ -151,15 +150,24 @@ input[dir=ltr]{text-align:right}
           <label class="f reveal" id="jobOtherW"><span class="lab">المسمى الوظيفي الذي ترغب به <i>*</i></span><input type="text" name="jobOther" id="jobOther" placeholder="اكتب المسمى الوظيفي"></label>
         </div>
 
-        <fieldset class="f full" style="border:0;margin:0;padding:0">
+        <fieldset class="f" style="border:0;margin:0;padding:0">
           <legend class="lab" style="margin-bottom:8px">هل أنت سعودي الجنسية؟ <i>*</i></legend>
           <div class="chips">
             <label class="chip"><input type="radio" name="saudi" value="نعم" required><span>نعم، سعودي</span></label>
             <label class="chip"><input type="radio" name="saudi" value="لا"><span>لا</span></label>
           </div>
           <label class="f reveal" id="natW" style="margin-top:10px"><span class="lab">الجنسية <i>*</i></span><input type="text" name="nationality" id="nat" placeholder="اكتب جنسيتك"></label>
-          <p class="note"><svg><use href="#i-info"/></svg>الأولوية للسعودي الأكفأ، وإذا لم يتوفر فالأجنبي الأكفأ.</p>
         </fieldset>
+
+        <fieldset class="f" style="border:0;margin:0;padding:0">
+          <legend class="lab" style="margin-bottom:8px">الجنس <i>*</i></legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="gender" value="رجل" required><span>رجل</span></label>
+            <label class="chip"><input type="radio" name="gender" value="امرأة"><span>امرأة</span></label>
+          </div>
+          <p class="hint" style="margin:6px 0 0">طُلبت هذه المعلومة مراعاةً لطبيعة بعض المهام والمناسبات.</p>
+        </fieldset>
+        <p class="note f full" style="margin-top:-6px"><svg><use href="#i-info"/></svg>للكفاءات السعودية أولويتنا، ونُرحِّب بالخبرات المتميزة من مختلف الجنسيات عند الحاجة.</p>
 
         <fieldset class="f full" style="border:0;margin:0;padding:0">
           <legend class="lab" style="margin-bottom:8px">سنوات الخبرة <i>*</i></legend>
@@ -193,10 +201,10 @@ input[dir=ltr]{text-align:right}
 
         <div class="f full">
           <span class="lab">السيرة الذاتية (PDF حتى 5 ميجابايت) <i>*</i></span>
-          <label class="drop" id="drop"><svg><use href="#i-clip"/></svg><span id="dropT">اضغط لإرفاق السيرة الذاتية أو اسحبها هنا</span><input type="file" name="cv" id="cv" accept="application/pdf,.pdf" required></label>
+          <label class="drop" id="drop"><svg><use href="#i-clip"/></svg><span id="dropT">أرفق سيرتك الذاتية هنا، ولا تنسَ تخلّي كل ملفاتك في ملف PDF واحد</span><input type="file" name="cv" id="cv" accept="application/pdf,.pdf" required></label>
         </div>
 
-        <label class="agree f full"><input type="checkbox" name="agree" id="agree" required><span>أوافق على معالجة بياناتي لغرض التوظيف وفق نظام حماية البيانات الشخصية، وأعلم أن تقدّمي بمثابة تقديم أولي، ويتم التواصل معي حين توفر شاغر للوظيفة المختارة.</span></label>
+        <label class="agree f full"><input type="checkbox" name="agree" id="agree" required><span>أوافق أنا المتقدِّم على معالجة بياناتي الشخصية والوظيفية لأغراض طلب الانضمام إلى فهدة بلانر، وأُقرّ بأن تقديم الطلب يُعدّ إبداءً أوليًّا للرغبة في الانضمام، ولا يترتب عليه التزام بالتوظيف أو وعد بالقبول، على أن يكون تقديمي حسب الفرص والشواغر الوظيفية المتاحة.</span></label>
 
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 
@@ -213,7 +221,7 @@ input[dir=ltr]{text-align:right}
     <div class="done" id="done" role="status">
       <img src="../assets/emblem.webp" alt="" width="84" height="105">
       <h2>وصلنا طلبك، شكرًا لك</h2>
-      <p>تقدّمك مسجّل لدينا كتقديم أولي، وسنتواصل معك حين يتوفر شاغر للوظيفة التي اخترتها.</p>
+      <p>يحظى طلبك باهتمام فريق فهدة بلانر، ونتطلّع للتواصل معك متى ما تهيّأت فرصة تناسب مهاراتك.</p>
       <a class="btn" href="../">العودة للرئيسية</a>
     </div>
   </section>
@@ -234,7 +242,7 @@ $('#langOtherC').addEventListener('change',e=>show($('#langOtherW'),e.target.che
 const drop=$('#drop'),cv=$('#cv');
 ['dragenter','dragover'].forEach(t=>drop.addEventListener(t,()=>drop.classList.add('over')));
 ['dragleave','drop'].forEach(t=>drop.addEventListener(t,()=>drop.classList.remove('over')));
-cv.addEventListener('change',()=>{const x=cv.files[0];drop.classList.toggle('has',!!x);$('#dropT').textContent=x?x.name:'اضغط لإرفاق السيرة الذاتية أو اسحبها هنا'});
+cv.addEventListener('change',()=>{const x=cv.files[0];drop.classList.toggle('has',!!x);$('#dropT').textContent=x?x.name:'أرفق سيرتك الذاتية هنا، ولا تنسَ تخلّي كل ملفاتك في ملف PDF واحد'});
 
 function check(){
   const v=n=>(f[n].value||'').trim();
@@ -245,6 +253,7 @@ function check(){
   if(!f.job.value)return 'اختر الوظيفة.';
   if(f.job.value==='تقديم عام'&&!v('jobOther'))return 'اكتب المسمى الوظيفي الذي ترغب به.';
   if(!f.saudi.value)return 'حدّد إن كنت سعودي الجنسية.';
+  if(!f.gender.value)return 'حدّد الجنس.';
   if(f.saudi.value==='لا'&&!v('nationality'))return 'اكتب جنسيتك.';
   if(!f.exp.value)return 'اختر سنوات الخبرة.';
   if(!f.querySelector('input[name=langs]:checked'))return 'اختر لغة واحدة على الأقل.';
@@ -262,7 +271,7 @@ function data(){
   const langs=[...f.querySelectorAll('input[name=langs]:checked')].map(c=>c.value==='أخرى'?v('langOther'):c.value);
   return {name:v('name'),phone:v('phone'),email:v('email'),city:v('city'),
     job:f.job.value==='تقديم عام'?'تقديم عام: '+v('jobOther'):f.job.value,
-    nationality:f.saudi.value==='نعم'?'سعودي':v('nationality'),
+    nationality:f.saudi.value==='نعم'?'سعودي':v('nationality'),gender:f.gender.value,
     experience:f.exp.value,languages:langs.join('، '),ai:f.ai.value};
 }
 const b64=file=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(file)});
@@ -273,7 +282,7 @@ f.addEventListener('submit',async e=>{
   if(f.website.value)return;
   const d=data(),btn=$('#send');
   if(!ENDPOINT){
-    const body=`الاسم: ${d.name}\nالجوال: ${d.phone}\nالبريد: ${d.email}\nالمدينة: ${d.city}\nالوظيفة: ${d.job}\nالجنسية: ${d.nationality}\nسنوات الخبرة: ${d.experience}\nاللغات: ${d.languages}\nالذكاء الاصطناعي: ${d.ai}\n\n(أرفقت سيرتي الذاتية مع هذه الرسالة)`;
+    const body=`الاسم: ${d.name}\nالجوال: ${d.phone}\nالبريد: ${d.email}\nالمدينة: ${d.city}\nالوظيفة: ${d.job}\nالجنسية: ${d.nationality}\nالجنس: ${d.gender}\nسنوات الخبرة: ${d.experience}\nاللغات: ${d.languages}\nالذكاء الاصطناعي: ${d.ai}\n\n(أرفقت سيرتي الذاتية مع هذه الرسالة)`;
     location.href=`mailto:${TO}?subject=${encodeURIComponent('طلب توظيف: '+d.job+' - '+d.name)}&body=${encodeURIComponent(body)}`;
     $('#status').textContent='فُتح بريدك برسالة جاهزة. أرفق ملف سيرتك الذاتية ثم اضغط إرسال.';
     return;
