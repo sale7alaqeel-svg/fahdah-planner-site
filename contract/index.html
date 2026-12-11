@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
-<title>عقد تأجير وتجهيز المناسبات | فهدة بلانر</title>
+<title>عقد تأجير معدات ومقتنيات ولوازم المناسبات والحفلات | فهدة بلانر</title>
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,10 +19,11 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-ar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6"/></symbol>
   <symbol id="i-clip" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="m20 11-8.5 8.5a5 5 0 0 1-7-7L13 4a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4L14.5 7"/></symbol>
-  <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></g></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4ZM13.5 6.5l4 4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
 </svg>
-<div class="prog" aria-hidden="true"><i id="prog"></i></div>
+<nav class="stepbar" id="stepbar" aria-hidden="true"><div class="in"><div class="segs"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div><div class="t"><b id="stepT">تفاصيل الحجز</b><span id="stepN">١ من ٤</span></div></div></nav>
 <header class="top">
   <a class="brand" href="/" aria-label="فهدة بلانر"><img src="/assets/emblem.webp" alt="" width="32" height="40"><span class="wm" role="img" aria-label="فهدة بلانر FAHDAH PLANNER"></span></a>
   <span class="tag" id="refTag"></span>
@@ -30,8 +31,8 @@
 
 <div class="wrap">
   <section class="hero rv">
-    <h1>عقد تأجير وتجهيز <b>المناسبات</b></h1>
-    <p>مؤسسة فهدة بلانر للحفلات والمناسبات</p>
+    <h1>عقد تأجير معدات ومقتنيات ولوازم <b>المناسبات والحفلات</b></h1>
+    <p class="sub">التابع لمؤسسة فهدة بلانر للحفلات والمناسبات</p>
     <div class="orn"><i></i></div>
     <ol class="steps" id="steps">
       <li class="on"><b>١</b><span>تفاصيل الحجز</span></li>
@@ -39,30 +40,40 @@
       <li><b>٣</b><span>البنود</span></li>
       <li><b>٤</b><span>التوقيع والإيصال</span></li>
     </ol>
+    <p class="restored" id="restored"></p>
   </section>
 
   <div id="load" class="bad card"><p>جارٍ تحميل العقد...</p></div>
   <div id="bad" class="bad card" hidden>
     <h2 style="justify-content:center" id="badT">الرابط غير صحيح</h2>
-    <p id="badP">لم نجد عقدًا بهذا الرابط. تأكد من كتابته كما وصلك. فضلًا تواصل مع فهدة بلانر عبر واتساب لإرسال الرابط من جديد.</p>
+    <p id="badP">لم نجد عقدًا بهذا الرابط. تأكد من كتابته كما وصلك، أو تواصل مع فهدة بلانر عبر واتساب لإرسال الرابط من جديد.</p>
     <div class="actions" style="justify-content:center"><a class="btn" href="https://wa.me/966531307477" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>تواصل عبر واتساب</a></div>
   </div>
 
   <form id="form" novalidate hidden>
     <section class="card rv" data-step="0">
       <h2><span class="n">١</span>تفاصيل الحجز</h2>
-      <dl class="sum" id="sum"></dl>
+      <div class="tk"><span class="ty" id="tkType"></span><div class="dt" id="tkDate"></div><div class="hj" id="tkHijri"></div><div class="tm" id="tkTime" hidden><svg width="16" height="16"><use href="#i-clock"/></svg><span></span></div></div>
+      <dl class="rows" id="rows"></dl>
+      <dl class="pay" id="pay"></dl>
       <p class="ref"><span>رقم العقد: <b id="refNo"></b></span><span>تفاصيل الحجز جزء لا يتجزأ من هذا العقد</span></p>
     </section>
 
     <section class="card rv" data-step="1">
       <h2><span class="n">٢</span>بيانات العميل</h2>
       <div class="grid">
-        <label class="f full"><span class="lab">الاسم الكامل (كما في الهوية) <i>*</i></span><input type="text" name="name" autocomplete="name" required></label>
-        <label class="f"><span class="lab">رقم الهوية أو الإقامة <i>*</i></span><input type="text" name="nid" dir="ltr" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="1XXXXXXXXX" required></label>
-        <label class="f"><span class="lab">تاريخ الميلاد <i>*</i></span><input type="date" name="dob" required></label>
-        <label class="f"><span class="lab">رقم الجوال <i>*</i></span><input type="tel" name="phone" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="05X XXX XXXX" required></label>
-        <label class="f"><span class="lab">البريد الإلكتروني <i>*</i></span><input type="email" name="email" dir="ltr" autocomplete="email" placeholder="name@example.com" required><span class="hint">تصلك عليه نسخة العقد الموقّع.</span></label>
+        <label class="f full" data-f="name"><span class="lab">الاسم الكامل (كما في الهوية) <i>*</i></span><input type="text" name="name" autocomplete="name" enterkeyhint="next" required></label>
+        <label class="f" data-f="nid"><span class="lab">رقم الهوية أو الإقامة <i>*</i></span><input type="text" name="nid" dir="ltr" inputmode="numeric" pattern="[0-9]*" maxlength="10" autocomplete="off" enterkeyhint="next" placeholder="1XXXXXXXXX" required></label>
+        <label class="f" data-f="phone"><span class="lab">رقم الجوال <i>*</i></span><input type="tel" name="phone" dir="ltr" inputmode="tel" autocomplete="tel-national" enterkeyhint="next" maxlength="14" placeholder="05X XXX XXXX" required></label>
+        <div class="f full" data-f="dob" role="group" aria-labelledby="dobL">
+          <span class="lab" id="dobL">تاريخ الميلاد <i>*</i></span>
+          <div class="dob">
+            <div class="seg" role="group" aria-label="نوع التقويم"><button type="button" data-cal="h" aria-pressed="true">هجري</button><button type="button" data-cal="g" aria-pressed="false">ميلادي</button></div>
+            <div class="tri"><select name="dobD" aria-label="اليوم"></select><select name="dobM" aria-label="الشهر"></select><select name="dobY" aria-label="السنة"></select></div>
+            <span class="hint" id="dobHint"></span>
+          </div>
+        </div>
+        <label class="f full" data-f="email"><span class="lab">البريد الإلكتروني <i>*</i></span><input type="email" name="email" dir="ltr" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="name@example.com" required><span class="hint">تصلك عليه نسخة العقد الموقّع.</span></label>
       </div>
     </section>
 
@@ -92,20 +103,23 @@
     <section class="card rv" data-step="3">
       <h2><span class="n">٤</span>التوقيع وإيصال الحوالة</h2>
       <div class="grid">
-        <div class="f full">
+        <div class="f full" data-f="sig">
           <span class="lab">توقيعك <i>*</i></span>
-          <div class="sig" id="sig"><canvas id="pad" aria-label="مساحة التوقيع"></canvas><span class="base"></span><span class="ph">وقّع هنا بإصبعك أو بالماوس</span></div>
-          <div class="sigbar"><span class="hint">وقّع داخل المساحة البيضاء</span><button type="button" class="link" id="clear">مسح التوقيع</button></div>
+          <div class="sig" id="sig" role="button" tabindex="0" aria-label="مساحة التوقيع"><canvas id="pad"></canvas><span class="base"></span><span class="ph" id="sigPh">وقّع هنا</span></div>
+          <div class="sigbar"><span class="hint" id="sigHint">وقّع داخل المساحة البيضاء</span><button type="button" class="link" id="clear" hidden>إعادة التوقيع</button></div>
         </div>
-        <div class="f full">
+        <div class="f full" data-f="receipt">
           <span class="lab">إيصال الحوالة البنكية <i>*</i></span>
-          <label class="drop" id="drop"><svg><use href="#i-clip"/></svg><span id="dropT">أرفق صورة الإيصال أو ملف PDF (حتى 5 ميجابايت)</span><input type="file" name="receipt" id="receipt" accept="image/*,application/pdf,.pdf" required></label>
+          <label class="drop" id="drop"><svg><use href="#i-clip"/></svg><span>أرفق صورة الإيصال أو ملف PDF<br><small style="color:var(--mute)">من الصور أو الملفات، حتى ٥ ميجابايت</small></span><input type="file" name="receipt" id="receipt" accept="image/*,application/pdf,.pdf"></label>
+          <div class="file" id="file"><span class="th" id="th"></span><span class="meta"><b id="fname"></b><span id="fsize"></span></span><button type="button" class="x" id="frm" aria-label="حذف المرفق">×</button></div>
         </div>
-        <label class="agree f full"><input type="checkbox" name="agree" id="agree" required><span><b style="color:var(--goldL)">الإقرار والموافقة: </b>أقرّ بصحة البيانات المقدمة مني، وبأهليتي النظامية للتعاقد، وباطلاعي على تفاصيل الحجز والشروط والأحكام وسياسة الإلغاء والاسترداد، وفهمي لها وموافقتي عليها، والتزامي بما يترتب على هذا العقد من حقوق والتزامات متبادلة.</span></label>
+        <div class="f full" data-f="agree">
+          <label class="agree"><input type="checkbox" name="agree" id="agree"><span><b style="color:var(--goldL)">الإقرار والموافقة: </b>أقرّ بصحة البيانات المقدمة مني، وبأهليتي النظامية للتعاقد، وباطلاعي على تفاصيل الحجز والشروط والأحكام وسياسة الإلغاء والاسترداد، وفهمي لها وموافقتي عليها، والتزامي بما يترتب على هذا العقد من حقوق والتزامات متبادلة.</span></label>
+        </div>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="f full">
           <p class="err" id="err" role="alert"></p>
-          <div class="actions"><button class="btn" type="submit" id="send">موافق، وتوقيع العقد<svg><use href="#i-ar"/></svg></button><span class="status" id="status" aria-live="polite"></span></div>
+          <div class="actions"><button class="btn" type="submit" id="send">موافق، وتوقيع العقد<svg><use href="#i-ar"/></svg></button></div>
         </div>
       </div>
     </section>
@@ -122,93 +136,257 @@
 </div>
 <p class="foot">جميع الحقوق محفوظة لمؤسسة فهدة بلانر للحفلات والمناسبات <span dir="ltr">2026</span> · السجل التجاري <span dir="ltr">7055584366</span></p>
 
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT">
+  <header><div><b id="sheetT">وقّع هنا</b><br><span>لمساحة أكبر يمكنك تدوير الجوال</span></div><button type="button" class="x" id="sheetX" aria-label="إغلاق">×</button></header>
+  <div class="board" id="board"><canvas id="bigPad"></canvas><span class="base"></span><span class="ph">وقّع بإصبعك داخل المساحة</span></div>
+  <footer><button type="button" class="btn ghost" id="bigClear">مسح</button><button type="button" class="btn" id="bigOk">اعتماد التوقيع</button></footer>
+</div>
+<div class="busy" id="busy" role="status" aria-live="polite"><div><img src="/assets/emblem.webp" alt=""><p>جارٍ توقيع العقد وإرساله</p><small>لا تغلق الصفحة، يستغرق ذلك ثوانٍ</small></div></div>
 <script>
 const ENDPOINT='https://script.google.com/macros/s/AKfycbyyWjzrjzuyqARPLOeGN5-42L3O702pqTRxmJU9Rg21RzlAd1blOKR1GtwfPZjpzeOm/exec';
-const $=s=>document.querySelector(s);
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-const watch=()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));
-const money=v=>v===''||v==null?'':Number(v).toLocaleString('ar-SA')+' ر.س';
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-
 const TERMS_VERSION='1.0 (2026-12-11)';
-let B=null;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+const watch=()=>$$('.rv:not(.in)').forEach(el=>io.observe(el));
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const AR=n=>Number(n).toLocaleString('ar-SA');
+const money=v=>v===''||v==null?'':AR(v)+' ر.س';
+const coarse=matchMedia('(pointer:coarse)').matches;
+const f=$('#form');
+let B=null,ID='';
+
+/* ---------- التواريخ ---------- */
+const HM=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+const GM=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+let fmtH=null;try{fmtH=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{year:'numeric',month:'numeric',day:'numeric',timeZone:'UTC'})}catch(_){}
+const hParts=d=>{const o={};fmtH.formatToParts(d).forEach(p=>{if(/year|month|day/.test(p.type))o[p.type]=parseInt(p.value,10)});return o};
+function h2g(y,m,d){if(!fmtH)return null;const t=Math.floor((Date.UTC(622,6,16)+((y-1)*354.367+(m-1)*29.53+(d-1))*864e5)/864e5)*864e5;
+  for(let i=0;i<=60;i++)for(const s of i?[i,-i]:[0]){const x=new Date(t+s*864e5),p=hParts(x);if(p.year===y&&p.month===m&&p.day===d)return x}return null}
+const iso=d=>d.toISOString().slice(0,10);
+const hijriOf=dateStr=>{try{return new Date(dateStr+'T12:00:00Z').toLocaleDateString('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}catch(_){return ''}};
+const tm=t=>{try{return new Date('2000-01-01T'+t).toLocaleTimeString('ar-SA',{hour:'numeric',minute:'2-digit'})}catch(_){return t}};
+
+/* ---------- عرض الحجز ---------- */
 function showBad(t,p){$('#load').hidden=true;$('#bad').hidden=false;if(t)$('#badT').textContent=t;if(p)$('#badP').textContent=p}
 function render(){
-  $('#load').hidden=true;$('#form').hidden=false;
+  $('#load').hidden=true;f.hidden=false;
   $('#refTag').textContent=B.ref;$('#refNo').textContent=B.ref;$('#doneRef').textContent=B.ref;
-  const rows=[['نوع المناسبة',B.type],['تاريخ المناسبة',B.date?new Date(B.date+'T12:00').toLocaleDateString('ar-SA-u-ca-gregory',{weekday:'long',year:'numeric',month:'long',day:'numeric'}):''],
-    ['مدة التأجير',B.from&&B.to?`من ${B.from} إلى ${B.to}`:''],['الموقع',[B.venue,B.city,B.area].filter(Boolean).join('، ')],
-    ['المقتنيات والخدمات',B.items,'full'],['قيمة الحجز الإجمالية',money(B.total),'money'],['الدفعة المطلوبة الآن',money(B.paid),'money'],
-    ['التأمين المالي المسترد',B.deposit?money(B.deposit):'لا يوجد'],['ملاحظات',B.notes,'full']];
-  $('#sum').innerHTML=rows.filter(r=>r[1]).map(([k,v,c])=>`<div class="${c||''}"><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
-  watch();requestAnimationFrame(()=>size());
+  $('#tkType').textContent=B.type||'مناسبة';
+  if(B.date){$('#tkDate').textContent=new Date(B.date+'T12:00').toLocaleDateString('ar-SA-u-ca-gregory',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+    const h=hijriOf(B.date);$('#tkHijri').textContent=h?'الموافق '+h:''}
+  if(B.from&&B.to){$('#tkTime').hidden=false;$('#tkTime span').textContent=`من ${tm(B.from)} إلى ${tm(B.to)}`}
+  const items=String(B.items||'').split(/\n+/).map(s=>s.trim()).filter(Boolean);
+  const rows=[['الموقع',[B.venue,B.city,B.area].filter(Boolean).join('، ')],
+    ['المقتنيات والخدمات',items.length?`<ul class="items">${items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:'','blk',1],
+    ['ملاحظات',B.notes,'blk']];
+  $('#rows').innerHTML=rows.filter(r=>r[1]).map(([k,v,c,raw])=>`<div class="${c||''}"><dt>${k}</dt><dd>${raw?v:esc(v)}</dd></div>`).join('');
+  $('#pay').innerHTML=`<div class="now"><dt>الدفعة المطلوبة الآن</dt><dd>${money(B.paid)}</dd></div><div><dt>قيمة الحجز الإجمالية</dt><dd>${money(B.total)}</dd></div><div><dt>التأمين المسترد</dt><dd>${B.deposit&&+B.deposit?money(B.deposit):'لا يوجد'}</dd></div>`;
+  watch();requestAnimationFrame(()=>{sizeInline();restore()});
 }
 (async()=>{
   /* الرابط المختصر: /contract/saleh_1 (تحوّله صفحة 404 إلى ?c=saleh_1 ثم نعيد عرضه مختصرًا) */
   const q=new URLSearchParams(location.search).get('c'),m=location.pathname.match(/^\/contract\/([A-Za-z0-9]+_\d+)\/?$/);
-  const id=String(q||(m&&m[1])||'').toLowerCase();
-  if(!/^[a-z0-9]{1,20}_\d{1,5}$/.test(id))return showBad();
-  try{history.replaceState(null,'','/contract/'+id)}catch(_){}
+  ID=String(q||(m&&m[1])||'').toLowerCase();
+  if(!/^[a-z0-9]{1,20}_\d{1,5}$/.test(ID))return showBad();
+  try{history.replaceState(null,'','/contract/'+ID)}catch(_){}
   let r=null;
-  try{r=await (await fetch(ENDPOINT+'?id='+encodeURIComponent(id),{cache:'no-store'})).json()}catch(_){}
+  for(let i=0;i<2&&!r;i++){try{r=await (await fetch(ENDPOINT+'?id='+encodeURIComponent(ID),{cache:'no-store'})).json()}catch(_){}}
   if(r&&r.status==='ok'&&r.booking&&r.booking.ref){B=r.booking;return render()}
-  if(r&&r.status==='signed')return showBad('تم توقيع هذا العقد','وصلت نسخة العقد الموقّع إلى بريدك الإلكتروني. لأي استفسار تواصل معنا عبر واتساب.');
+  if(r&&r.status==='signed'){clearDraft();return showBad('تم توقيع هذا العقد','وصلت نسخة العقد الموقّع إلى بريدك الإلكتروني. لأي استفسار تواصل معنا عبر واتساب.')}
   if(!r)return showBad('تعذّر تحميل العقد','تحقق من اتصالك بالإنترنت ثم أعد فتح الرابط.');
   showBad();
 })();
 watch();
-/* progress + steps */
-const secs=[...document.querySelectorAll('[data-step]')],stepsEl=[...document.querySelectorAll('#steps li')];
-addEventListener('scroll',()=>{const h=document.documentElement;$('#prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
-  let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.5)k=i});stepsEl.forEach((l,i)=>l.classList.toggle('on',i<=k))},{passive:true});
 
-/* signature pad */
-const pad=$('#pad'),ctx=pad.getContext('2d');let drawing=false,inked=false,last=null;
-function size(){const r=pad.getBoundingClientRect(),d=devicePixelRatio||1,old=inked?pad.toDataURL():null;pad.width=r.width*d;pad.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#2A0610';
-  if(old){const im=new Image();im.onload=()=>ctx.drawImage(im,0,0,r.width,r.height);im.src=old}}
-size();addEventListener('resize',()=>size());
-const pt=e=>{const r=pad.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top,p:e.pressure||.5}};
-pad.addEventListener('pointerdown',e=>{drawing=true;pad.setPointerCapture(e.pointerId);last=pt(e);ctx.beginPath();ctx.arc(last.x,last.y,1.2,0,7);ctx.fillStyle='#2A0610';ctx.fill()});
-pad.addEventListener('pointermove',e=>{if(!drawing)return;const p=pt(e);ctx.lineWidth=1.6+p.p*1.8;ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.quadraticCurveTo(last.x,last.y,(last.x+p.x)/2,(last.y+p.y)/2);ctx.lineTo(p.x,p.y);ctx.stroke();last=p;
-  if(!inked){inked=true;$('#sig').classList.add('has')}});
-['pointerup','pointercancel','pointerleave'].forEach(t=>pad.addEventListener(t,()=>drawing=false));
-$('#clear').onclick=()=>{ctx.clearRect(0,0,pad.width,pad.height);inked=false;$('#sig').classList.remove('has')};
-
-const rc=$('#receipt');rc.addEventListener('change',()=>{const x=rc.files[0];$('#drop').classList.toggle('has',!!x);$('#dropT').textContent=x?x.name:'أرفق صورة الإيصال أو ملف PDF (حتى 5 ميجابايت)'});
-const f=$('#form');
-function age(d){const b=new Date(d),n=new Date();let a=n.getFullYear()-b.getFullYear();if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate()))a--;return a}
-function check(){
-  const v=n=>(f[n].value||'').trim();
-  if(v('name').split(/\s+/).length<3)return 'اكتب اسمك الكامل كما في الهوية (ثلاثي على الأقل).';
-  if(!/^[12]\d{9}$/.test(v('nid')))return 'رقم الهوية أو الإقامة يتكون من 10 أرقام ويبدأ بـ 1 أو 2.';
-  if(!v('dob'))return 'اكتب تاريخ ميلادك.';
-  if(age(v('dob'))<18)return 'يشترط أن يكون عمر المتعاقد 18 سنة فأكثر.';
-  if(!/^(05\d{8}|\+?9665\d{8})$/.test(v('phone').replace(/[\s-]/g,'')))return 'اكتب رقم جوال صحيح بصيغة 05XXXXXXXX.';
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email')))return 'اكتب بريدًا إلكترونيًا صحيحًا.';
-  if(!inked)return 'فضلًا وقّع في مساحة التوقيع.';
-  const x=rc.files[0];if(!x)return 'أرفق إيصال الحوالة البنكية.';
-  if(!/^image\//.test(x.type)&&x.type!=='application/pdf'&&!/\.pdf$/i.test(x.name))return 'الإيصال يجب أن يكون صورة أو ملف PDF.';
-  if(x.size>5*1024*1024)return 'حجم الإيصال أكبر من 5 ميجابايت.';
-  if(!f.agree.checked)return 'يلزم الموافقة على الإقرار قبل توقيع العقد.';
-  return '';
+/* ---------- شريط الخطوات ---------- */
+const secs=$$('[data-step]'),segs=$$('#stepbar .segs b'),names=['تفاصيل الحجز','بياناتك','بنود العقد','التوقيع والإيصال'],ARN=['١','٢','٣','٤'];
+let ticking=false;
+function onScroll(){ticking=false;if(f.hidden)return;
+  const vh=innerHeight,mid=vh*.45;let cur=0;
+  secs.forEach((s,i)=>{const r=s.getBoundingClientRect();if(r.top<mid)cur=i;
+    const p=Math.min(1,Math.max(0,(mid-r.top)/Math.max(1,r.height)));segs[i].style.width=(p*100)+'%'});
+  $('#stepbar').classList.toggle('on',secs[0].getBoundingClientRect().top<70&&!$('#done').classList.contains('on'));
+  $('#stepT').textContent=names[cur];$('#stepN').textContent=ARN[cur]+' من ٤';
+  $$('#steps li').forEach((l,i)=>l.classList.toggle('on',i<=cur));
 }
-const b64=file=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(file)});
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+
+/* ---------- تاريخ الميلاد ---------- */
+let cal='h',calTouched=false;
+const nowY=new Date().getFullYear(),nowH=fmtH?hParts(new Date()).year:1448;
+const opt=(v,t,sel)=>`<option value="${v}"${sel?' selected':''}>${t}</option>`;
+function fillDob(keep){
+  const [d,mo,y]=['dobD','dobM','dobY'].map(n=>keep?f[n].value:'');
+  const months=cal==='h'?HM:GM,top=cal==='h'?nowH-17:nowY-17,bot=cal==='h'?nowH-95:nowY-92;
+  f.dobD.innerHTML=opt('','اليوم')+Array.from({length:cal==='h'?30:31},(_,i)=>opt(i+1,AR(i+1),+d===i+1)).join('');
+  f.dobM.innerHTML=opt('','الشهر')+months.map((n,i)=>opt(i+1,AR(i+1)+' · '+n,+mo===i+1)).join('');
+  let ys='';for(let k=top;k>=bot;k--)ys+=opt(k,AR(k)+(cal==='h'?' هـ':' م'),+y===k);
+  f.dobY.innerHTML=opt('','السنة')+ys;
+  $$('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cal===cal));
+  dobHint();
+}
+function dobDate(){
+  const d=+f.dobD.value,m=+f.dobM.value,y=+f.dobY.value;if(!d||!m||!y)return undefined;
+  if(cal==='h')return h2g(y,m,d);
+  const x=new Date(Date.UTC(y,m-1,d));return x.getUTCMonth()===m-1?x:null;
+}
+function dobHint(){
+  const x=dobDate(),h=$('#dobHint');
+  if(x===undefined){h.innerHTML=cal==='h'?'اختر تاريخ ميلادك كما في الهوية الوطنية.':'اختر تاريخ ميلادك كما في الإقامة أو الهوية.';return}
+  if(!x){h.innerHTML='هذا التاريخ غير صحيح، تأكد من اليوم والشهر.';return}
+  h.innerHTML=cal==='h'?'الموافق <b>'+x.toLocaleDateString('ar-SA-u-ca-gregory',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})+'</b>':'الموافق <b>'+hijriOf(iso(x))+'</b>';
+}
+function age(x){const n=new Date();let a=n.getFullYear()-x.getUTCFullYear();if(n<new Date(n.getFullYear(),x.getUTCMonth(),x.getUTCDate()))a--;return a}
+function dobText(){const x=dobDate();if(!x)return '';const d=+f.dobD.value,m=+f.dobM.value,y=+f.dobY.value;
+  return cal==='h'?`${d} ${HM[m-1]} ${y}هـ (الموافق ${iso(x)}م)`:`${iso(x)}م (الموافق ${hParts(x).day||''} ${HM[(hParts(x).month||1)-1]} ${hParts(x).year||''}هـ)`}
+function setCal(c,user){if(c===cal)return;
+  const x=dobDate();cal=c;if(user)calTouched=true;fillDob(false);
+  if(x){if(c==='h'&&fmtH){const p=hParts(x);f.dobD.value=p.day;f.dobM.value=p.month;f.dobY.value=p.year}else{f.dobD.value=x.getUTCDate();f.dobM.value=x.getUTCMonth()+1;f.dobY.value=x.getUTCFullYear()}}
+  dobHint();save()}
+$$('.seg button').forEach(b=>b.onclick=()=>setCal(b.dataset.cal,true));
+['dobD','dobM','dobY'].forEach(n=>f[n].addEventListener('change',()=>{dobHint();ok('dob');save()}));
+if(!fmtH){cal='g';$('.seg').hidden=true}
+fillDob(false);
+
+/* ---------- الإدخال ---------- */
+const digits=s=>s.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776);
+f.nid.addEventListener('input',()=>{const v=digits(f.nid.value).replace(/\D/g,'').slice(0,10);if(v!==f.nid.value)f.nid.value=v;
+  if(!calTouched&&/^[12]/.test(v))setCal(v[0]==='1'?'h':'g',false)});
+f.phone.addEventListener('input',()=>{let v=digits(f.phone.value).replace(/[^\d+]/g,'');if(/^(\+?966)5/.test(v))v='0'+v.replace(/^\+?966/,'');v=v.slice(0,10);
+  const p=v.length>6?`${v.slice(0,3)} ${v.slice(3,6)} ${v.slice(6)}`:v.length>3?`${v.slice(0,3)} ${v.slice(3)}`:v;if(p!==f.phone.value)f.phone.value=p});
+f.email.addEventListener('blur',()=>{f.email.value=f.email.value.trim()});
+f.addEventListener('input',e=>{const w=e.target.closest('[data-f]');if(w)ok(w.dataset.f);save()});
+f.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox'){e.preventDefault();
+  const list=[f.name,f.nid,f.phone,f.dobD,f.email],i=list.indexOf(e.target);if(i>-1&&list[i+1])list[i+1].focus();else e.target.blur()}});
+
+/* ---------- التوقيع ---------- */
+let strokes=[],srcW=1;
+function drawStrokes(ctx,list,s,dx,dy){ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=ctx.fillStyle='#22050D';
+  for(const st of list){if(st.length===1){ctx.beginPath();ctx.arc(dx+st[0][0]*s,dy+st[0][1]*s,1.6*s,0,7);ctx.fill();continue}
+    for(let i=1;i<st.length;i++){const a=st[i-1],b=st[i],c=st[i+1]||b;ctx.lineWidth=b[2]*s;ctx.beginPath();
+      ctx.moveTo(dx+(i===1?a[0]:(a[0]+b[0])/2)*s,dy+(i===1?a[1]:(a[1]+b[1])/2)*s);
+      ctx.quadraticCurveTo(dx+b[0]*s,dy+b[1]*s,dx+(b[0]+c[0])/2*s,dy+(b[1]+c[1])/2*s);ctx.stroke()}}}
+function bbox(list){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const st of list)for(const p of st){x0=Math.min(x0,p[0]);y0=Math.min(y0,p[1]);x1=Math.max(x1,p[0]);y1=Math.max(y1,p[1])}return {x0,y0,x1,y1}}
+function setup(cv){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,3);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return {c,w:r.width,h:r.height}}
+/* لوحة رسم مباشرة */
+function surface(cv,box,onChange){
+  let drawing=false,cur=null,ctx=null,size=null;
+  const resize=keep=>{const old=size;size=setup(cv);ctx=size.c;
+    if(keep&&old&&old.w&&size.w!==old.w){const k=size.w/old.w;strokes=strokes.map(st=>st.map(p=>[p[0]*k,p[1]*k,p[2]]));srcW=size.w}
+    ctx.clearRect(0,0,size.w,size.h);drawStrokes(ctx,strokes,1,0,0)};
+  const pt=e=>{const r=cv.getBoundingClientRect();const w=1.5+(e.pressure&&e.pointerType==='pen'?e.pressure:.5)*1.9;return [e.clientX-r.left,e.clientY-r.top,w]};
+  cv.addEventListener('pointerdown',e=>{if(!cv.dataset.live)return;e.preventDefault();drawing=true;cv.setPointerCapture(e.pointerId);cur=[pt(e)];strokes.push(cur);srcW=size.w;drawStrokes(ctx,[cur],1,0,0)});
+  cv.addEventListener('pointermove',e=>{if(!drawing)return;e.preventDefault();const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+    for(const ev of evs){const p=pt(ev),l=cur[cur.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])<1.2)continue;cur.push(p);
+      const n=cur.length;drawStrokes(ctx,[cur.slice(Math.max(0,n-3))],1,0,0)}
+    box.classList.add('has');onChange&&onChange()});
+  const end=()=>{if(!drawing)return;drawing=false;onChange&&onChange()};
+  ['pointerup','pointercancel','lostpointercapture'].forEach(t=>cv.addEventListener(t,end));
+  return {resize,clear(){strokes=[];ctx&&ctx.clearRect(0,0,size.w,size.h);box.classList.remove('has')}};
+}
+const pad=$('#pad'),sig=$('#sig'),sheet=$('#sheet'),board=$('#board'),big=$('#bigPad');
+let inline=null,bigS=null;
+function preview(){/* يعرض التوقيع داخل المساحة الصغيرة بحجم مناسب */
+  const {c,w,h}=setup(pad);c.clearRect(0,0,w,h);if(!strokes.length){sig.classList.remove('has');return}
+  const b=bbox(strokes),bw=Math.max(40,b.x1-b.x0),bh=Math.max(20,b.y1-b.y0),s=Math.min((w-40)/bw,(h-40)/bh,1.4);
+  drawStrokes(c,strokes,s,(w-bw*s)/2-b.x0*s,(h-bh*s)/2-b.y0*s);sig.classList.add('has')}
+function sigState(){const has=strokes.some(st=>st.length>1)||strokes.length>2;$('#clear').hidden=!has;
+  $('#sigHint').textContent=has?'تم التوقيع ✓':(coarse?'اضغط على المساحة البيضاء لفتح لوحة التوقيع':'وقّع داخل المساحة البيضاء');if(has)ok('sig')}
+function sizeInline(){if(coarse){preview()}else{inline.resize(false)}sigState()}
+if(coarse){
+  $('#sigPh').textContent='اضغط هنا للتوقيع';
+  bigS=surface(big,board,()=>{});big.dataset.live=1;
+  let prev=[];
+  const open=()=>{prev=strokes.slice();strokes=[];sheet.classList.add('on');document.documentElement.style.overflow='hidden';board.classList.remove('has');requestAnimationFrame(()=>bigS.resize(false))};
+  const close=()=>{sheet.classList.remove('on');document.documentElement.style.overflow=''};
+  sig.addEventListener('click',open);sig.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+  $('#sheetX').onclick=()=>{strokes=prev;close();preview();sigState()};
+  $('#bigClear').onclick=()=>bigS.clear();
+  $('#bigOk').onclick=()=>{if(!strokes.length){board.animate([{transform:'translateX(0)'},{transform:'translateX(6px)'},{transform:'translateX(-6px)'},{transform:'translateX(0)'}],{duration:300});return}
+    prev=strokes.slice();close();preview();sigState();save()};
+  addEventListener('resize',()=>{if(sheet.classList.contains('on'))bigS.resize(true);else preview()});
+  $('#clear').onclick=()=>{strokes=[];prev=[];preview();sigState();save()};
+}else{
+  pad.dataset.live=1;sig.removeAttribute('role');sig.removeAttribute('tabindex');
+  inline=surface(pad,sig,()=>{sigState();save()});
+  addEventListener('resize',()=>inline.resize(true));
+  $('#clear').onclick=()=>{inline.clear();sigState();save()};
+}
+function sigPng(){const b=bbox(strokes),pad_=24,s=Math.min(3,900/Math.max(1,b.x1-b.x0+pad_*2));
+  const c=document.createElement('canvas');c.width=Math.ceil((b.x1-b.x0+pad_*2)*s);c.height=Math.ceil((b.y1-b.y0+pad_*2)*s);
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);drawStrokes(x,strokes,s,(pad_-b.x0)*s,(pad_-b.y0)*s);
+  return c.toDataURL('image/png').split(',')[1]}
+
+/* ---------- الإيصال ---------- */
+const rc=$('#receipt');let FILE=null,thumbURL='';
+const kb=n=>n>=1048576?AR((n/1048576).toFixed(1))+' ميجابايت':AR(Math.max(1,Math.round(n/1024)))+' كيلوبايت';
+async function shrink(file){
+  if(!/^image\/(jpe?g|png|webp|heic|heif)$/i.test(file.type)||file.size<1.2e6)return file;
+  try{const bmp=await createImageBitmap(file);const s=Math.min(1,2200/Math.max(bmp.width,bmp.height));
+    const c=document.createElement('canvas');c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+    const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.86));if(!blob||blob.size>=file.size)return file;
+    return new File([blob],file.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'})}catch(_){return file}}
+rc.addEventListener('change',async()=>{const x=rc.files[0];if(!x)return;
+  const isImg=/^image\//.test(x.type),isPdf=x.type==='application/pdf'||/\.pdf$/i.test(x.name);
+  if(!isImg&&!isPdf){bad('receipt','الإيصال يجب أن يكون صورة أو ملف PDF.');rc.value='';return}
+  $('#fname').textContent=x.name;$('#fsize').textContent='جارٍ التجهيز...';$('#file').classList.add('on');$('#drop').classList.add('hide');
+  FILE=await shrink(x);
+  if(FILE.size>5*1024*1024){bad('receipt','حجم الإيصال أكبر من ٥ ميجابايت، أرفق صورة أصغر أو لقطة شاشة للإيصال.');removeFile(true);return}
+  if(thumbURL)URL.revokeObjectURL(thumbURL);
+  const th=$('#th');if(isImg){thumbURL=URL.createObjectURL(FILE);th.style.backgroundImage=`url("${thumbURL}")`;th.textContent=''}else{th.style.backgroundImage='';th.textContent='PDF'}
+  $('#fsize').textContent=kb(FILE.size)+' · جاهز ✓';ok('receipt')});
+function removeFile(keepErr){FILE=null;rc.value='';$('#file').classList.remove('on');$('#drop').classList.remove('hide');if(!keepErr)ok('receipt')}
+$('#frm').onclick=()=>removeFile();
+
+/* ---------- الحفظ المؤقت (لو خرج العميل لتطبيق البنك ورجع) ---------- */
+const DK=()=>'fp-contract-'+ID;
+function save(){if(!B)return;try{localStorage.setItem(DK(),JSON.stringify({t:Date.now(),name:f.name.value,nid:f.nid.value,phone:f.phone.value,email:f.email.value,cal,calTouched,
+  d:f.dobD.value,m:f.dobM.value,y:f.dobY.value,strokes,srcW}))}catch(_){}}
+function clearDraft(){try{localStorage.removeItem(DK())}catch(_){}}
+function restore(){let o=null;try{o=JSON.parse(localStorage.getItem(DK())||'null')}catch(_){}
+  if(!o||Date.now()-o.t>7*864e5)return;
+  ['name','nid','phone','email'].forEach(k=>{if(o[k])f[k].value=o[k]});
+  if(o.cal&&o.cal!==cal){cal=o.cal;fillDob(false)}calTouched=!!o.calTouched;f.dobD.value=o.d||'';f.dobM.value=o.m||'';f.dobY.value=o.y||'';dobHint();
+  if(o.strokes&&o.strokes.length){strokes=o.strokes;if(coarse)preview();else{const k=pad.getBoundingClientRect().width/(o.srcW||1);strokes=strokes.map(st=>st.map(p=>[p[0]*k,p[1]*k,p[2]]));inline.resize(false);sig.classList.add('has')}sigState()}
+  if(o.name||o.nid)$('#restored').textContent='أكملنا لك ما عبّأته سابقًا. أرفق الإيصال ثم وقّع.'}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')save()});
+
+/* ---------- التحقق ---------- */
+function ok(k){const w=$(`[data-f="${k}"]`);if(!w)return;w.classList.remove('bad');const e=w.querySelector('.fe');if(e)e.remove()}
+function bad(k,msg){const w=$(`[data-f="${k}"]`);w.classList.add('bad');let e=w.querySelector('.fe');if(!e){e=document.createElement('span');e.className='fe';e.setAttribute('role','alert');w.appendChild(e)}e.textContent=msg;return w}
+function check(){
+  const v=n=>(f[n].value||'').trim(),errs=[];
+  if(v('name').split(/\s+/).filter(Boolean).length<3)errs.push(['name','اكتب اسمك الكامل كما في الهوية (ثلاثي على الأقل).']);
+  if(!/^[12]\d{9}$/.test(v('nid')))errs.push(['nid','رقم الهوية أو الإقامة ١٠ أرقام، ويبدأ بالرقم ١ أو ٢.']);
+  if(!/^05\d{8}$/.test(v('phone').replace(/\s/g,'')))errs.push(['phone','اكتب رقم جوال صحيح من ١٠ أرقام يبدأ بـ ٠٥.']);
+  const x=dobDate();
+  if(x===undefined)errs.push(['dob','اختر اليوم والشهر والسنة.']);else if(!x)errs.push(['dob','تاريخ الميلاد غير صحيح، تأكد من اليوم والشهر.']);else if(age(x)<18)errs.push(['dob','يشترط أن يكون عمر المتعاقد ١٨ سنة فأكثر.']);
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email')))errs.push(['email','اكتب بريدًا إلكترونيًا صحيحًا، تصلك عليه نسخة العقد.']);
+  if(!strokes.length)errs.push(['sig','فضلًا وقّع في مساحة التوقيع.']);
+  if(!FILE)errs.push(['receipt','أرفق إيصال الحوالة البنكية.']);
+  if(!f.agree.checked)errs.push(['agree','يلزم الموافقة على الإقرار قبل توقيع العقد.']);
+  return errs;
+}
+const b64=file=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(file)});
 async function sha(t){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}
-function sigPng(){const c=document.createElement('canvas');c.width=pad.width;c.height=pad.height;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(pad,0,0);return c.toDataURL('image/png').split(',')[1]}
 f.addEventListener('submit',async e=>{
-  e.preventDefault();const m=check();$('#err').textContent=m;if(m){$('#err').scrollIntoView({behavior:'smooth',block:'center'});return}
+  e.preventDefault();$('#err').textContent='';
+  const errs=check();$$('[data-f]').forEach(w=>ok(w.dataset.f));errs.forEach(([k,m])=>bad(k,m));
+  if(errs.length){const w=$(`[data-f="${errs[0][0]}"]`);w.scrollIntoView({behavior:'smooth',block:'center'});
+    const inp=w.querySelector('input:not([type=checkbox]):not([type=file]),select');if(inp&&!coarse)setTimeout(()=>inp.focus({preventScroll:true}),400);
+    $('#err').textContent=errs.length>1?`بقي ${AR(errs.length)} خانات تحتاج إكمال.`:'';return}
   if(f.website.value)return;
-  const v=n=>(f[n].value||'').trim(),btn=$('#send');btn.disabled=true;$('#status').textContent='جارٍ توقيع العقد وإرساله...';
+  const v=n=>(f[n].value||'').trim(),btn=$('#send');btn.disabled=true;$('#busy').classList.add('on');
   try{
-    const x=rc.files[0];
-    const client={name:v('name'),nid:v('nid'),dob:v('dob'),phone:v('phone'),email:v('email')};
+    const client={name:v('name').replace(/\s+/g,' '),nid:v('nid'),dob:dobText(),phone:v('phone').replace(/\s/g,''),email:v('email').toLowerCase()};
     const d={action:'contract',termsVersion:TERMS_VERSION,booking:B,client,signedAtClient:new Date().toISOString(),ua:navigator.userAgent.slice(0,200),
-      sig:sigPng(),receipt:await b64(x),receiptName:x.name,receiptType:x.type||'application/pdf'};
+      sig:sigPng(),receipt:await b64(FILE),receiptName:FILE.name,receiptType:FILE.type||'application/pdf'};
     d.fingerprint=await sha(JSON.stringify([TERMS_VERSION,B,client,d.sig]));
     const res=await (await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})).json();
     if(!res||res.status!=='ok')throw res;
-    f.hidden=true;$('#done').classList.add('on');scrollTo({top:0,behavior:'smooth'});
-  }catch(_){$('#err').textContent='تعذّر الإرسال، تحقق من اتصالك وحاول مرة أخرى.';btn.disabled=false;$('#status').textContent=''}
+    clearDraft();f.hidden=true;$('#stepbar').classList.remove('on');$('#done').classList.add('on');$('#restored').textContent='';scrollTo({top:0,behavior:'smooth'});
+  }catch(_){$('#err').textContent='تعذّر الإرسال، تحقق من اتصالك بالإنترنت وحاول مرة أخرى. بياناتك محفوظة.';btn.disabled=false}
+  finally{$('#busy').classList.remove('on')}
 });
 </script>
 </body>

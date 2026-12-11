@@ -9,7 +9,7 @@ const TO = 'info@fahdahplanner.sa';
 const MAX_BYTES = 5 * 1024 * 1024;
 const TERMS = {
  "version": "1.0 (2026-12-11)",
- "title": "عقد تأجير وتجهيز المناسبات",
+ "title": "عقد تأجير معدات ومقتنيات ولوازم المناسبات والحفلات",
  "intro": "حرصًا من فهدة بلانر على تقديم تجربة تليق بمناسبات عملائها، وحفظًا للحقوق المتبادلة، اتفق الطرفان على الأحكام الآتية:",
  "terms": [
   [
@@ -216,7 +216,7 @@ function signContract(d) {
   // إلى العميل
   MailApp.sendEmail({
     to: clean(c.email), replyTo: TO, name: 'فهدة بلانر',
-    subject: 'نسخة عقد تأجير وتجهيز المناسبات - ' + b.ref,
+    subject: 'نسخة عقد تأجير معدات ومقتنيات ولوازم المناسبات والحفلات - ' + b.ref,
     htmlBody: '<p dir="rtl" style="font-family:Tahoma;font-size:15px">حيّاك الله ' + esc(c.name) + '،<br>شكرًا لاختيارك فهدة بلانر. هذه نسختك من العقد الموقّع. يُعتمد الحجز بعد التحقق من الحوالة وإرسال إشعار التأكيد لك.</p>' + html,
     inlineImages: { sig: sigBlob },
     attachments: [pdf].filter(Boolean)
@@ -233,7 +233,7 @@ function contractHtml(b, c, sig, signedAt, fp) {
   return '<div dir="rtl" style="font-family:Tahoma,Arial;font-size:13px;line-height:1.9;color:#2A0610;max-width:760px">' +
     '<div style="text-align:center;border-bottom:2px solid #C9A36A;padding-bottom:10px;margin-bottom:14px">' +
     '<div style="font-size:22px;font-weight:bold;color:#39000F">' + TERMS.title + '</div>' +
-    '<div style="color:#8A6534">مؤسسة فهدة بلانر للحفلات والمناسبات · السجل التجاري 7055584366 · fahdahplanner.sa</div>' +
+    '<div style="color:#8A6534">التابع لمؤسسة فهدة بلانر للحفلات والمناسبات · السجل التجاري 7055584366 · fahdahplanner.sa</div>' +
     '<div style="font-size:12px;color:#6B4A4F">رقم العقد: <b>' + esc(b.ref) + '</b> · نسخة البنود ' + TERMS.version + '</div></div>' +
     '<h3 style="color:#39000F;margin:0">بيانات العميل</h3><table ' + box + '>' +
     row('الاسم الكامل', c.name) + row('رقم الهوية/الإقامة', nid) + row('تاريخ الميلاد', c.dob) + row('رقم الجوال', c.phone) + row('البريد الإلكتروني', c.email) + '</table>' +

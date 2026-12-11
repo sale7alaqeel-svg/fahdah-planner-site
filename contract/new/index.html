@@ -90,7 +90,7 @@ g.addEventListener('submit',async e=>{
   try{localStorage.setItem(KEY,v('key'))}catch(_){}
   const url=location.origin+'/contract/'+r.id;
   $('#link').value=url;$('#view').href=url;$('#refOut').textContent=B.ref;
-  $('#wa').href='https://wa.me/?text='+encodeURIComponent('حيّاك الله، هذا رابط عقد تأجير وتجهيز مناسبتك مع فهدة بلانر. فضلًا اقرأ البنود وعبّئ بياناتك ووقّع وأرفق إيصال الحوالة:\n'+url);
+  $('#wa').href='https://wa.me/?text='+encodeURIComponent('حيّاك الله، هذا رابط عقد تأجير معدات ومقتنيات مناسبتك مع فهدة بلانر. فضلًا اقرأ البنود وعبّئ بياناتك ووقّع وأرفق إيصال الحوالة:\n'+url);
   $('#copy').lastChild.textContent='نسخ الرابط';
   $('#st').textContent='سُجّل الحجز، والرابط جاهز للإرسال.';
   $('#out').hidden=false;$('#out').scrollIntoView({behavior:'smooth'});
