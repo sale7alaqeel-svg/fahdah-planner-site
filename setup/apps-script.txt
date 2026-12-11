@@ -1,0 +1,218 @@
+/**
+ * فهدة بلانر: سكربت الموقع (fahdahplanner.sa)
+ * 1) طلبات التوظيف من /careers
+ * 2) عقود التأجير من /contract: تسجيل تفاصيل الحجز، ثم استلام العقد الموقّع وإرسال نسخته للعميل و info@
+ * يُلصق في https://script.google.com وأنت مسجّل بحساب info@fahdahplanner.sa
+ */
+const TO = 'info@fahdahplanner.sa';
+const MAX_BYTES = 5 * 1024 * 1024;
+const TERMS = {
+ "version": "1.0 (2026-12-11)",
+ "title": "عقد تأجير وتجهيز المناسبات",
+ "intro": "حرصًا من فهدة بلانر على تقديم تجربة تليق بمناسبات عملائها، وحفظًا للحقوق المتبادلة، اتفق الطرفان على الأحكام الآتية:",
+ "terms": [
+  [
+   "المادة الأولى",
+   "أطراف العقد ومحله",
+   "أُبرم هذا العقد بين مؤسسة فهدة بلانر للحفلات والمناسبات، ويشار إليها بـ«المؤسسة»، والعميل الموضحة بياناته في هذا العقد، ويشار إليه بـ«العميل»، وذلك لتأجير المقتنيات وتقديم الخدمات المحددة في تفاصيل الحجز، التي تعد جزءًا لا يتجزأ من هذا العقد."
+  ],
+  [
+   "المادة الثانية",
+   "الحجز والسداد",
+   "يُعتمد الحجز بعد موافقة الطرفين والتحقق من استلام الدفعة المتفق عليها، وإرسال إشعار التأكيد للعميل، ويلتزم (العميل) بسداد المستحقات في المواعيد المحددة، وفق الأسعار والتفاصيل المعتمدة، ولا تُضاف أي رسوم غير متفق عليها إلا بموافقته أو بموجب استحقاق نظامي."
+  ],
+  [
+   "المادة الثالثة",
+   "مدة التأجير",
+   "تبدأ مدة التأجير وتنتهي وفق التاريخ والساعات المحددة في تفاصيل الحجز، ولا تمتد إلى مدة إضافية إلا بموافقة (مؤسسة فهدة بلانر للحفلات والمناسبات) والاتفاق على مقابلها، وفي حال تأخر إعادة المقتنيات بسبب العميل دون اتفاق، يحق للمؤسسة المطالبة بأجرة المثل عن مدة التأخير والتعويض عن الضرر المستحق نظامًا."
+  ],
+  [
+   "المادة الرابعة",
+   "التزامات المؤسسة",
+   "تلتزم المؤسسة بتوفير المقتنيات بحالة سليمة وصالحة للاستعمال، وتنفيذ الخدمات والتنسيقات وفق المواصفات والمواعيد المتفق عليها، ومعالجة أي نقص أو خلل يقع ضمن مسؤوليتها، مع حفظ حق العميل في الاسترداد أو التعويض متى كان له مقتضٍ نظامي."
+  ],
+  [
+   "المادة الخامسة",
+   "تجهيز موقع المناسبة",
+   "يلتزم (العميل) بصحة بيانات الموقع، وتهيئته بما يلائم التجهيزات المتفق عليها، واستحصال الأذونات اللازمة من صاحب الموقع/المكان، وتمكين فريق (مؤسسة فهدة بلانر للحفلات والمناسبات) من الدخول والتركيب والاستلام في المواعيد المحددة، ويتحمل التكاليف الفعلية الناشئة عن تقصيره في ذلك، متى ثبتت واستحقت نظامًا."
+  ],
+  [
+   "المادة السادسة",
+   "المحافظة على المقتنيات",
+   "يلتزم (العميل) بالمحافظة على المقتنيات المؤجرة واستعمالها فيما أُعدت له، واتخاذ العناية المعتادة لحمايتها من التلف أو الفقد أو العبث أو التعرض لمصادر الحرارة والمياه/الأمطار والعوامل المؤثرة في سلامتها، وإبلاغ المؤسسة فور حدوث أي ضرر، ولا يحق له تحريك أو تغيير مكان المقتنيات المؤجرة داخل الموقع المتفق عليه إلا بموافقة (مؤسسة فهدة بلانر للحفلات والمناسبات)."
+  ],
+  [
+   "المادة السابعة",
+   "ملكية المقتنيات والتصرف فيها",
+   "تبقى المقتنيات المؤجرة بجميع ملحقاتها ملكًا لـ(مؤسسة فهدة بلانر للحفلات والمناسبات)، ولا يجوز نقلها إلى موقع آخر، أو فكها، أو تعديلها، أو إعادة تأجيرها، أو تسليمها للغير للتصرف فيها دون موافقة (مؤسسة فهدة بلانر للحفلات والمناسبات)، باستثناء ما تستلزمه الضرورة لحفظ سلامتها."
+  ],
+  [
+   "المادة الثامنة",
+   "التلف والفقد",
+   "يتحمل (العميل) مسؤولية الأضرار أو المفقودات الناتجة عن تعديه أو تقصيره في المحافظة على المقتنيات، بما في ذلك ما ينشأ عن عدم اتخاذ العناية المعتادة تجاه تصرفات الحضور ومن يسمح لهم باستخدامها، ويُقدّر التعويض وفق تكلفة الإصلاح المعقولة، أو قيمة المقتنى المماثل عند تعذر إصلاحه أو فقده، مع مراعاة حالته وقيمته وقت الضرر، ولا يشمل ذلك آثار الاستعمال المعتاد أو العيوب السابقة للتسليم."
+  ],
+  [
+   "المادة التاسعة",
+   "التسليم والاستلام",
+   "يجوز للطرفين إثبات حالة المقتنيات وأعدادها بالصور ومحاضر التسليم والاستلام عبر حسابات التواصل الرسمية لـ(مؤسسة فهدة بلانر للحفلات والمناسبات)، ويلتزم (العميل) بتمكين المؤسسة من استرداد مقتنياتها في الموعد المحدد، وتوثق (مؤسسة فهدة بلانر للحفلات والمناسبات) أي نقص أو ضرر عند الاستلام أو فور اكتشافه خلال مدة الفحص المعقولة حتى ثلاثة أيام من استلامها، مع إشعار العميل وإتاحة الفرصة له لإبداء ملاحظاته."
+  ],
+  [
+   "المادة العاشرة",
+   "التأمين المالي",
+   "إذا اتفق الطرفان على مبلغ تأمين مالي مسترد، فيُحدد مقداره بصورة مستقلة عن قيمة الحجز، ويُعاد خلال ثلاثة أيام عمل من استلام المقتنيات وفحصها، مع جواز استقطاع المستحقات الثابتة والموثقة نظامًا، وإشعار العميل بتفاصيلها وإعادة الجزء غير المتنازع عليه."
+  ],
+  [
+   "المادة الحادية عشرة",
+   "الإلغاء والتأجيل",
+   "تخضع طلبات الإلغاء والتأجيل للسياسة الموضحة في تفاصيل الحجز والمعتمدة من الطرفين قبل إبرام العقد، والتي يلتزم فيها (العميل) بإشعار (مؤسسة فهدة بلانر للحفلات والمناسبات) بمدة كافية (10 أيام قبل يوم المناسبة المتفق عليه) في الإلغاء أو التأجيل، ويُراعى في تسوية المبالغ المدفوعة ما تم تنفيذه من خدمات وما تكبدته (مؤسسة فهدة بلانر للحفلات والمناسبات) من تكاليف وأضرار مستحقة نظامًا، دون الإخلال بحقوق العميل النظامية في الفسخ والاسترداد."
+  ],
+  [
+   "المادة الثانية عشرة",
+   "التنسيقات والخدمات الخاصة",
+   "تُنفّذ الطلبات المخصصة، بما فيها الأسماء واللوحات والورد الطبيعي والضيافة، وفق التفاصيل المعتمدة من العميل، وتخضع التعديلات اللاحقة لإمكانية التنفيذ والتكاليف المتفق عليها. وقد تطرأ فروق طبيعية يسيرة في الورد أو درجات الألوان لا تمس جوهر التنسيق، ولا يُستبدل عنصر أساسي متفق عليه إلا بموافقة (العميل)."
+  ],
+  [
+   "المادة الثالثة عشرة",
+   "الظروف القاهرة",
+   "إذا طرأت ظروف خارجة عن إرادة الطرفين تجعل تنفيذ الالتزام متعذرًا، يُخطر الطرف المتأثر الطرف الآخر فورًا، ويُبحث التأجيل أو إنهاء العقد وتسوية المستحقات وفق ما تم تنفيذه وما تقضي به الأنظمة، دون تحميل أي طرف مسؤولية ما لا يد له فيه."
+  ],
+  [
+   "المادة الرابعة عشرة",
+   "الخصوصية وحماية البيانات",
+   "تلتزم (مؤسسة فهدة بلانر للحفلات والمناسبات) بالمحافظة على خصوصية (العميل)، ومعالجة بياناته بالقدر اللازم لإبرام العقد وتنفيذه وحفظ الحقوق والوفاء بالالتزامات النظامية، وفق نظام حماية البيانات الشخصية وسياسة الخصوصية. ولا تُنشر صور المناسبة أو بيانات (العميل) لأغراض تسويقية دون موافقة مستقلة منه، مع مراعاة حقوق الأشخاص الآخرين."
+  ],
+  [
+   "المادة الخامسة عشرة",
+   "التعاقد والمراسلات الإلكترونية",
+   "يُقر الطرفان باعتماد وسائل التواصل الإلكترونية المحددة في العقد للإشعارات والمراسلات المتعلقة بالحجز، ويُعتد بالعقد والتوقيعات والسجلات والمراسلات الإلكترونية في الإثبات وفقًا للأنظمة المعمول بها. ولا تُعدّل الالتزامات المتفق عليها إلا بموافقة الطرفين."
+  ],
+  [
+   "المادة السادسة عشرة",
+   "تسوية المنازعات",
+   "يسعى الطرفان إلى تسوية أي خلاف ينشأ عن هذا العقد وديًا، وفي حال تعذر ذلك يُحال النزاع إلى الجهة القضائية المختصة في المملكة العربية السعودية، دون إخلال بحق أي طرف في اللجوء إلى الجهات المختصة وفق الأنظمة."
+  ]
+ ],
+ "ack": "أقرّ بصحة البيانات المقدمة مني، وبأهليتي النظامية للتعاقد، وباطلاعي على تفاصيل الحجز والشروط والأحكام وسياسة الإلغاء والاسترداد، وفهمي لها وموافقتي عليها، والتزامي بما يترتب على هذا العقد من حقوق والتزامات متبادلة.",
+ "bless": "مع خالص تمنيات فهدة بلانر لكم بمناسبة سعيدة، وذكريات جميلة تدوم."
+};
+
+function doPost(e) {
+  try {
+    const d = JSON.parse(e.postData.contents);
+    if (d.action === 'register') return registerBooking(d);
+    if (d.action === 'contract') return signContract(d);
+    return careers(d);
+  } catch (err) {
+    console.error(err);
+    return out('error');
+  }
+}
+
+const clean = v => String(v == null ? '' : v).replace(/[<>]/g, '').slice(0, 2000);
+const esc = v => clean(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/\n/g, '<br>');
+function out(status) {
+  return ContentService.createTextOutput(JSON.stringify({ status: status })).setMimeType(ContentService.MimeType.JSON);
+}
+
+/* ---------- الوظائف ---------- */
+function careers(d) {
+  const rows = [
+    ['الاسم الكامل', d.name], ['رقم الجوال', d.phone], ['البريد الإلكتروني', d.email],
+    ['المدينة', d.city], ['الوظيفة', d.job], ['الجنسية', d.nationality], ['الجنس', d.gender],
+    ['سنوات الخبرة', d.experience], ['اللغات', d.languages], ['الذكاء الاصطناعي', d.ai]
+  ];
+  if (!d.name || !d.email || !d.cv) return out('missing');
+  const bytes = Utilities.base64Decode(d.cv);
+  if (bytes.length > MAX_BYTES) return out('too-big');
+  const cv = Utilities.newBlob(bytes, 'application/pdf', 'السيرة الذاتية - ' + clean(d.name) + '.pdf');
+  const html = '<div dir="rtl" style="font-family:Tahoma,Arial;font-size:15px;color:#39000F">' +
+    '<h2 style="color:#39000F">طلب توظيف جديد</h2><table cellpadding="8" style="border-collapse:collapse">' +
+    rows.map(r => '<tr><td style="background:#F6EADF;font-weight:bold">' + r[0] + '</td><td style="border-bottom:1px solid #E9D6C2">' + esc(r[1]) + '</td></tr>').join('') +
+    '</table><p style="color:#8A6534">السيرة الذاتية مرفقة. يمكنك الرد مباشرة على هذه الرسالة للتواصل مع المتقدّم.</p></div>';
+  MailApp.sendEmail({ to: TO, subject: 'طلب توظيف: ' + clean(d.job) + ' - ' + clean(d.name), htmlBody: html, replyTo: clean(d.email), name: 'موقع فهدة بلانر', attachments: [cv] });
+  return out('ok');
+}
+
+/* ---------- العقود ---------- */
+const BOOKING_KEYS = ['ref', 'type', 'date', 'from', 'to', 'city', 'venue', 'area', 'items', 'total', 'paid', 'deposit', 'notes'];
+const pick = b => BOOKING_KEYS.reduce((o, k) => (o[k] = clean(b && b[k]), o), {});
+
+function registerBooking(d) {
+  const b = pick(d.booking);
+  if (!/^FP-\d{6}-[0-9A-Z]{4}$/.test(b.ref)) return out('bad-ref');
+  const props = PropertiesService.getScriptProperties();
+  if (props.getProperty('b_' + b.ref)) return out('exists'); // first registration wins
+  props.setProperty('b_' + b.ref, JSON.stringify(b));
+  return out('ok');
+}
+
+function signContract(d) {
+  const c = d.client || {};
+  if (!c.name || !/^[12]\d{9}$/.test(c.nid) || !c.email || !d.sig || !d.receipt) return out('missing');
+  const sent = pick(d.booking);
+  const props = PropertiesService.getScriptProperties();
+  const storedRaw = props.getProperty('b_' + sent.ref);
+  const stored = storedRaw ? JSON.parse(storedRaw) : null;
+  const diffs = stored ? BOOKING_KEYS.filter(k => String(stored[k]) !== String(sent[k])) : null;
+  const b = stored || sent; // trust the version Fahdah registered
+  const lock = LockService.getScriptLock(); lock.waitLock(10000);
+  const already = props.getProperty('s_' + b.ref);
+  if (!already) props.setProperty('s_' + b.ref, new Date().toISOString());
+  lock.releaseLock();
+
+  const signedAt = Utilities.formatDate(new Date(), 'Asia/Riyadh', 'yyyy-MM-dd HH:mm:ss') + ' (توقيت الرياض)';
+  const sigBlob = Utilities.newBlob(Utilities.base64Decode(d.sig), 'image/png', 'توقيع العميل - ' + b.ref + '.png');
+  const rBytes = Utilities.base64Decode(d.receipt);
+  if (rBytes.length > MAX_BYTES) return out('too-big');
+  const receipt = Utilities.newBlob(rBytes, clean(d.receiptType) || 'application/octet-stream', 'إيصال الحوالة - ' + b.ref + ' - ' + clean(d.receiptName));
+
+  const html = contractHtml(b, c, d.sig, signedAt, clean(d.fingerprint));
+  let pdf = null;
+  try { pdf = Utilities.newBlob(html, 'text/html', 'contract.html').getAs('application/pdf').setName('عقد فهدة بلانر - ' + b.ref + '.pdf'); } catch (err) { console.error(err); }
+
+  // إلى فهدة بلانر
+  let warn = '';
+  if (!stored) warn = '<p style="background:#FFF1E0;padding:12px;border-radius:8px">⚠️ هذا العقد لا يقابله حجز مسجّل من صفحة إنشاء العقد. طابق التفاصيل يدويًا قبل التأكيد.</p>';
+  else if (diffs.length) warn = '<p style="background:#FDE2DC;padding:12px;border-radius:8px">⚠️ تفاصيل الحجز في رابط العميل مختلفة عن المسجّلة في: ' + diffs.join('، ') + '. العقد أدناه بالتفاصيل المسجّلة الأصلية.</p>';
+  if (already) warn += '<p style="background:#FFF1E0;padding:12px;border-radius:8px">ℹ️ هذا العقد سبق توقيعه بتاريخ ' + already + '، وهذه نسخة توقيع ثانية.</p>';
+  MailApp.sendEmail({
+    to: TO, replyTo: clean(c.email), name: 'موقع فهدة بلانر',
+    subject: 'عقد موقّع ' + b.ref + ' - ' + clean(c.name) + ' - ' + b.date,
+    htmlBody: warn + '<p dir="rtl" style="font-family:Tahoma">وصل عقد موقّع جديد. إيصال الحوالة والتوقيع مرفقان. تحقق من الحوالة ثم أرسل للعميل إشعار تأكيد الحجز.</p>' + html,
+    attachments: [pdf, receipt, sigBlob].filter(Boolean)
+  });
+  // إلى العميل
+  MailApp.sendEmail({
+    to: clean(c.email), replyTo: TO, name: 'فهدة بلانر',
+    subject: 'نسخة عقد تأجير وتجهيز المناسبات - ' + b.ref,
+    htmlBody: '<p dir="rtl" style="font-family:Tahoma;font-size:15px">حيّاك الله ' + esc(c.name) + '،<br>شكرًا لاختيارك فهدة بلانر. هذه نسختك من العقد الموقّع. يُعتمد الحجز بعد التحقق من الحوالة وإرسال إشعار التأكيد لك.</p>' + html,
+    attachments: [pdf].filter(Boolean)
+  });
+  return out('ok');
+}
+
+function money(v) { return v === '' ? '' : Number(v).toLocaleString('en-US') + ' ر.س'; }
+
+function contractHtml(b, c, sig, signedAt, fp) {
+  const row = (k, v) => v ? '<tr><td style="background:#F6EADF;font-weight:bold;width:34%">' + k + '</td><td>' + esc(v) + '</td></tr>' : '';
+  const box = 'style="width:100%;border-collapse:collapse;margin:8px 0 18px" cellpadding="8" border="1" bordercolor="#E9D6C2"';
+  const nid = clean(c.nid);
+  return '<div dir="rtl" style="font-family:Tahoma,Arial;font-size:13px;line-height:1.9;color:#2A0610;max-width:760px">' +
+    '<div style="text-align:center;border-bottom:2px solid #C9A36A;padding-bottom:10px;margin-bottom:14px">' +
+    '<div style="font-size:22px;font-weight:bold;color:#39000F">' + TERMS.title + '</div>' +
+    '<div style="color:#8A6534">مؤسسة فهدة بلانر للحفلات والمناسبات · السجل التجاري 7055584366 · fahdahplanner.sa</div>' +
+    '<div style="font-size:12px;color:#6B4A4F">رقم العقد: <b>' + esc(b.ref) + '</b> · نسخة البنود ' + TERMS.version + '</div></div>' +
+    '<h3 style="color:#39000F;margin:0">بيانات العميل</h3><table ' + box + '>' +
+    row('الاسم الكامل', c.name) + row('رقم الهوية/الإقامة', nid) + row('تاريخ الميلاد', c.dob) + row('رقم الجوال', c.phone) + row('البريد الإلكتروني', c.email) + '</table>' +
+    '<h3 style="color:#39000F;margin:0">تفاصيل الحجز</h3><table ' + box + '>' +
+    row('نوع المناسبة', b.type) + row('تاريخ المناسبة', b.date) + row('مدة التأجير', b.from && b.to ? 'من ' + b.from + ' إلى ' + b.to : '') +
+    row('الموقع', [b.venue, b.city, b.area].filter(Boolean).join('، ')) + row('المقتنيات والخدمات', b.items) +
+    row('قيمة الحجز الإجمالية', money(b.total)) + row('الدفعة المطلوبة', money(b.paid)) + row('التأمين المالي المسترد', b.deposit ? money(b.deposit) : 'لا يوجد') + row('ملاحظات', b.notes) + '</table>' +
+    '<p>' + TERMS.intro + '</p>' +
+    TERMS.terms.map(t => '<p><b style="color:#39000F">' + t[0] + ': ' + t[1] + '</b><br>' + t[2] + '</p>').join('') +
+    '<p style="background:#F6EADF;padding:10px;border-radius:6px"><b>الإقرار والموافقة: </b>' + TERMS.ack + '</p>' +
+    '<table style="width:100%;margin-top:14px" cellpadding="6"><tr><td style="width:50%;vertical-align:top"><b>توقيع العميل</b><br>' + esc(c.name) +
+    '<br><img src="data:image/png;base64,' + sig + '" style="width:240px;border-bottom:1px solid #C9A36A"></td>' +
+    '<td style="vertical-align:top"><b>تاريخ ووقت التوقيع</b><br>' + signedAt + '<br><b>بصمة العقد</b><br><span style="font-size:10px;direction:ltr">' + fp + '</span></td></tr></table>' +
+    '<p style="text-align:center;color:#8A6534;margin-top:16px">' + TERMS.bless + '</p></div>';
+}

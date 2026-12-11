@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /contract/
+Disallow: /setup/
 
 Sitemap: https://fahdahplanner.sa/sitemap.xml
