@@ -8,12 +8,12 @@
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
 <title>عقد تأجير وتجهيز المناسبات | فهدة بلانر</title>
-<link rel="icon" type="image/png" href="../assets/favicon.png">
-<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/contract.css">
+<link rel="stylesheet" href="/assets/contract.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -24,7 +24,7 @@
 </svg>
 <div class="prog" aria-hidden="true"><i id="prog"></i></div>
 <header class="top">
-  <a class="brand" href="../" aria-label="فهدة بلانر"><img src="../assets/emblem.webp" alt="" width="32" height="40"><span class="wm" role="img" aria-label="فهدة بلانر FAHDAH PLANNER"></span></a>
+  <a class="brand" href="/" aria-label="فهدة بلانر"><img src="/assets/emblem.webp" alt="" width="32" height="40"><span class="wm" role="img" aria-label="فهدة بلانر FAHDAH PLANNER"></span></a>
   <span class="tag" id="refTag"></span>
 </header>
 
@@ -41,9 +41,10 @@
     </ol>
   </section>
 
+  <div id="load" class="bad card"><p>جارٍ تحميل العقد...</p></div>
   <div id="bad" class="bad card" hidden>
-    <h2 style="justify-content:center">الرابط غير مكتمل</h2>
-    <p>يبدو أن رابط العقد ناقص أو تم تعديله. فضلًا تواصل مع فهدة بلانر عبر واتساب لإرسال الرابط من جديد.</p>
+    <h2 style="justify-content:center" id="badT">الرابط غير صحيح</h2>
+    <p id="badP">لم نجد عقدًا بهذا الرابط. تأكد من كتابته كما وصلك. فضلًا تواصل مع فهدة بلانر عبر واتساب لإرسال الرابط من جديد.</p>
     <div class="actions" style="justify-content:center"><a class="btn" href="https://wa.me/966531307477" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>تواصل عبر واتساب</a></div>
   </div>
 
@@ -112,7 +113,7 @@
   </form>
 
   <section class="card done" id="done" role="status">
-    <img src="../assets/emblem.webp" alt="" width="84" height="105">
+    <img src="/assets/emblem.webp" alt="" width="84" height="105">
     <h2>تم توقيع العقد، شكرًا لك</h2>
     <p>وصلت نسخة العقد إلى فهدة بلانر، وتصلك نسخة على بريدك الإلكتروني خلال دقائق. يُعتمد الحجز بعد التحقق من الحوالة وإرسال إشعار التأكيد لك.</p>
     <p style="font-size:13px">رقم العقد: <b id="doneRef" style="color:var(--gold)"></b></p>
@@ -126,23 +127,35 @@ const ENDPOINT='https://script.google.com/macros/s/AKfycbyyWjzrjzuyqARPLOeGN5-42
 const $=s=>document.querySelector(s);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 const watch=()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));
-const enc=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let s='';b.forEach(c=>s+=String.fromCharCode(c));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
-const dec=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');const s=atob(t);return JSON.parse(new TextDecoder().decode(Uint8Array.from(s,c=>c.charCodeAt(0))))};
 const money=v=>v===''||v==null?'':Number(v).toLocaleString('ar-SA')+' ر.س';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 const TERMS_VERSION='1.0 (2026-12-11)';
 let B=null;
-try{B=dec(location.hash.slice(1));if(!B||!B.ref||!B.date||!B.total)throw 0}catch(_){B=null}
-if(!B){$('#bad').hidden=false}else{
-  $('#form').hidden=false;
+function showBad(t,p){$('#load').hidden=true;$('#bad').hidden=false;if(t)$('#badT').textContent=t;if(p)$('#badP').textContent=p}
+function render(){
+  $('#load').hidden=true;$('#form').hidden=false;
   $('#refTag').textContent=B.ref;$('#refNo').textContent=B.ref;$('#doneRef').textContent=B.ref;
   const rows=[['نوع المناسبة',B.type],['تاريخ المناسبة',B.date?new Date(B.date+'T12:00').toLocaleDateString('ar-SA-u-ca-gregory',{weekday:'long',year:'numeric',month:'long',day:'numeric'}):''],
     ['مدة التأجير',B.from&&B.to?`من ${B.from} إلى ${B.to}`:''],['الموقع',[B.venue,B.city,B.area].filter(Boolean).join('، ')],
     ['المقتنيات والخدمات',B.items,'full'],['قيمة الحجز الإجمالية',money(B.total),'money'],['الدفعة المطلوبة الآن',money(B.paid),'money'],
     ['التأمين المالي المسترد',B.deposit?money(B.deposit):'لا يوجد'],['ملاحظات',B.notes,'full']];
   $('#sum').innerHTML=rows.filter(r=>r[1]).map(([k,v,c])=>`<div class="${c||''}"><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
+  watch();requestAnimationFrame(()=>size());
 }
+(async()=>{
+  /* الرابط المختصر: /contract/saleh_1 (تحوّله صفحة 404 إلى ?c=saleh_1 ثم نعيد عرضه مختصرًا) */
+  const q=new URLSearchParams(location.search).get('c'),m=location.pathname.match(/^\/contract\/([A-Za-z0-9]+_\d+)\/?$/);
+  const id=String(q||(m&&m[1])||'').toLowerCase();
+  if(!/^[a-z0-9]{1,20}_\d{1,5}$/.test(id))return showBad();
+  try{history.replaceState(null,'','/contract/'+id)}catch(_){}
+  let r=null;
+  try{r=await (await fetch(ENDPOINT+'?id='+encodeURIComponent(id),{cache:'no-store'})).json()}catch(_){}
+  if(r&&r.status==='ok'&&r.booking&&r.booking.ref){B=r.booking;return render()}
+  if(r&&r.status==='signed')return showBad('تم توقيع هذا العقد','وصلت نسخة العقد الموقّع إلى بريدك الإلكتروني. لأي استفسار تواصل معنا عبر واتساب.');
+  if(!r)return showBad('تعذّر تحميل العقد','تحقق من اتصالك بالإنترنت ثم أعد فتح الرابط.');
+  showBad();
+})();
 watch();
 /* progress + steps */
 const secs=[...document.querySelectorAll('[data-step]')],stepsEl=[...document.querySelectorAll('#steps li')];
@@ -192,7 +205,8 @@ f.addEventListener('submit',async e=>{
     const d={action:'contract',termsVersion:TERMS_VERSION,booking:B,client,signedAtClient:new Date().toISOString(),ua:navigator.userAgent.slice(0,200),
       sig:sigPng(),receipt:await b64(x),receiptName:x.name,receiptType:x.type||'application/pdf'};
     d.fingerprint=await sha(JSON.stringify([TERMS_VERSION,B,client,d.sig]));
-    await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});
+    const res=await (await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})).json();
+    if(!res||res.status!=='ok')throw res;
     f.hidden=true;$('#done').classList.add('on');scrollTo({top:0,behavior:'smooth'});
   }catch(_){$('#err').textContent='تعذّر الإرسال، تحقق من اتصالك وحاول مرة أخرى.';btn.disabled=false;$('#status').textContent=''}
 });

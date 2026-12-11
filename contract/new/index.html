@@ -30,6 +30,8 @@
   <section class="hero rv"><h1>إنشاء <b>عقد</b> جديد</h1><p>عبّئ تفاصيل الحجز، ثم أرسل الرابط للعميل ليكمل بياناته ويوقّع.</p><div class="orn"><i></i></div></section>
   <form id="g" class="card rv" novalidate>
     <div class="grid">
+      <label class="f"><span class="lab">اسم العميل في الرابط (بالإنجليزي) <i>*</i></span><input type="text" name="slug" dir="ltr" required maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="saleh"><span class="hint" id="slugHint">سيكون الرابط: fahdahplanner.sa/contract/saleh_1</span></label>
+      <label class="f"><span class="lab">رمز الإدارة <i>*</i></span><input type="password" name="key" dir="ltr" required autocomplete="current-password"><span class="hint">يُحفظ في هذا الجهاز بعد أول استخدام.</span></label>
       <label class="f"><span class="lab">نوع المناسبة <i>*</i></span>
         <select name="type" required><option value="" disabled selected>اختر</option><option>حفل تخرج</option><option>عيد</option><option>استقبال مولود</option><option>حفلة شبكة (ملكة)</option><option>زواج مختصر</option><option>حفلة عامة</option></select></label>
       <label class="f"><span class="lab">تاريخ المناسبة <i>*</i></span><input type="date" name="date" required></label>
@@ -42,15 +44,15 @@
       <label class="f"><span class="lab">قيمة الحجز الإجمالية (ر.س) <i>*</i></span><input type="number" name="total" min="0" step="1" inputmode="numeric" required></label>
       <label class="f"><span class="lab">الدفعة المطلوبة الآن (ر.س) <i>*</i></span><input type="number" name="paid" min="0" step="1" inputmode="numeric" required></label>
       <label class="f"><span class="lab">التأمين المالي المسترد (ر.س)</span><input type="number" name="deposit" min="0" step="1" inputmode="numeric" placeholder="اتركه فارغًا إن لم يوجد"></label>
-      <label class="f"><span class="lab">رقم العقد</span><input type="text" name="ref" dir="ltr" readonly></label>
       <label class="f full"><span class="lab">ملاحظات إضافية</span><textarea name="notes" style="min-height:80px"></textarea></label>
+      <input type="hidden" name="ref">
       <div class="f full"><p class="err" id="err" role="alert"></p>
         <div class="actions"><button class="btn" type="submit">إنشاء رابط العقد<svg><use href="#i-ar"/></svg></button></div></div>
     </div>
   </form>
   <section class="card" id="out" hidden>
     <h2>رابط العقد جاهز</h2>
-    <p class="hint" style="margin:0 0 10px">أرسله للعميل. أي تعديل على تفاصيل الحجز يحتاج إنشاء رابط جديد.</p>
+    <p class="hint" style="margin:0 0 10px">أرسله للعميل. أي تعديل على تفاصيل الحجز يحتاج إنشاء رابط جديد. رقم العقد: <b id="refOut" dir="ltr"></b></p>
     <input type="text" id="link" dir="ltr" readonly>
     <div class="actions"><button type="button" class="btn" id="copy"><svg><use href="#i-copy"/></svg>نسخ الرابط</button><a class="btn ghost" id="wa" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>إرسال عبر واتساب</a><a class="btn ghost" id="view" target="_blank" rel="noopener">معاينة العقد</a></div>
     <p class="status" id="st"></p>
@@ -61,8 +63,6 @@ const ENDPOINT='https://script.google.com/macros/s/AKfycbyyWjzrjzuyqARPLOeGN5-42
 const $=s=>document.querySelector(s);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 const watch=()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));
-const enc=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let s='';b.forEach(c=>s+=String.fromCharCode(c));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
-const dec=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');const s=atob(t);return JSON.parse(new TextDecoder().decode(Uint8Array.from(s,c=>c.charCodeAt(0))))};
 const money=v=>v===''||v==null?'':Number(v).toLocaleString('ar-SA')+' ر.س';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -70,19 +70,30 @@ watch();
 const g=$('#g');
 const newRef=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0'),r=crypto.getRandomValues(new Uint32Array(1))[0].toString(36).toUpperCase().slice(0,4).padStart(4,'0');return `FP-${String(d.getFullYear()).slice(2)}${p(d.getMonth()+1)}${p(d.getDate())}-${r}`};
 g.ref.value=newRef();
+const KEY='fp-admin-key';
+try{g.key.value=localStorage.getItem(KEY)||''}catch(_){}
+const slugOf=t=>t.toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,20);
+g.slug.addEventListener('input',()=>{const s=slugOf(g.slug.value);if(s!==g.slug.value)g.slug.value=s;$('#slugHint').textContent='سيكون الرابط: fahdahplanner.sa/contract/'+(s||'saleh')+'_1 (أو رقم أكبر إن تكرر الاسم)'});
+const MSG={unauthorized:'رمز الإدارة غير صحيح.','no-admin-key':'لم يُضبط رمز الإدارة في سكربت Google بعد.',exists:'رقم العقد مستخدم، أعد المحاولة.','bad-ref':'رقم العقد غير صالح، أعد تحميل الصفحة.'};
+const btnG=g.querySelector('button[type=submit]');
 g.addEventListener('submit',async e=>{
   e.preventDefault();const v=n=>(g[n].value||'').trim();
-  const need=[['type','نوع المناسبة'],['date','تاريخ المناسبة'],['from','بداية مدة التأجير'],['to','نهاية مدة التأجير'],['items','المقتنيات والخدمات'],['total','قيمة الحجز'],['paid','الدفعة المطلوبة']].find(([n])=>!v(n));
+  const need=[['slug','اسم العميل في الرابط'],['key','رمز الإدارة'],['type','نوع المناسبة'],['date','تاريخ المناسبة'],['from','بداية مدة التأجير'],['to','نهاية مدة التأجير'],['items','المقتنيات والخدمات'],['total','قيمة الحجز'],['paid','الدفعة المطلوبة']].find(([n])=>!v(n));
   if(need){$('#err').textContent='أكمل خانة: '+need[1];return}
   if(+v('paid')>+v('total')){$('#err').textContent='الدفعة المطلوبة أكبر من قيمة الحجز.';return}
-  $('#err').textContent='';
-  const B={ref:v('ref'),type:v('type'),date:v('date'),from:v('from'),to:v('to'),city:v('city'),venue:v('venue'),area:v('area'),items:v('items'),total:v('total'),paid:v('paid'),deposit:v('deposit'),notes:v('notes'),createdAt:new Date().toISOString()};
-  const url=location.origin+location.pathname.replace(/new\/?(index\.html)?$/,'')+'#'+enc(B);
-  $('#link').value=url;$('#view').href=url;
+  $('#err').textContent='';btnG.disabled=true;btnG.firstChild.textContent='جارٍ إنشاء الرابط...';
+  const B={ref:v('ref'),type:v('type'),date:v('date'),from:v('from'),to:v('to'),city:v('city'),venue:v('venue'),area:v('area'),items:v('items'),total:v('total'),paid:v('paid'),deposit:v('deposit'),notes:v('notes')};
+  let r=null;
+  try{r=await (await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'register',key:v('key'),slug:v('slug'),booking:B})})).json()}catch(_){}
+  btnG.disabled=false;btnG.firstChild.textContent='إنشاء رابط العقد';
+  if(!r||r.status!=='ok'||!r.id){$('#err').textContent=(r&&MSG[r.status])||'تعذّر الاتصال بالخادم، تحقق من الإنترنت وحاول مرة أخرى.';if(r&&r.status==='unauthorized'){try{localStorage.removeItem(KEY)}catch(_){}}return}
+  try{localStorage.setItem(KEY,v('key'))}catch(_){}
+  const url=location.origin+'/contract/'+r.id;
+  $('#link').value=url;$('#view').href=url;$('#refOut').textContent=B.ref;
   $('#wa').href='https://wa.me/?text='+encodeURIComponent('حيّاك الله، هذا رابط عقد تأجير وتجهيز مناسبتك مع فهدة بلانر. فضلًا اقرأ البنود وعبّئ بياناتك ووقّع وأرفق إيصال الحوالة:\n'+url);
+  $('#copy').lastChild.textContent='نسخ الرابط';
+  $('#st').textContent='سُجّل الحجز، والرابط جاهز للإرسال.';
   $('#out').hidden=false;$('#out').scrollIntoView({behavior:'smooth'});
-  try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'register',booking:B})});$('#st').textContent='سُجّلت تفاصيل الحجز للتحقق منها عند توقيع العميل.'}
-  catch(_){$('#st').textContent='تعذّر تسجيل تفاصيل الحجز، الرابط يعمل لكن طابق التفاصيل يدويًا عند وصول العقد.'}
   g.ref.value=newRef();
 });
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#link').value);$('#copy').lastChild.textContent='تم النسخ'}catch(_){$('#link').select()}};

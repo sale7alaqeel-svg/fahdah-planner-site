@@ -3,6 +3,7 @@
  * 1) طلبات التوظيف من /careers
  * 2) عقود التأجير من /contract: تسجيل تفاصيل الحجز، ثم استلام العقد الموقّع وإرسال نسخته للعميل و info@
  * يُلصق في https://script.google.com وأنت مسجّل بحساب info@fahdahplanner.sa
+ * يلزم إضافة خاصية ADMIN_KEY في Project Settings > Script Properties (رمز إنشاء العقود، لا يُكتب هنا)
  */
 const TO = 'info@fahdahplanner.sa';
 const MAX_BYTES = 5 * 1024 * 1024;
@@ -96,6 +97,26 @@ const TERMS = {
  "bless": "مع خالص تمنيات فهدة بلانر لكم بمناسبة سعيدة، وذكريات جميلة تدوم."
 };
 
+/* قراءة تفاصيل العقد للرابط المختصر fahdahplanner.sa/contract/<اسم>_<رقم> */
+function doGet(e) {
+  try {
+    const id = String((e && e.parameter && e.parameter.id) || '').toLowerCase();
+    if (!/^[a-z0-9]{1,20}_\d{1,5}$/.test(id)) return json({ status: 'bad-id' });
+    const props = PropertiesService.getScriptProperties();
+    const ref = props.getProperty('id_' + id);
+    const raw = ref && props.getProperty('b_' + ref);
+    if (!raw) return json({ status: 'not-found' });
+    if (props.getProperty('s_' + ref)) return json({ status: 'signed', ref: ref }); // لا تُعرض التفاصيل بعد التوقيع
+    return json({ status: 'ok', booking: JSON.parse(raw) });
+  } catch (err) {
+    console.error(err);
+    return json({ status: 'error' });
+  }
+}
+function json(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+
 function doPost(e) {
   try {
     const d = JSON.parse(e.postData.contents);
@@ -110,9 +131,7 @@ function doPost(e) {
 
 const clean = v => String(v == null ? '' : v).replace(/[<>]/g, '').slice(0, 2000);
 const esc = v => clean(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/\n/g, '<br>');
-function out(status) {
-  return ContentService.createTextOutput(JSON.stringify({ status: status })).setMimeType(ContentService.MimeType.JSON);
-}
+function out(status) { return json({ status: status }); }
 
 /* ---------- الوظائف ---------- */
 function careers(d) {
@@ -134,16 +153,26 @@ function careers(d) {
 }
 
 /* ---------- العقود ---------- */
-const BOOKING_KEYS = ['ref', 'type', 'date', 'from', 'to', 'city', 'venue', 'area', 'items', 'total', 'paid', 'deposit', 'notes'];
+const BOOKING_KEYS = ['ref', 'id', 'type', 'date', 'from', 'to', 'city', 'venue', 'area', 'items', 'total', 'paid', 'deposit', 'notes'];
 const pick = b => BOOKING_KEYS.reduce((o, k) => (o[k] = clean(b && b[k]), o), {});
 
 function registerBooking(d) {
+  const props = PropertiesService.getScriptProperties();
+  const key = props.getProperty('ADMIN_KEY');
+  if (!key) return out('no-admin-key');
+  if (String(d.key || '') !== key) return out('unauthorized');
   const b = pick(d.booking);
   if (!/^FP-\d{6}-[0-9A-Z]{4}$/.test(b.ref)) return out('bad-ref');
-  const props = PropertiesService.getScriptProperties();
-  if (props.getProperty('b_' + b.ref)) return out('exists'); // first registration wins
-  props.setProperty('b_' + b.ref, JSON.stringify(b));
-  return out('ok');
+  const name = String(d.slug || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20) || 'client';
+  const lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    if (props.getProperty('b_' + b.ref)) return out('exists'); // first registration wins
+    const n = Number(props.getProperty('n_' + name) || 0) + 1;
+    const id = name + '_' + n;
+    b.id = id;
+    props.setProperties({ ['n_' + name]: String(n), ['id_' + id]: b.ref, ['b_' + b.ref]: JSON.stringify(b) });
+    return json({ status: 'ok', id: id });
+  } finally { lock.releaseLock(); }
 }
 
 function signContract(d) {
@@ -152,9 +181,10 @@ function signContract(d) {
   const sent = pick(d.booking);
   const props = PropertiesService.getScriptProperties();
   const storedRaw = props.getProperty('b_' + sent.ref);
-  const stored = storedRaw ? JSON.parse(storedRaw) : null;
-  const diffs = stored ? BOOKING_KEYS.filter(k => String(stored[k]) !== String(sent[k])) : null;
-  const b = stored || sent; // trust the version Fahdah registered
+  if (!storedRaw) return out('not-found'); // لا يُقبل إلا عقد أنشأته فهدة بلانر
+  const stored = JSON.parse(storedRaw);
+  const diffs = BOOKING_KEYS.filter(k => String(stored[k] == null ? '' : stored[k]) !== String(sent[k]));
+  const b = stored; // trust the version Fahdah registered
   const lock = LockService.getScriptLock(); lock.waitLock(10000);
   const already = props.getProperty('s_' + b.ref);
   if (!already) props.setProperty('s_' + b.ref, new Date().toISOString());
@@ -172,8 +202,7 @@ function signContract(d) {
 
   // إلى فهدة بلانر
   let warn = '';
-  if (!stored) warn = '<p style="background:#FFF1E0;padding:12px;border-radius:8px">⚠️ هذا العقد لا يقابله حجز مسجّل من صفحة إنشاء العقد. طابق التفاصيل يدويًا قبل التأكيد.</p>';
-  else if (diffs.length) warn = '<p style="background:#FDE2DC;padding:12px;border-radius:8px">⚠️ تفاصيل الحجز في رابط العميل مختلفة عن المسجّلة في: ' + diffs.join('، ') + '. العقد أدناه بالتفاصيل المسجّلة الأصلية.</p>';
+  if (diffs.length) warn = '<p style="background:#FDE2DC;padding:12px;border-radius:8px">⚠️ تفاصيل الحجز في رابط العميل مختلفة عن المسجّلة في: ' + diffs.join('، ') + '. العقد أدناه بالتفاصيل المسجّلة الأصلية.</p>';
   if (already) warn += '<p style="background:#FFF1E0;padding:12px;border-radius:8px">ℹ️ هذا العقد سبق توقيعه بتاريخ ' + already + '، وهذه نسخة توقيع ثانية.</p>';
   MailApp.sendEmail({
     to: TO, replyTo: clean(c.email), name: 'موقع فهدة بلانر',
