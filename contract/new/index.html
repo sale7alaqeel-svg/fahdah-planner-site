@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#250009">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<title>إنشاء عقد جديد | فهدة بلانر</title>
+<link rel="icon" type="image/png" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/contract.css">
+</head>
+<body class="deep">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="m20 11-8.5 8.5a5 5 0 0 1-7-7L13 4a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4L14.5 7"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></g></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></symbol>
+</svg>
+<header class="top">
+  <a class="brand" href="../../" aria-label="فهدة بلانر"><img src="../../assets/emblem.webp" alt="" width="32" height="40"><span class="wm" role="img" aria-label="فهدة بلانر FAHDAH PLANNER"></span></a>
+  <span class="tag">للاستخدام الداخلي</span>
+</header>
+<div class="wrap">
+  <section class="hero rv"><h1>إنشاء <b>عقد</b> جديد</h1><p>عبّئ تفاصيل الحجز، ثم أرسل الرابط للعميل ليكمل بياناته ويوقّع.</p><div class="orn"><i></i></div></section>
+  <form id="g" class="card rv" novalidate>
+    <div class="grid">
+      <label class="f"><span class="lab">نوع المناسبة <i>*</i></span>
+        <select name="type" required><option value="" disabled selected>اختر</option><option>حفل تخرج</option><option>عيد</option><option>استقبال مولود</option><option>حفلة شبكة (ملكة)</option><option>زواج مختصر</option><option>حفلة عامة</option></select></label>
+      <label class="f"><span class="lab">تاريخ المناسبة <i>*</i></span><input type="date" name="date" required></label>
+      <label class="f"><span class="lab">بداية مدة التأجير <i>*</i></span><input type="time" name="from" required></label>
+      <label class="f"><span class="lab">نهاية مدة التأجير <i>*</i></span><input type="time" name="to" required></label>
+      <label class="f"><span class="lab">المدينة <i>*</i></span><select name="city" required><option>بريدة</option><option>عنيزة</option><option>الرس</option><option>البكيرية</option><option>أخرى في القصيم</option></select></label>
+      <label class="f"><span class="lab">نوع الموقع <i>*</i></span><select name="venue" required><option>منزل</option><option>استراحة</option><option>شاليه</option><option>جناح ولادة في مستشفى</option></select></label>
+      <label class="f full"><span class="lab">الحي أو وصف الموقع</span><input type="text" name="area" placeholder="مثال: حي الريان"></label>
+      <label class="f full"><span class="lab">المقتنيات والخدمات <i>*</i></span><textarea name="items" required placeholder="سطر لكل بند، مثال:&#10;طاولة ضيافة ذهبية × 2&#10;مضيفة قهوة × 1&#10;ستاند اسم مع ورد طبيعي"></textarea></label>
+      <label class="f"><span class="lab">قيمة الحجز الإجمالية (ر.س) <i>*</i></span><input type="number" name="total" min="0" step="1" inputmode="numeric" required></label>
+      <label class="f"><span class="lab">الدفعة المطلوبة الآن (ر.س) <i>*</i></span><input type="number" name="paid" min="0" step="1" inputmode="numeric" required></label>
+      <label class="f"><span class="lab">التأمين المالي المسترد (ر.س)</span><input type="number" name="deposit" min="0" step="1" inputmode="numeric" placeholder="اتركه فارغًا إن لم يوجد"></label>
+      <label class="f"><span class="lab">رقم العقد</span><input type="text" name="ref" dir="ltr" readonly></label>
+      <label class="f full"><span class="lab">ملاحظات إضافية</span><textarea name="notes" style="min-height:80px"></textarea></label>
+      <div class="f full"><p class="err" id="err" role="alert"></p>
+        <div class="actions"><button class="btn" type="submit">إنشاء رابط العقد<svg><use href="#i-ar"/></svg></button></div></div>
+    </div>
+  </form>
+  <section class="card" id="out" hidden>
+    <h2>رابط العقد جاهز</h2>
+    <p class="hint" style="margin:0 0 10px">أرسله للعميل. أي تعديل على تفاصيل الحجز يحتاج إنشاء رابط جديد.</p>
+    <input type="text" id="link" dir="ltr" readonly>
+    <div class="actions"><button type="button" class="btn" id="copy"><svg><use href="#i-copy"/></svg>نسخ الرابط</button><a class="btn ghost" id="wa" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>إرسال عبر واتساب</a><a class="btn ghost" id="view" target="_blank" rel="noopener">معاينة العقد</a></div>
+    <p class="status" id="st"></p>
+  </section>
+</div>
+<script>
+const ENDPOINT='https://script.google.com/macros/s/AKfycbyyWjzrjzuyqARPLOeGN5-42L3O702pqTRxmJU9Rg21RzlAd1blOKR1GtwfPZjpzeOm/exec';
+const $=s=>document.querySelector(s);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+const watch=()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));
+const enc=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let s='';b.forEach(c=>s+=String.fromCharCode(c));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const dec=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');const s=atob(t);return JSON.parse(new TextDecoder().decode(Uint8Array.from(s,c=>c.charCodeAt(0))))};
+const money=v=>v===''||v==null?'':Number(v).toLocaleString('ar-SA')+' ر.س';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+watch();
+const g=$('#g');
+const newRef=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0'),r=crypto.getRandomValues(new Uint32Array(1))[0].toString(36).toUpperCase().slice(0,4).padStart(4,'0');return `FP-${String(d.getFullYear()).slice(2)}${p(d.getMonth()+1)}${p(d.getDate())}-${r}`};
+g.ref.value=newRef();
+g.addEventListener('submit',async e=>{
+  e.preventDefault();const v=n=>(g[n].value||'').trim();
+  const need=[['type','نوع المناسبة'],['date','تاريخ المناسبة'],['from','بداية مدة التأجير'],['to','نهاية مدة التأجير'],['items','المقتنيات والخدمات'],['total','قيمة الحجز'],['paid','الدفعة المطلوبة']].find(([n])=>!v(n));
+  if(need){$('#err').textContent='أكمل خانة: '+need[1];return}
+  if(+v('paid')>+v('total')){$('#err').textContent='الدفعة المطلوبة أكبر من قيمة الحجز.';return}
+  $('#err').textContent='';
+  const B={ref:v('ref'),type:v('type'),date:v('date'),from:v('from'),to:v('to'),city:v('city'),venue:v('venue'),area:v('area'),items:v('items'),total:v('total'),paid:v('paid'),deposit:v('deposit'),notes:v('notes'),createdAt:new Date().toISOString()};
+  const url=location.origin+location.pathname.replace(/new\/?(index\.html)?$/,'')+'#'+enc(B);
+  $('#link').value=url;$('#view').href=url;
+  $('#wa').href='https://wa.me/?text='+encodeURIComponent('حيّاك الله، هذا رابط عقد تأجير وتجهيز مناسبتك مع فهدة بلانر. فضلًا اقرأ البنود وعبّئ بياناتك ووقّع وأرفق إيصال الحوالة:\n'+url);
+  $('#out').hidden=false;$('#out').scrollIntoView({behavior:'smooth'});
+  try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'register',booking:B})});$('#st').textContent='سُجّلت تفاصيل الحجز للتحقق منها عند توقيع العميل.'}
+  catch(_){$('#st').textContent='تعذّر تسجيل تفاصيل الحجز، الرابط يعمل لكن طابق التفاصيل يدويًا عند وصول العقد.'}
+  g.ref.value=newRef();
+});
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#link').value);$('#copy').lastChild.textContent='تم النسخ'}catch(_){$('#link').select()}};
+</script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#250009">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<title>عقد تأجير وتجهيز المناسبات | فهدة بلانر</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/contract.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="m20 11-8.5 8.5a5 5 0 0 1-7-7L13 4a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4L14.5 7"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></g></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></symbol>
+</svg>
+<div class="prog" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <a class="brand" href="../" aria-label="فهدة بلانر"><img src="../assets/emblem.webp" alt="" width="32" height="40"><span class="wm" role="img" aria-label="فهدة بلانر FAHDAH PLANNER"></span></a>
+  <span class="tag" id="refTag"></span>
+</header>
+
+<div class="wrap">
+  <section class="hero rv">
+    <h1>عقد تأجير وتجهيز <b>المناسبات</b></h1>
+    <p>مؤسسة فهدة بلانر للحفلات والمناسبات</p>
+    <div class="orn"><i></i></div>
+    <ol class="steps" id="steps">
+      <li class="on"><b>١</b><span>تفاصيل الحجز</span></li>
+      <li><b>٢</b><span>بياناتك</span></li>
+      <li><b>٣</b><span>البنود</span></li>
+      <li><b>٤</b><span>التوقيع والإيصال</span></li>
+    </ol>
+  </section>
+
+  <div id="bad" class="bad card" hidden>
+    <h2 style="justify-content:center">الرابط غير مكتمل</h2>
+    <p>يبدو أن رابط العقد ناقص أو تم تعديله. فضلًا تواصل مع فهدة بلانر عبر واتساب لإرسال الرابط من جديد.</p>
+    <div class="actions" style="justify-content:center"><a class="btn" href="https://wa.me/966531307477" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>تواصل عبر واتساب</a></div>
+  </div>
+
+  <form id="form" novalidate hidden>
+    <section class="card rv" data-step="0">
+      <h2><span class="n">١</span>تفاصيل الحجز</h2>
+      <dl class="sum" id="sum"></dl>
+      <p class="ref"><span>رقم العقد: <b id="refNo"></b></span><span>تفاصيل الحجز جزء لا يتجزأ من هذا العقد</span></p>
+    </section>
+
+    <section class="card rv" data-step="1">
+      <h2><span class="n">٢</span>بيانات العميل</h2>
+      <div class="grid">
+        <label class="f full"><span class="lab">الاسم الكامل (كما في الهوية) <i>*</i></span><input type="text" name="name" autocomplete="name" required></label>
+        <label class="f"><span class="lab">رقم الهوية أو الإقامة <i>*</i></span><input type="text" name="nid" dir="ltr" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="1XXXXXXXXX" required></label>
+        <label class="f"><span class="lab">تاريخ الميلاد <i>*</i></span><input type="date" name="dob" required></label>
+        <label class="f"><span class="lab">رقم الجوال <i>*</i></span><input type="tel" name="phone" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="05X XXX XXXX" required></label>
+        <label class="f"><span class="lab">البريد الإلكتروني <i>*</i></span><input type="email" name="email" dir="ltr" autocomplete="email" placeholder="name@example.com" required><span class="hint">تصلك عليه نسخة العقد الموقّع.</span></label>
+      </div>
+    </section>
+
+    <section class="card" data-step="2">
+      <h2 class="rv"><span class="n">٣</span>بنود العقد</h2>
+      <p class="intro-t rv">حرصًا من فهدة بلانر على تقديم تجربة تليق بمناسبات عملائها، وحفظًا للحقوق المتبادلة، اتفق الطرفان على الأحكام الآتية:</p>
+      <ol class="terms">
+        <li class="rv"><h3>المادة الأولى<small>أطراف العقد ومحله</small></h3><p>أُبرم هذا العقد بين مؤسسة فهدة بلانر للحفلات والمناسبات، ويشار إليها بـ«المؤسسة»، والعميل الموضحة بياناته في هذا العقد، ويشار إليه بـ«العميل»، وذلك لتأجير المقتنيات وتقديم الخدمات المحددة في تفاصيل الحجز، التي تعد جزءًا لا يتجزأ من هذا العقد.</p></li>
+        <li class="rv"><h3>المادة الثانية<small>الحجز والسداد</small></h3><p>يُعتمد الحجز بعد موافقة الطرفين والتحقق من استلام الدفعة المتفق عليها، وإرسال إشعار التأكيد للعميل، ويلتزم (العميل) بسداد المستحقات في المواعيد المحددة، وفق الأسعار والتفاصيل المعتمدة، ولا تُضاف أي رسوم غير متفق عليها إلا بموافقته أو بموجب استحقاق نظامي.</p></li>
+        <li class="rv"><h3>المادة الثالثة<small>مدة التأجير</small></h3><p>تبدأ مدة التأجير وتنتهي وفق التاريخ والساعات المحددة في تفاصيل الحجز، ولا تمتد إلى مدة إضافية إلا بموافقة (مؤسسة فهدة بلانر للحفلات والمناسبات) والاتفاق على مقابلها، وفي حال تأخر إعادة المقتنيات بسبب العميل دون اتفاق، يحق للمؤسسة المطالبة بأجرة المثل عن مدة التأخير والتعويض عن الضرر المستحق نظامًا.</p></li>
+        <li class="rv"><h3>المادة الرابعة<small>التزامات المؤسسة</small></h3><p>تلتزم المؤسسة بتوفير المقتنيات بحالة سليمة وصالحة للاستعمال، وتنفيذ الخدمات والتنسيقات وفق المواصفات والمواعيد المتفق عليها، ومعالجة أي نقص أو خلل يقع ضمن مسؤوليتها، مع حفظ حق العميل في الاسترداد أو التعويض متى كان له مقتضٍ نظامي.</p></li>
+        <li class="rv"><h3>المادة الخامسة<small>تجهيز موقع المناسبة</small></h3><p>يلتزم (العميل) بصحة بيانات الموقع، وتهيئته بما يلائم التجهيزات المتفق عليها، واستحصال الأذونات اللازمة من صاحب الموقع/المكان، وتمكين فريق (مؤسسة فهدة بلانر للحفلات والمناسبات) من الدخول والتركيب والاستلام في المواعيد المحددة، ويتحمل التكاليف الفعلية الناشئة عن تقصيره في ذلك، متى ثبتت واستحقت نظامًا.</p></li>
+        <li class="rv"><h3>المادة السادسة<small>المحافظة على المقتنيات</small></h3><p>يلتزم (العميل) بالمحافظة على المقتنيات المؤجرة واستعمالها فيما أُعدت له، واتخاذ العناية المعتادة لحمايتها من التلف أو الفقد أو العبث أو التعرض لمصادر الحرارة والمياه/الأمطار والعوامل المؤثرة في سلامتها، وإبلاغ المؤسسة فور حدوث أي ضرر، ولا يحق له تحريك أو تغيير مكان المقتنيات المؤجرة داخل الموقع المتفق عليه إلا بموافقة (مؤسسة فهدة بلانر للحفلات والمناسبات).</p></li>
+        <li class="rv"><h3>المادة السابعة<small>ملكية المقتنيات والتصرف فيها</small></h3><p>تبقى المقتنيات المؤجرة بجميع ملحقاتها ملكًا لـ(مؤسسة فهدة بلانر للحفلات والمناسبات)، ولا يجوز نقلها إلى موقع آخر، أو فكها، أو تعديلها، أو إعادة تأجيرها، أو تسليمها للغير للتصرف فيها دون موافقة (مؤسسة فهدة بلانر للحفلات والمناسبات)، باستثناء ما تستلزمه الضرورة لحفظ سلامتها.</p></li>
+        <li class="rv"><h3>المادة الثامنة<small>التلف والفقد</small></h3><p>يتحمل (العميل) مسؤولية الأضرار أو المفقودات الناتجة عن تعديه أو تقصيره في المحافظة على المقتنيات، بما في ذلك ما ينشأ عن عدم اتخاذ العناية المعتادة تجاه تصرفات الحضور ومن يسمح لهم باستخدامها، ويُقدّر التعويض وفق تكلفة الإصلاح المعقولة، أو قيمة المقتنى المماثل عند تعذر إصلاحه أو فقده، مع مراعاة حالته وقيمته وقت الضرر، ولا يشمل ذلك آثار الاستعمال المعتاد أو العيوب السابقة للتسليم.</p></li>
+        <li class="rv"><h3>المادة التاسعة<small>التسليم والاستلام</small></h3><p>يجوز للطرفين إثبات حالة المقتنيات وأعدادها بالصور ومحاضر التسليم والاستلام عبر حسابات التواصل الرسمية لـ(مؤسسة فهدة بلانر للحفلات والمناسبات)، ويلتزم (العميل) بتمكين المؤسسة من استرداد مقتنياتها في الموعد المحدد، وتوثق (مؤسسة فهدة بلانر للحفلات والمناسبات) أي نقص أو ضرر عند الاستلام أو فور اكتشافه خلال مدة الفحص المعقولة حتى ثلاثة أيام من استلامها، مع إشعار العميل وإتاحة الفرصة له لإبداء ملاحظاته.</p></li>
+        <li class="rv"><h3>المادة العاشرة<small>التأمين المالي</small></h3><p>إذا اتفق الطرفان على مبلغ تأمين مالي مسترد، فيُحدد مقداره بصورة مستقلة عن قيمة الحجز، ويُعاد خلال ثلاثة أيام عمل من استلام المقتنيات وفحصها، مع جواز استقطاع المستحقات الثابتة والموثقة نظامًا، وإشعار العميل بتفاصيلها وإعادة الجزء غير المتنازع عليه.</p></li>
+        <li class="rv"><h3>المادة الحادية عشرة<small>الإلغاء والتأجيل</small></h3><p>تخضع طلبات الإلغاء والتأجيل للسياسة الموضحة في تفاصيل الحجز والمعتمدة من الطرفين قبل إبرام العقد، والتي يلتزم فيها (العميل) بإشعار (مؤسسة فهدة بلانر للحفلات والمناسبات) بمدة كافية (10 أيام قبل يوم المناسبة المتفق عليه) في الإلغاء أو التأجيل، ويُراعى في تسوية المبالغ المدفوعة ما تم تنفيذه من خدمات وما تكبدته (مؤسسة فهدة بلانر للحفلات والمناسبات) من تكاليف وأضرار مستحقة نظامًا، دون الإخلال بحقوق العميل النظامية في الفسخ والاسترداد.</p></li>
+        <li class="rv"><h3>المادة الثانية عشرة<small>التنسيقات والخدمات الخاصة</small></h3><p>تُنفّذ الطلبات المخصصة، بما فيها الأسماء واللوحات والورد الطبيعي والضيافة، وفق التفاصيل المعتمدة من العميل، وتخضع التعديلات اللاحقة لإمكانية التنفيذ والتكاليف المتفق عليها. وقد تطرأ فروق طبيعية يسيرة في الورد أو درجات الألوان لا تمس جوهر التنسيق، ولا يُستبدل عنصر أساسي متفق عليه إلا بموافقة (العميل).</p></li>
+        <li class="rv"><h3>المادة الثالثة عشرة<small>الظروف القاهرة</small></h3><p>إذا طرأت ظروف خارجة عن إرادة الطرفين تجعل تنفيذ الالتزام متعذرًا، يُخطر الطرف المتأثر الطرف الآخر فورًا، ويُبحث التأجيل أو إنهاء العقد وتسوية المستحقات وفق ما تم تنفيذه وما تقضي به الأنظمة، دون تحميل أي طرف مسؤولية ما لا يد له فيه.</p></li>
+        <li class="rv"><h3>المادة الرابعة عشرة<small>الخصوصية وحماية البيانات</small></h3><p>تلتزم (مؤسسة فهدة بلانر للحفلات والمناسبات) بالمحافظة على خصوصية (العميل)، ومعالجة بياناته بالقدر اللازم لإبرام العقد وتنفيذه وحفظ الحقوق والوفاء بالالتزامات النظامية، وفق نظام حماية البيانات الشخصية وسياسة الخصوصية. ولا تُنشر صور المناسبة أو بيانات (العميل) لأغراض تسويقية دون موافقة مستقلة منه، مع مراعاة حقوق الأشخاص الآخرين.</p></li>
+        <li class="rv"><h3>المادة الخامسة عشرة<small>التعاقد والمراسلات الإلكترونية</small></h3><p>يُقر الطرفان باعتماد وسائل التواصل الإلكترونية المحددة في العقد للإشعارات والمراسلات المتعلقة بالحجز، ويُعتد بالعقد والتوقيعات والسجلات والمراسلات الإلكترونية في الإثبات وفقًا للأنظمة المعمول بها. ولا تُعدّل الالتزامات المتفق عليها إلا بموافقة الطرفين.</p></li>
+        <li class="rv"><h3>المادة السادسة عشرة<small>تسوية المنازعات</small></h3><p>يسعى الطرفان إلى تسوية أي خلاف ينشأ عن هذا العقد وديًا، وفي حال تعذر ذلك يُحال النزاع إلى الجهة القضائية المختصة في المملكة العربية السعودية، دون إخلال بحق أي طرف في اللجوء إلى الجهات المختصة وفق الأنظمة.</p></li>
+      </ol>
+    </section>
+
+    <section class="card rv" data-step="3">
+      <h2><span class="n">٤</span>التوقيع وإيصال الحوالة</h2>
+      <div class="grid">
+        <div class="f full">
+          <span class="lab">توقيعك <i>*</i></span>
+          <div class="sig" id="sig"><canvas id="pad" aria-label="مساحة التوقيع"></canvas><span class="base"></span><span class="ph">وقّع هنا بإصبعك أو بالماوس</span></div>
+          <div class="sigbar"><span class="hint">وقّع داخل المساحة البيضاء</span><button type="button" class="link" id="clear">مسح التوقيع</button></div>
+        </div>
+        <div class="f full">
+          <span class="lab">إيصال الحوالة البنكية <i>*</i></span>
+          <label class="drop" id="drop"><svg><use href="#i-clip"/></svg><span id="dropT">أرفق صورة الإيصال أو ملف PDF (حتى 5 ميجابايت)</span><input type="file" name="receipt" id="receipt" accept="image/*,application/pdf,.pdf" required></label>
+        </div>
+        <label class="agree f full"><input type="checkbox" name="agree" id="agree" required><span><b style="color:var(--goldL)">الإقرار والموافقة: </b>أقرّ بصحة البيانات المقدمة مني، وبأهليتي النظامية للتعاقد، وباطلاعي على تفاصيل الحجز والشروط والأحكام وسياسة الإلغاء والاسترداد، وفهمي لها وموافقتي عليها، والتزامي بما يترتب على هذا العقد من حقوق والتزامات متبادلة.</span></label>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="f full">
+          <p class="err" id="err" role="alert"></p>
+          <div class="actions"><button class="btn" type="submit" id="send">موافق، وتوقيع العقد<svg><use href="#i-ar"/></svg></button><span class="status" id="status" aria-live="polite"></span></div>
+        </div>
+      </div>
+    </section>
+    <p class="bless rv">مع خالص تمنيات فهدة بلانر لكم بمناسبة سعيدة، وذكريات جميلة تدوم.</p>
+  </form>
+
+  <section class="card done" id="done" role="status">
+    <img src="../assets/emblem.webp" alt="" width="84" height="105">
+    <h2>تم توقيع العقد، شكرًا لك</h2>
+    <p>وصلت نسخة العقد إلى فهدة بلانر، وتصلك نسخة على بريدك الإلكتروني خلال دقائق. يُعتمد الحجز بعد التحقق من الحوالة وإرسال إشعار التأكيد لك.</p>
+    <p style="font-size:13px">رقم العقد: <b id="doneRef" style="color:var(--gold)"></b></p>
+    <div class="actions"><a class="btn ghost" href="https://wa.me/966531307477" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>تواصل عبر واتساب</a></div>
+  </section>
+</div>
+<p class="foot">جميع الحقوق محفوظة لمؤسسة فهدة بلانر للحفلات والمناسبات <span dir="ltr">2026</span> · السجل التجاري <span dir="ltr">7055584366</span></p>
+
+<script>
+const ENDPOINT='https://script.google.com/macros/s/AKfycbyyWjzrjzuyqARPLOeGN5-42L3O702pqTRxmJU9Rg21RzlAd1blOKR1GtwfPZjpzeOm/exec';
+const $=s=>document.querySelector(s);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+const watch=()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));
+const enc=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let s='';b.forEach(c=>s+=String.fromCharCode(c));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const dec=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');const s=atob(t);return JSON.parse(new TextDecoder().decode(Uint8Array.from(s,c=>c.charCodeAt(0))))};
+const money=v=>v===''||v==null?'':Number(v).toLocaleString('ar-SA')+' ر.س';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const TERMS_VERSION='1.0 (2026-12-11)';
+let B=null;
+try{B=dec(location.hash.slice(1));if(!B||!B.ref||!B.date||!B.total)throw 0}catch(_){B=null}
+if(!B){$('#bad').hidden=false}else{
+  $('#form').hidden=false;
+  $('#refTag').textContent=B.ref;$('#refNo').textContent=B.ref;$('#doneRef').textContent=B.ref;
+  const rows=[['نوع المناسبة',B.type],['تاريخ المناسبة',B.date?new Date(B.date+'T12:00').toLocaleDateString('ar-SA-u-ca-gregory',{weekday:'long',year:'numeric',month:'long',day:'numeric'}):''],
+    ['مدة التأجير',B.from&&B.to?`من ${B.from} إلى ${B.to}`:''],['الموقع',[B.venue,B.city,B.area].filter(Boolean).join('، ')],
+    ['المقتنيات والخدمات',B.items,'full'],['قيمة الحجز الإجمالية',money(B.total),'money'],['الدفعة المطلوبة الآن',money(B.paid),'money'],
+    ['التأمين المالي المسترد',B.deposit?money(B.deposit):'لا يوجد'],['ملاحظات',B.notes,'full']];
+  $('#sum').innerHTML=rows.filter(r=>r[1]).map(([k,v,c])=>`<div class="${c||''}"><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
+}
+watch();
+/* progress + steps */
+const secs=[...document.querySelectorAll('[data-step]')],stepsEl=[...document.querySelectorAll('#steps li')];
+addEventListener('scroll',()=>{const h=document.documentElement;$('#prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.5)k=i});stepsEl.forEach((l,i)=>l.classList.toggle('on',i<=k))},{passive:true});
+
+/* signature pad */
+const pad=$('#pad'),ctx=pad.getContext('2d');let drawing=false,inked=false,last=null;
+function size(){const r=pad.getBoundingClientRect(),d=devicePixelRatio||1,old=inked?pad.toDataURL():null;pad.width=r.width*d;pad.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#2A0610';
+  if(old){const im=new Image();im.onload=()=>ctx.drawImage(im,0,0,r.width,r.height);im.src=old}}
+size();addEventListener('resize',()=>size());
+const pt=e=>{const r=pad.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top,p:e.pressure||.5}};
+pad.addEventListener('pointerdown',e=>{drawing=true;pad.setPointerCapture(e.pointerId);last=pt(e);ctx.beginPath();ctx.arc(last.x,last.y,1.2,0,7);ctx.fillStyle='#2A0610';ctx.fill()});
+pad.addEventListener('pointermove',e=>{if(!drawing)return;const p=pt(e);ctx.lineWidth=1.6+p.p*1.8;ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.quadraticCurveTo(last.x,last.y,(last.x+p.x)/2,(last.y+p.y)/2);ctx.lineTo(p.x,p.y);ctx.stroke();last=p;
+  if(!inked){inked=true;$('#sig').classList.add('has')}});
+['pointerup','pointercancel','pointerleave'].forEach(t=>pad.addEventListener(t,()=>drawing=false));
+$('#clear').onclick=()=>{ctx.clearRect(0,0,pad.width,pad.height);inked=false;$('#sig').classList.remove('has')};
+
+const rc=$('#receipt');rc.addEventListener('change',()=>{const x=rc.files[0];$('#drop').classList.toggle('has',!!x);$('#dropT').textContent=x?x.name:'أرفق صورة الإيصال أو ملف PDF (حتى 5 ميجابايت)'});
+const f=$('#form');
+function age(d){const b=new Date(d),n=new Date();let a=n.getFullYear()-b.getFullYear();if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate()))a--;return a}
+function check(){
+  const v=n=>(f[n].value||'').trim();
+  if(v('name').split(/\s+/).length<3)return 'اكتب اسمك الكامل كما في الهوية (ثلاثي على الأقل).';
+  if(!/^[12]\d{9}$/.test(v('nid')))return 'رقم الهوية أو الإقامة يتكون من 10 أرقام ويبدأ بـ 1 أو 2.';
+  if(!v('dob'))return 'اكتب تاريخ ميلادك.';
+  if(age(v('dob'))<18)return 'يشترط أن يكون عمر المتعاقد 18 سنة فأكثر.';
+  if(!/^(05\d{8}|\+?9665\d{8})$/.test(v('phone').replace(/[\s-]/g,'')))return 'اكتب رقم جوال صحيح بصيغة 05XXXXXXXX.';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email')))return 'اكتب بريدًا إلكترونيًا صحيحًا.';
+  if(!inked)return 'فضلًا وقّع في مساحة التوقيع.';
+  const x=rc.files[0];if(!x)return 'أرفق إيصال الحوالة البنكية.';
+  if(!/^image\//.test(x.type)&&x.type!=='application/pdf'&&!/\.pdf$/i.test(x.name))return 'الإيصال يجب أن يكون صورة أو ملف PDF.';
+  if(x.size>5*1024*1024)return 'حجم الإيصال أكبر من 5 ميجابايت.';
+  if(!f.agree.checked)return 'يلزم الموافقة على الإقرار قبل توقيع العقد.';
+  return '';
+}
+const b64=file=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(file)});
+async function sha(t){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+function sigPng(){const c=document.createElement('canvas');c.width=pad.width;c.height=pad.height;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(pad,0,0);return c.toDataURL('image/png').split(',')[1]}
+f.addEventListener('submit',async e=>{
+  e.preventDefault();const m=check();$('#err').textContent=m;if(m){$('#err').scrollIntoView({behavior:'smooth',block:'center'});return}
+  if(f.website.value)return;
+  const v=n=>(f[n].value||'').trim(),btn=$('#send');btn.disabled=true;$('#status').textContent='جارٍ توقيع العقد وإرساله...';
+  try{
+    const x=rc.files[0];
+    const client={name:v('name'),nid:v('nid'),dob:v('dob'),phone:v('phone'),email:v('email')};
+    const d={action:'contract',termsVersion:TERMS_VERSION,booking:B,client,signedAtClient:new Date().toISOString(),ua:navigator.userAgent.slice(0,200),
+      sig:sigPng(),receipt:await b64(x),receiptName:x.name,receiptType:x.type||'application/pdf'};
+    d.fingerprint=await sha(JSON.stringify([TERMS_VERSION,B,client,d.sig]));
+    await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});
+    f.hidden=true;$('#done').classList.add('on');scrollTo({top:0,behavior:'smooth'});
+  }catch(_){$('#err').textContent='تعذّر الإرسال، تحقق من اتصالك وحاول مرة أخرى.';btn.disabled=false;$('#status').textContent=''}
+});
+</script>
+</body>
+</html>
