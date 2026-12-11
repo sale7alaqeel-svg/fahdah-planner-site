@@ -196,9 +196,11 @@ function signContract(d) {
   if (rBytes.length > MAX_BYTES) return out('too-big');
   const receipt = Utilities.newBlob(rBytes, clean(d.receiptType) || 'application/octet-stream', 'إيصال الحوالة - ' + b.ref + ' - ' + clean(d.receiptName));
 
-  const html = contractHtml(b, c, d.sig, signedAt, clean(d.fingerprint));
+  // الـPDF يحتاج الصورة مضمّنة، والبريد يحتاجها مرفقة داخليًا (Gmail يحجب صور data:)
+  const pdfHtml = contractHtml(b, c, 'data:image/png;base64,' + d.sig, signedAt, clean(d.fingerprint));
+  const html = contractHtml(b, c, 'cid:sig', signedAt, clean(d.fingerprint));
   let pdf = null;
-  try { pdf = Utilities.newBlob(html, 'text/html', 'contract.html').getAs('application/pdf').setName('عقد فهدة بلانر - ' + b.ref + '.pdf'); } catch (err) { console.error(err); }
+  try { pdf = Utilities.newBlob(pdfHtml, 'text/html', 'contract.html').getAs('application/pdf').setName('عقد فهدة بلانر - ' + b.ref + '.pdf'); } catch (err) { console.error(err); }
 
   // إلى فهدة بلانر
   let warn = '';
@@ -208,6 +210,7 @@ function signContract(d) {
     to: TO, replyTo: clean(c.email), name: 'موقع فهدة بلانر',
     subject: 'عقد موقّع ' + b.ref + ' - ' + clean(c.name) + ' - ' + b.date,
     htmlBody: warn + '<p dir="rtl" style="font-family:Tahoma">وصل عقد موقّع جديد. إيصال الحوالة والتوقيع مرفقان. تحقق من الحوالة ثم أرسل للعميل إشعار تأكيد الحجز.</p>' + html,
+    inlineImages: { sig: sigBlob },
     attachments: [pdf, receipt, sigBlob].filter(Boolean)
   });
   // إلى العميل
@@ -215,6 +218,7 @@ function signContract(d) {
     to: clean(c.email), replyTo: TO, name: 'فهدة بلانر',
     subject: 'نسخة عقد تأجير وتجهيز المناسبات - ' + b.ref,
     htmlBody: '<p dir="rtl" style="font-family:Tahoma;font-size:15px">حيّاك الله ' + esc(c.name) + '،<br>شكرًا لاختيارك فهدة بلانر. هذه نسختك من العقد الموقّع. يُعتمد الحجز بعد التحقق من الحوالة وإرسال إشعار التأكيد لك.</p>' + html,
+    inlineImages: { sig: sigBlob },
     attachments: [pdf].filter(Boolean)
   });
   return out('ok');
@@ -241,7 +245,7 @@ function contractHtml(b, c, sig, signedAt, fp) {
     TERMS.terms.map(t => '<p><b style="color:#39000F">' + t[0] + ': ' + t[1] + '</b><br>' + t[2] + '</p>').join('') +
     '<p style="background:#F6EADF;padding:10px;border-radius:6px"><b>الإقرار والموافقة: </b>' + TERMS.ack + '</p>' +
     '<table style="width:100%;margin-top:14px" cellpadding="6"><tr><td style="width:50%;vertical-align:top"><b>توقيع العميل</b><br>' + esc(c.name) +
-    '<br><img src="data:image/png;base64,' + sig + '" style="width:240px;border-bottom:1px solid #C9A36A"></td>' +
+    '<br><img src="' + sig + '" style="width:240px;border-bottom:1px solid #C9A36A"></td>' +
     '<td style="vertical-align:top"><b>تاريخ ووقت التوقيع</b><br>' + signedAt + '<br><b>بصمة العقد</b><br><span style="font-size:10px;direction:ltr">' + fp + '</span></td></tr></table>' +
     '<p style="text-align:center;color:#8A6534;margin-top:16px">' + TERMS.bless + '</p></div>';
 }
