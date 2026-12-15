@@ -73,23 +73,23 @@ html.anim .rv{visibility:hidden}
 /* intro: a wine velvet stage curtain, CSS only so it can never trap the page.
    Each half is cut into ten vertical strips of one velvet photo whose right edge ends on a fold.
    The leading strips move first, so the straight pleats bunch softly toward the side, and the
-   gathered cloth glides on out of view. */
+   gathered cloth glides on out of view, all in one steady, even motion. */
 .intro{position:fixed;inset:0;z-index:100;pointer-events:none;overflow:hidden;
-  --pw:50.6vw;--bw:max(50.6vw,69.1vh);--sw:calc(var(--pw) / 10);--d:.5s;--g:3s;--e:cubic-bezier(.42,0,.18,1);
-  animation:gone 0s linear 4.9s forwards}
+  --pw:50.6vw;--bw:max(50.6vw,69.1vh);--sw:calc(var(--pw) / 10);--d:.5s;--g:3.4s;
+  animation:gone 0s linear 4s forwards}
 .intro .c{position:absolute;top:0;bottom:0;left:0;width:var(--pw)}
 .intro .c.r{left:auto;right:0;transform:scaleX(-1)}
 .intro .p{position:absolute;inset:0;will-change:transform,opacity;
-  animation:leave 1.5s cubic-bezier(.5,0,.3,1) calc(var(--d) + var(--g) * .72) forwards}
+  animation:leave var(--g) linear var(--d) forwards}
 .intro .s{position:absolute;top:0;bottom:0;left:calc(var(--sw) * var(--i));width:calc(var(--sw) + 1px);
   background:#2A000B url(assets/velvet.webp) no-repeat;background-size:var(--bw) auto;
   background-position:calc(var(--pw) - var(--bw) - var(--sw) * var(--i)) 100%;
   transform-origin:0 50%;will-change:transform;
-  animation:gather var(--g) var(--e) calc(var(--d) + (9 - var(--i)) * 45ms) both}
+  animation:gather calc(var(--g) - (9 - var(--i)) * 45ms) linear calc(var(--d) + (9 - var(--i)) * 45ms) both}
 /* a soft shadow where one strip folds over the next */
 .intro .s::before{content:"";position:absolute;inset:0 auto 0 -10px;width:22px;opacity:0;
   background:linear-gradient(90deg,transparent,rgba(12,0,4,.4) 55%,transparent);
-  animation:fold var(--g) var(--e) calc(var(--d) + (9 - var(--i)) * 45ms) both}
+  animation:fold calc(var(--g) - (9 - var(--i)) * 45ms) linear calc(var(--d) + (9 - var(--i)) * 45ms) both}
 .intro .s:first-child::before{display:none}
 /* the leading edge turns back like a real fold and casts a soft shadow */
 .intro .s:last-child{width:var(--sw);box-shadow:10px 0 26px -6px rgba(8,0,3,.7)}
@@ -100,7 +100,7 @@ html.anim .rv{visibility:hidden}
   animation:fadeLt 1.6s ease calc(var(--d) + .2s) forwards}
 @keyframes gather{to{transform:translateX(calc(var(--sw) * var(--i) * -.7)) scaleX(.3)}}
 @keyframes fold{0%,30%{opacity:0}75%,100%{opacity:1}}
-@keyframes leave{60%{opacity:1}to{transform:translateX(calc(var(--pw) * -.36));opacity:0}}
+@keyframes leave{72%{opacity:1}to{transform:translateX(calc(var(--pw) * -.36));opacity:0}}
 @keyframes fadeLt{to{opacity:0}}
 @keyframes fadeOut{to{opacity:0;transform:scale(.97)}}
 @keyframes gone{to{visibility:hidden}}
