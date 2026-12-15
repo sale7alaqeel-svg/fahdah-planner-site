@@ -219,3 +219,5 @@ h1 .l2{display:block}
   .ref{flex-direction:column;gap:2px}
 }
 @media(hover:none){.btn:hover{transform:none}}
+
+.terms h3 .tn{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--wine3);background:linear-gradient(135deg,#F1DDC4,#C9A36A)}

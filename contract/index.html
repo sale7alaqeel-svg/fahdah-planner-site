@@ -65,6 +65,8 @@
         <label class="f full" data-f="name"><span class="lab">الاسم الكامل (كما في الهوية) <i>*</i></span><input type="text" name="name" autocomplete="name" enterkeyhint="next" required></label>
         <label class="f" data-f="nid"><span class="lab">رقم الهوية أو الإقامة <i>*</i></span><input type="text" name="nid" dir="ltr" inputmode="numeric" pattern="[0-9]*" maxlength="10" autocomplete="off" enterkeyhint="next" placeholder="1XXXXXXXXX" required></label>
         <label class="f" data-f="phone"><span class="lab">رقم الجوال <i>*</i></span><input type="tel" name="phone" dir="ltr" inputmode="tel" autocomplete="tel-national" enterkeyhint="next" maxlength="14" placeholder="05X XXX XXXX" required></label>
+        <label class="f" data-f="phone2"><span class="lab">رقم جوال احتياطي <i>*</i></span><input type="tel" name="phone2" dir="ltr" inputmode="tel" autocomplete="off" enterkeyhint="next" maxlength="14" placeholder="05X XXX XXXX" required><span class="hint">لمن توكّله بالتواصل معنا بدلًا عنك عند الحاجة (البند ٧).</span></label>
+        <label class="f" data-f="phone2Name"><span class="lab">اسم صاحب الرقم الاحتياطي</span><input type="text" name="phone2Name" autocomplete="off" enterkeyhint="next" placeholder="اختياري"></label>
         <div class="f full" data-f="dob" role="group" aria-labelledby="dobL">
           <span class="lab" id="dobL">تاريخ الميلاد <i>*</i></span>
           <div class="dob">
@@ -79,24 +81,15 @@
 
     <section class="card" data-step="2">
       <h2 class="rv"><span class="n">٣</span>بنود العقد</h2>
-      <p class="intro-t rv">حرصًا من فهدة بلانر على تقديم تجربة تليق بمناسبات عملائها، وحفظًا للحقوق المتبادلة، اتفق الطرفان على الأحكام الآتية:</p>
+      <p class="intro-t rv">حرصًا من فهدة بلانر على تقديم تجربة تليق بمناسباتكم، وحفظًا لحقوق الطرفين، اتُّفق على ما يلي:</p>
       <ol class="terms">
-        <li class="rv"><h3>المادة الأولى<small>أطراف العقد ومحله</small></h3><p>أُبرم هذا العقد بين مؤسسة فهدة بلانر للحفلات والمناسبات، ويشار إليها بـ«المؤسسة»، والعميل الموضحة بياناته في هذا العقد، ويشار إليه بـ«العميل»، وذلك لتأجير المقتنيات وتقديم الخدمات المحددة في تفاصيل الحجز، التي تعد جزءًا لا يتجزأ من هذا العقد.</p></li>
-        <li class="rv"><h3>المادة الثانية<small>الحجز والسداد</small></h3><p>يُعتمد الحجز بعد موافقة الطرفين والتحقق من استلام الدفعة المتفق عليها، وإرسال إشعار التأكيد للعميل، ويلتزم (العميل) بسداد المستحقات في المواعيد المحددة، وفق الأسعار والتفاصيل المعتمدة، ولا تُضاف أي رسوم غير متفق عليها إلا بموافقته أو بموجب استحقاق نظامي.</p></li>
-        <li class="rv"><h3>المادة الثالثة<small>مدة التأجير</small></h3><p>تبدأ مدة التأجير وتنتهي وفق التاريخ والساعات المحددة في تفاصيل الحجز، ولا تمتد إلى مدة إضافية إلا بموافقة (مؤسسة فهدة بلانر للحفلات والمناسبات) والاتفاق على مقابلها، وفي حال تأخر إعادة المقتنيات بسبب العميل دون اتفاق، يحق للمؤسسة المطالبة بأجرة المثل عن مدة التأخير والتعويض عن الضرر المستحق نظامًا.</p></li>
-        <li class="rv"><h3>المادة الرابعة<small>التزامات المؤسسة</small></h3><p>تلتزم المؤسسة بتوفير المقتنيات بحالة سليمة وصالحة للاستعمال، وتنفيذ الخدمات والتنسيقات وفق المواصفات والمواعيد المتفق عليها، ومعالجة أي نقص أو خلل يقع ضمن مسؤوليتها، مع حفظ حق العميل في الاسترداد أو التعويض متى كان له مقتضٍ نظامي.</p></li>
-        <li class="rv"><h3>المادة الخامسة<small>تجهيز موقع المناسبة</small></h3><p>يلتزم (العميل) بصحة بيانات الموقع، وتهيئته بما يلائم التجهيزات المتفق عليها، واستحصال الأذونات اللازمة من صاحب الموقع/المكان، وتمكين فريق (مؤسسة فهدة بلانر للحفلات والمناسبات) من الدخول والتركيب والاستلام في المواعيد المحددة، ويتحمل التكاليف الفعلية الناشئة عن تقصيره في ذلك، متى ثبتت واستحقت نظامًا.</p></li>
-        <li class="rv"><h3>المادة السادسة<small>المحافظة على المقتنيات</small></h3><p>يلتزم (العميل) بالمحافظة على المقتنيات المؤجرة واستعمالها فيما أُعدت له، واتخاذ العناية المعتادة لحمايتها من التلف أو الفقد أو العبث أو التعرض لمصادر الحرارة والمياه/الأمطار والعوامل المؤثرة في سلامتها، وإبلاغ المؤسسة فور حدوث أي ضرر، ولا يحق له تحريك أو تغيير مكان المقتنيات المؤجرة داخل الموقع المتفق عليه إلا بموافقة (مؤسسة فهدة بلانر للحفلات والمناسبات).</p></li>
-        <li class="rv"><h3>المادة السابعة<small>ملكية المقتنيات والتصرف فيها</small></h3><p>تبقى المقتنيات المؤجرة بجميع ملحقاتها ملكًا لـ(مؤسسة فهدة بلانر للحفلات والمناسبات)، ولا يجوز نقلها إلى موقع آخر، أو فكها، أو تعديلها، أو إعادة تأجيرها، أو تسليمها للغير للتصرف فيها دون موافقة (مؤسسة فهدة بلانر للحفلات والمناسبات)، باستثناء ما تستلزمه الضرورة لحفظ سلامتها.</p></li>
-        <li class="rv"><h3>المادة الثامنة<small>التلف والفقد</small></h3><p>يتحمل (العميل) مسؤولية الأضرار أو المفقودات الناتجة عن تعديه أو تقصيره في المحافظة على المقتنيات، بما في ذلك ما ينشأ عن عدم اتخاذ العناية المعتادة تجاه تصرفات الحضور ومن يسمح لهم باستخدامها، ويُقدّر التعويض وفق تكلفة الإصلاح المعقولة، أو قيمة المقتنى المماثل عند تعذر إصلاحه أو فقده، مع مراعاة حالته وقيمته وقت الضرر، ولا يشمل ذلك آثار الاستعمال المعتاد أو العيوب السابقة للتسليم.</p></li>
-        <li class="rv"><h3>المادة التاسعة<small>التسليم والاستلام</small></h3><p>يجوز للطرفين إثبات حالة المقتنيات وأعدادها بالصور ومحاضر التسليم والاستلام عبر حسابات التواصل الرسمية لـ(مؤسسة فهدة بلانر للحفلات والمناسبات)، ويلتزم (العميل) بتمكين المؤسسة من استرداد مقتنياتها في الموعد المحدد، وتوثق (مؤسسة فهدة بلانر للحفلات والمناسبات) أي نقص أو ضرر عند الاستلام أو فور اكتشافه خلال مدة الفحص المعقولة حتى ثلاثة أيام من استلامها، مع إشعار العميل وإتاحة الفرصة له لإبداء ملاحظاته.</p></li>
-        <li class="rv"><h3>المادة العاشرة<small>التأمين المالي</small></h3><p>إذا اتفق الطرفان على مبلغ تأمين مالي مسترد، فيُحدد مقداره بصورة مستقلة عن قيمة الحجز، ويُعاد خلال ثلاثة أيام عمل من استلام المقتنيات وفحصها، مع جواز استقطاع المستحقات الثابتة والموثقة نظامًا، وإشعار العميل بتفاصيلها وإعادة الجزء غير المتنازع عليه.</p></li>
-        <li class="rv"><h3>المادة الحادية عشرة<small>الإلغاء والتأجيل</small></h3><p>تخضع طلبات الإلغاء والتأجيل للسياسة الموضحة في تفاصيل الحجز والمعتمدة من الطرفين قبل إبرام العقد، والتي يلتزم فيها (العميل) بإشعار (مؤسسة فهدة بلانر للحفلات والمناسبات) بمدة كافية (10 أيام قبل يوم المناسبة المتفق عليه) في الإلغاء أو التأجيل، ويُراعى في تسوية المبالغ المدفوعة ما تم تنفيذه من خدمات وما تكبدته (مؤسسة فهدة بلانر للحفلات والمناسبات) من تكاليف وأضرار مستحقة نظامًا، دون الإخلال بحقوق العميل النظامية في الفسخ والاسترداد.</p></li>
-        <li class="rv"><h3>المادة الثانية عشرة<small>التنسيقات والخدمات الخاصة</small></h3><p>تُنفّذ الطلبات المخصصة، بما فيها الأسماء واللوحات والورد الطبيعي والضيافة، وفق التفاصيل المعتمدة من العميل، وتخضع التعديلات اللاحقة لإمكانية التنفيذ والتكاليف المتفق عليها. وقد تطرأ فروق طبيعية يسيرة في الورد أو درجات الألوان لا تمس جوهر التنسيق، ولا يُستبدل عنصر أساسي متفق عليه إلا بموافقة (العميل).</p></li>
-        <li class="rv"><h3>المادة الثالثة عشرة<small>الظروف القاهرة</small></h3><p>إذا طرأت ظروف خارجة عن إرادة الطرفين تجعل تنفيذ الالتزام متعذرًا، يُخطر الطرف المتأثر الطرف الآخر فورًا، ويُبحث التأجيل أو إنهاء العقد وتسوية المستحقات وفق ما تم تنفيذه وما تقضي به الأنظمة، دون تحميل أي طرف مسؤولية ما لا يد له فيه.</p></li>
-        <li class="rv"><h3>المادة الرابعة عشرة<small>الخصوصية وحماية البيانات</small></h3><p>تلتزم (مؤسسة فهدة بلانر للحفلات والمناسبات) بالمحافظة على خصوصية (العميل)، ومعالجة بياناته بالقدر اللازم لإبرام العقد وتنفيذه وحفظ الحقوق والوفاء بالالتزامات النظامية، وفق نظام حماية البيانات الشخصية وسياسة الخصوصية. ولا تُنشر صور المناسبة أو بيانات (العميل) لأغراض تسويقية دون موافقة مستقلة منه، مع مراعاة حقوق الأشخاص الآخرين.</p></li>
-        <li class="rv"><h3>المادة الخامسة عشرة<small>التعاقد والمراسلات الإلكترونية</small></h3><p>يُقر الطرفان باعتماد وسائل التواصل الإلكترونية المحددة في العقد للإشعارات والمراسلات المتعلقة بالحجز، ويُعتد بالعقد والتوقيعات والسجلات والمراسلات الإلكترونية في الإثبات وفقًا للأنظمة المعمول بها. ولا تُعدّل الالتزامات المتفق عليها إلا بموافقة الطرفين.</p></li>
-        <li class="rv"><h3>المادة السادسة عشرة<small>تسوية المنازعات</small></h3><p>يسعى الطرفان إلى تسوية أي خلاف ينشأ عن هذا العقد وديًا، وفي حال تعذر ذلك يُحال النزاع إلى الجهة القضائية المختصة في المملكة العربية السعودية، دون إخلال بحق أي طرف في اللجوء إلى الجهات المختصة وفق الأنظمة.</p></li>
+        <li class="rv"><h3><span class="tn">١</span>الحجز والدفع</h3><p>يُعتمد الحجز بعد استلام المبلغ المتفق عليه (شاملًا التأمين المسترد)، علمًا بأنه لا يُسترد المبلغ بعد إتمام عملية الحجز وتأكيدها، حتى في حال إلغاء المناسبة (باستثناء حالة الوفاة) أو تأجيلها، بل يُحفظ المبلغ للمناسبة المؤجَّلة، على أن يكون التأجيل بما لا يتعارض مع المناسبات المجدولة لمؤسسة فهدة بلانر، وبموافقتها.</p></li>
+        <li class="rv"><h3><span class="tn">٢</span>مواعيد التسليم والاستلام</h3><p>يلتزم العميل بالمواعيد المحددة لتجهيز المستلزمات واستلامها، وبتهيئة الموقع والتنسيق مع صاحب المكان/الموقع، وتمكين فريق المؤسسة من الدخول في الوقت المتفق عليه، وبأخذ الصلاحية لتجهيز المكان والتصرّف في موقع المناسبة حسب الاتفاق. وفي حال تأخّر الاستلام بسبب العميل، تُحتسب أجرة إضافية عن مدة التأخير.</p></li>
+        <li class="rv"><h3><span class="tn">٣</span>المحافظة على المستلزمات</h3><p>المستلزمات أمانة لدى العميل طوال مدة التأجير، ويلتزم بحسن استخدامها والمحافظة عليها، ويُعدّ إبعادها عن المطر والماء والحرارة ومصادر النار، وكلِّ ما يعرّضها للتلف، مسؤوليةً أساسيةً عليه، مع إبلاغ المؤسسة فور حدوث أي ضرر.</p></li>
+        <li class="rv"><h3><span class="tn">٤</span>ملكية المستلزمات</h3><p>تبقى المستلزمات ملكًا للمؤسسة، ولا يجوز للعميل تأجيرها لغيره أو التكسّب منها، ولا نقلها أو تغيير أماكنها، سواء داخل موقع المناسبة أو خارجه، ولا فكّها أو تعديلها دون موافقة المؤسسة، إلا لضرورة تحفظ سلامتها.</p></li>
+        <li class="rv"><h3><span class="tn">٥</span>التلف والفقد والتأمين</h3><p>يتحمّل العميل تكلفة إصلاح ما يتلف أو قيمة ما يُفقد بسبب الإهمال أو سوء الاستخدام، بما في ذلك ما يتسبّب فيه ضيوفه. وتوثّق المؤسسة حالة المستلزمات بالصور عند التسليم والاستلام، ويُعاد مبلغ التأمين خلال ثلاثة أيام عمل من فحصها، بعد خصم ما يثبت من أضرار.</p></li>
+        <li class="rv"><h3><span class="tn">٦</span>التزامات المؤسسة</h3><p>تلتزم المؤسسة بتسليم المستلزمات، وتنفيذ التنسيق وفق التفاصيل المعتمدة، وعدم استبدال أي عنصر أساسي إلا بموافقة العميل، مع مراعاة الفروق الطبيعية اليسيرة في الورد ودرجات الألوان والتنسيق.</p></li>
+        <li class="rv"><h3><span class="tn">٧</span>أحكام عامة</h3><p>يلتزم العميل بالتواصل المباشر والفعّال مع مؤسسة فهدة بلانر، وبتوكيل مَن يراه مناسبًا، ممن تتوافر فيه الأهلية النظامية، للتواصل بدلًا منه عبر الرقم الاحتياطي المدوَّن في هذا العقد. وتُعدّ تفاصيل الحجز والمراسلات المعتمدة عبر وسائل التواصل الرسمية جزءًا من هذا العقد، وتُحلّ الخلافات وديًّا، فإن تعذّر ذلك فالمرجع الجهات المختصة في المملكة العربية السعودية.</p></li>
       </ol>
     </section>
 
@@ -114,7 +107,7 @@
           <div class="file" id="file"><span class="th" id="th"></span><span class="meta"><b id="fname"></b><span id="fsize"></span></span><button type="button" class="x" id="frm" aria-label="حذف المرفق">×</button></div>
         </div>
         <div class="f full" data-f="agree">
-          <label class="agree"><input type="checkbox" name="agree" id="agree"><span><b style="color:var(--goldL)">الإقرار والموافقة: </b>أقرّ بصحة البيانات المقدمة مني، وبأهليتي النظامية للتعاقد، وباطلاعي على تفاصيل الحجز والشروط والأحكام وسياسة الإلغاء والاسترداد، وفهمي لها وموافقتي عليها، والتزامي بما يترتب على هذا العقد من حقوق والتزامات متبادلة.</span></label>
+          <label class="agree"><input type="checkbox" name="agree" id="agree"><span><b style="color:var(--goldL)">الإقرار والموافقة: </b>أُقرّ بصحة بياناتي، وباطلاعي على تفاصيل الحجز وبنود العقد وسياسة الإلغاء والاسترداد، وموافقتي عليها.</span></label>
         </div>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="f full">
@@ -144,7 +137,7 @@
 <div class="busy" id="busy" role="status" aria-live="polite"><div><img src="/assets/emblem.webp" alt=""><p>جارٍ توقيع العقد وإرساله</p><small>لا تغلق الصفحة، يستغرق ذلك ثوانٍ</small></div></div>
 <script>
 const ENDPOINT='https://script.google.com/macros/s/AKfycbyyWjzrjzuyqARPLOeGN5-42L3O702pqTRxmJU9Rg21RzlAd1blOKR1GtwfPZjpzeOm/exec';
-const TERMS_VERSION='1.0 (2026-12-11)';
+const TERMS_VERSION='2.0 (2026-12-15)';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
 const watch=()=>$$('.rv:not(.in)').forEach(el=>io.observe(el));
@@ -252,12 +245,12 @@ fillDob(false);
 const digits=s=>s.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776);
 f.nid.addEventListener('input',()=>{const v=digits(f.nid.value).replace(/\D/g,'').slice(0,10);if(v!==f.nid.value)f.nid.value=v;
   if(!calTouched&&/^[12]/.test(v))setCal(v[0]==='1'?'h':'g',false)});
-f.phone.addEventListener('input',()=>{let v=digits(f.phone.value).replace(/[^\d+]/g,'');if(/^(\+?966)5/.test(v))v='0'+v.replace(/^\+?966/,'');v=v.slice(0,10);
-  const p=v.length>6?`${v.slice(0,3)} ${v.slice(3,6)} ${v.slice(6)}`:v.length>3?`${v.slice(0,3)} ${v.slice(3)}`:v;if(p!==f.phone.value)f.phone.value=p});
+[f.phone,f.phone2].forEach(el=>el.addEventListener('input',()=>{let v=digits(el.value).replace(/[^\d+]/g,'');if(/^(\+?966)5/.test(v))v='0'+v.replace(/^\+?966/,'');v=v.slice(0,10);
+  const p=v.length>6?`${v.slice(0,3)} ${v.slice(3,6)} ${v.slice(6)}`:v.length>3?`${v.slice(0,3)} ${v.slice(3)}`:v;if(p!==el.value)el.value=p}));
 f.email.addEventListener('blur',()=>{f.email.value=f.email.value.trim()});
 f.addEventListener('input',e=>{const w=e.target.closest('[data-f]');if(w)ok(w.dataset.f);save()});
 f.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox'){e.preventDefault();
-  const list=[f.name,f.nid,f.phone,f.dobD,f.email],i=list.indexOf(e.target);if(i>-1&&list[i+1])list[i+1].focus();else e.target.blur()}});
+  const list=[f.name,f.nid,f.phone,f.phone2,f.phone2Name,f.dobD,f.email],i=list.indexOf(e.target);if(i>-1&&list[i+1])list[i+1].focus();else e.target.blur()}});
 
 /* ---------- التوقيع ---------- */
 let strokes=[],srcW=1;
@@ -340,12 +333,12 @@ $('#frm').onclick=()=>removeFile();
 
 /* ---------- الحفظ المؤقت (لو خرج العميل لتطبيق البنك ورجع) ---------- */
 const DK=()=>'fp-contract-'+ID;
-function save(){if(!B)return;try{localStorage.setItem(DK(),JSON.stringify({t:Date.now(),name:f.name.value,nid:f.nid.value,phone:f.phone.value,email:f.email.value,cal,calTouched,
+function save(){if(!B)return;try{localStorage.setItem(DK(),JSON.stringify({t:Date.now(),name:f.name.value,nid:f.nid.value,phone:f.phone.value,phone2:f.phone2.value,phone2Name:f.phone2Name.value,email:f.email.value,cal,calTouched,
   d:f.dobD.value,m:f.dobM.value,y:f.dobY.value,strokes,srcW}))}catch(_){}}
 function clearDraft(){try{localStorage.removeItem(DK())}catch(_){}}
 function restore(){let o=null;try{o=JSON.parse(localStorage.getItem(DK())||'null')}catch(_){}
   if(!o||Date.now()-o.t>7*864e5)return;
-  ['name','nid','phone','email'].forEach(k=>{if(o[k])f[k].value=o[k]});
+  ['name','nid','phone','phone2','phone2Name','email'].forEach(k=>{if(o[k])f[k].value=o[k]});
   if(o.cal&&o.cal!==cal){cal=o.cal;fillDob(false)}calTouched=!!o.calTouched;f.dobD.value=o.d||'';f.dobM.value=o.m||'';f.dobY.value=o.y||'';dobHint();
   if(o.strokes&&o.strokes.length){strokes=o.strokes;if(coarse)preview();else{const k=pad.getBoundingClientRect().width/(o.srcW||1);strokes=strokes.map(st=>st.map(p=>[p[0]*k,p[1]*k,p[2]]));inline.resize(false);sig.classList.add('has')}sigState()}
   if(o.name||o.nid)$('#restored').textContent='أكملنا لك ما عبّأته سابقًا. أرفق الإيصال ثم وقّع.'}
@@ -359,6 +352,8 @@ function check(){
   if(v('name').split(/\s+/).filter(Boolean).length<3)errs.push(['name','اكتب اسمك الكامل كما في الهوية (ثلاثي على الأقل).']);
   if(!/^[12]\d{9}$/.test(v('nid')))errs.push(['nid','رقم الهوية أو الإقامة ١٠ أرقام، ويبدأ بالرقم ١ أو ٢.']);
   if(!/^05\d{8}$/.test(v('phone').replace(/\s/g,'')))errs.push(['phone','اكتب رقم جوال صحيح من ١٠ أرقام يبدأ بـ ٠٥.']);
+  const p2=v('phone2').replace(/\s/g,'');
+  if(!/^05\d{8}$/.test(p2))errs.push(['phone2','اكتب رقم جوال احتياطي صحيح من ١٠ أرقام يبدأ بـ ٠٥.']);else if(p2===v('phone').replace(/\s/g,''))errs.push(['phone2','الرقم الاحتياطي يجب أن يختلف عن رقم جوالك.']);
   const x=dobDate();
   if(x===undefined)errs.push(['dob','اختر اليوم والشهر والسنة.']);else if(!x)errs.push(['dob','تاريخ الميلاد غير صحيح، تأكد من اليوم والشهر.']);else if(age(x)<18)errs.push(['dob','يشترط أن يكون عمر المتعاقد ١٨ سنة فأكثر.']);
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email')))errs.push(['email','اكتب بريدًا إلكترونيًا صحيحًا، تصلك عليه نسخة العقد.']);
@@ -378,7 +373,7 @@ f.addEventListener('submit',async e=>{
   if(f.website.value)return;
   const v=n=>(f[n].value||'').trim(),btn=$('#send');btn.disabled=true;$('#busy').classList.add('on');
   try{
-    const client={name:v('name').replace(/\s+/g,' '),nid:v('nid'),dob:dobText(),phone:v('phone').replace(/\s/g,''),email:v('email').toLowerCase()};
+    const client={name:v('name').replace(/\s+/g,' '),nid:v('nid'),dob:dobText(),phone:v('phone').replace(/\s/g,''),phone2:v('phone2').replace(/\s/g,''),phone2Name:v('phone2Name').replace(/\s+/g,' '),email:v('email').toLowerCase()};
     const d={action:'contract',termsVersion:TERMS_VERSION,booking:B,client,signedAtClient:new Date().toISOString(),ua:navigator.userAgent.slice(0,200),
       sig:sigPng(),receipt:await b64(FILE),receiptName:FILE.name,receiptType:FILE.type||'application/pdf'};
     d.fingerprint=await sha(JSON.stringify([TERMS_VERSION,B,client,d.sig]));
