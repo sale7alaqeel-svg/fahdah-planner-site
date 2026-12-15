@@ -117,16 +117,19 @@ function registerBooking(d) {
   if (!key) return out('no-admin-key');
   if (String(d.key || '') !== key) return out('unauthorized');
   const b = pick(d.booking);
-  if (!/^FP-\d{6}-[0-9A-Z]{4}$/.test(b.ref)) return out('bad-ref');
   const name = String(d.slug || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20) || 'client';
-  const lock = LockService.getScriptLock(); lock.waitLock(10000);
+  const lock = LockService.getScriptLock(); lock.waitLock(15000);
   try {
-    if (props.getProperty('b_' + b.ref)) return out('exists'); // first registration wins
+    // رقم العقد: FP-السنة-الشهر-التسلسل (تسلسل عام لا يتكرر، حسب تاريخ إنشاء العقد بتوقيت الرياض)
+    const now = new Date(), y = Utilities.formatDate(now, 'Asia/Riyadh', 'yyyy'), m = String(Number(Utilities.formatDate(now, 'Asia/Riyadh', 'MM')));
+    let seq = Number(props.getProperty('seq') || 0);
+    do { seq++; b.ref = 'FP-' + y + '-' + m + '-' + seq; } while (props.getProperty('b_' + b.ref));
     const n = Number(props.getProperty('n_' + name) || 0) + 1;
     const id = name + '_' + n;
     b.id = id;
-    props.setProperties({ ['n_' + name]: String(n), ['id_' + id]: b.ref, ['b_' + b.ref]: JSON.stringify(b) });
-    return json({ status: 'ok', id: id });
+    b.createdAt = now.toISOString();
+    props.setProperties({ seq: String(seq), ['n_' + name]: String(n), ['id_' + id]: b.ref, ['b_' + b.ref]: JSON.stringify(b) });
+    return json({ status: 'ok', id: id, ref: b.ref });
   } finally { lock.releaseLock(); }
 }
 

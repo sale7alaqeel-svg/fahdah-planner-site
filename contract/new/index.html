@@ -89,7 +89,7 @@ g.addEventListener('submit',async e=>{
   if(!r||r.status!=='ok'||!r.id){$('#err').textContent=(r&&MSG[r.status])||'تعذّر الاتصال بالخادم، تحقق من الإنترنت وحاول مرة أخرى.';if(r&&r.status==='unauthorized'){try{localStorage.removeItem(KEY)}catch(_){}}return}
   try{localStorage.setItem(KEY,v('key'))}catch(_){}
   const url=location.origin+'/contract/'+r.id;
-  $('#link').value=url;$('#view').href=url;$('#refOut').textContent=B.ref;
+  $('#link').value=url;$('#view').href=url;$('#refOut').textContent=r.ref||B.ref;
   $('#wa').href='https://wa.me/?text='+encodeURIComponent('حيّاك الله، هذا رابط عقد تأجير المستلزمات وتنسيق مناسبتك مع فهدة بلانر. فضلًا اقرأ البنود وعبّئ بياناتك ووقّع وأرفق إيصال الحوالة:\n'+url);
   $('#copy').lastChild.textContent='نسخ الرابط';
   $('#st').textContent='سُجّل الحجز، والرابط جاهز للإرسال.';
