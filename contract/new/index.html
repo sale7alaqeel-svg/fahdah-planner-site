@@ -57,6 +57,13 @@
     <div class="actions"><button type="button" class="btn" id="copy"><svg><use href="#i-copy"/></svg>نسخ الرابط</button><a class="btn ghost" id="wa" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>إرسال عبر واتساب</a><a class="btn ghost" id="view" target="_blank" rel="noopener">معاينة العقد</a></div>
     <p class="status" id="st"></p>
   </section>
+  <details class="card reset" id="reset">
+    <summary>بدء العقود الرسمية (يوم الإطلاق)</summary>
+    <p class="hint">يحذف كل عقود التجارب وروابطها، ويبدأ ترقيم العقود من جديد: أول عقد بعده يكون FP-السنة-الشهر-1. لا تستخدمه بعد بدء العقود الحقيقية.</p>
+    <label class="f"><span class="lab">اكتب كلمة: تصفير</span><input type="text" id="rsT" autocomplete="off"></label>
+    <div class="actions"><button type="button" class="btn ghost" id="rsB">تصفير وبدء العقود الرسمية</button></div>
+    <p class="status" id="rsS" aria-live="polite"></p>
+  </details>
 </div>
 <script>
 const ENDPOINT='https://script.google.com/macros/s/AKfycbyyWjzrjzuyqARPLOeGN5-42L3O702pqTRxmJU9Rg21RzlAd1blOKR1GtwfPZjpzeOm/exec';
@@ -97,6 +104,12 @@ g.addEventListener('submit',async e=>{
   g.ref.value=newRef();
 });
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#link').value);$('#copy').lastChild.textContent='تم النسخ'}catch(_){$('#link').select()}};
+$('#rsB').onclick=async()=>{const k=g.key.value.trim();if(!k){$('#rsS').textContent='اكتب رمز الإدارة في أعلى النموذج أولًا.';return}
+  if($('#rsT').value.trim()!=='تصفير'){$('#rsS').textContent='اكتب كلمة "تصفير" للتأكيد.';return}
+  $('#rsB').disabled=true;$('#rsS').textContent='جارٍ التصفير...';let r=null;
+  try{r=await (await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'reset',key:k,confirm:'تصفير'})})).json()}catch(_){}
+  $('#rsB').disabled=false;
+  $('#rsS').textContent=r&&r.status==='ok'?'تم ✅ حُذفت عقود التجارب، وأول عقد تنشئه الآن رقمه 1.':r&&r.status==='unauthorized'?'رمز الإدارة غير صحيح.':'تعذّر التصفير، تأكد من تحديث سكربت Google ثم حاول مرة أخرى.'};
 </script>
 </body>
 </html>

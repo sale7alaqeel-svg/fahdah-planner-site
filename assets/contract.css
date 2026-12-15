@@ -244,3 +244,4 @@ h1 .l2{display:block}
 .socs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
 .socs a,.socs button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(201,163,106,.45);background:transparent;color:var(--cream);font:500 14px var(--sans);text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
 .nw{white-space:nowrap}.share .btn.ghost{font-size:15.5px;padding-inline:18px}
+.reset summary{cursor:pointer;color:var(--gold);font-weight:500;list-style:none}.reset summary::-webkit-details-marker{display:none}.reset summary::before{content:"+ "}.reset[open] summary::before{content:"− "}.reset .f{margin:12px 0 0}.reset .hint{display:block;margin-top:10px}

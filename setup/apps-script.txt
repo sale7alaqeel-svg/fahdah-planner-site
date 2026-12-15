@@ -76,6 +76,7 @@ function doPost(e) {
   try {
     const d = JSON.parse(e.postData.contents);
     if (d.action === 'register') return registerBooking(d);
+    if (d.action === 'reset') return resetForLaunch(d);
     if (d.action === 'contract') return signContract(d);
     return careers(d);
   } catch (err) {
@@ -219,6 +220,20 @@ function contractHtml(b, c, sig, signedAt, fp) {
     '<p style="text-align:center;color:#8A6534;margin-top:16px">' + TERMS.bless + '</p></div>';
 }
 
+
+/* بدء العقود الرسمية: يحذف كل عقود التجارب ويبدأ الترقيم من 1 (زر في صفحة إنشاء العقد، برمز الإدارة) */
+function resetForLaunch(d) {
+  const props = PropertiesService.getScriptProperties();
+  const key = props.getProperty('ADMIN_KEY');
+  if (!key || String(d.key || '') !== key) return out('unauthorized');
+  if (d.confirm !== 'تصفير') return out('not-confirmed');
+  const lock = LockService.getScriptLock(); lock.waitLock(15000);
+  try {
+    const all = props.getProperties(); let removed = 0;
+    Object.keys(all).forEach(k => { if (/^(b_|id_|n_|s_)/.test(k) || k === 'seq') { props.deleteProperty(k); removed++; } });
+    return json({ status: 'ok', removed: removed });
+  } finally { lock.releaseLock(); }
+}
 
 /* شغّلها مرة واحدة من المحرر بعد لصق هذا الإصدار: تطلب صلاحية الإرسال عبر Gmail */
 function authorize() {
