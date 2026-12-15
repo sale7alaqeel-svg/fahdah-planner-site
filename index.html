@@ -7,6 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="format-detection" content="telephone=no">
 <title>فهدة بلانر | تنسيق الحفلات والمناسبات في بريدة والقصيم</title>
+<link rel="preload" href="assets/velvet.webp" as="image" type="image/webp">
 <link rel="canonical" href="https://fahdahplanner.sa/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="description" content="فهدة بلانر للحفلات والمناسبات في بريدة والقصيم: طاولات خدمة وضيافة، مضيفات قهوة، ورد، ستاندات أسماء، وصواني حلا وشوكلت. الحجز عبر واتساب.">
@@ -69,18 +70,38 @@ h2{font-size:clamp(30px,4.2vw,46px)}
 .w{display:inline-block}
 html.anim .rv{visibility:hidden}
 
-/* intro curtain: CSS only, so it can never trap the page */
-.intro{position:fixed;inset:0;z-index:100;pointer-events:none;display:grid;place-items:center;animation:gone 0s linear 2.6s forwards}
-.intro .c{position:absolute;top:0;bottom:0;width:50.5%;animation:openR 1s var(--ease) 1.55s forwards}
-.intro .c.r{right:0;background:radial-gradient(120% 80% at 100% 50%,#4E0718,var(--wine) 60%)}
-.intro .c.l{left:0;background:radial-gradient(120% 80% at 0 50%,#4E0718,var(--wine) 60%);animation-name:openL}
-.intro .c::after{content:"";position:absolute;top:0;bottom:0;width:1px;background:linear-gradient(transparent,var(--gold),transparent);opacity:.6}
-.intro .c.r::after{left:0}.intro .c.l::after{right:0}
-.intro .mk{position:relative;text-align:center;color:var(--goldL);animation:fadeOut .5s var(--ease) 1.35s forwards}
-.intro .mk img{width:min(34vw,150px);margin:0 auto;opacity:0;animation:rise 1s var(--ease) .15s forwards}
-.intro .mk p{font:600 13px/1 var(--latin);letter-spacing:.42em;margin:18px 0 0;padding-left:.42em;direction:ltr;opacity:0;animation:rise .9s var(--ease) .55s forwards}
-@keyframes openR{to{transform:translateX(102%)}}
-@keyframes openL{to{transform:translateX(-102%)}}
+/* intro: a wine velvet stage curtain, CSS only so it can never trap the page.
+   Each half is cut into ten vertical strips of one velvet photo whose right edge ends on a fold.
+   The leading strips move first, so the straight pleats bunch softly toward the side, and the
+   gathered cloth glides on out of view. */
+.intro{position:fixed;inset:0;z-index:100;pointer-events:none;overflow:hidden;
+  --pw:50.6vw;--bw:max(50.6vw,69.1vh);--sw:calc(var(--pw) / 10);--d:.5s;--g:3s;--e:cubic-bezier(.42,0,.18,1);
+  animation:gone 0s linear 4.9s forwards}
+.intro .c{position:absolute;top:0;bottom:0;left:0;width:var(--pw)}
+.intro .c.r{left:auto;right:0;transform:scaleX(-1)}
+.intro .p{position:absolute;inset:0;will-change:transform,opacity;
+  animation:leave 1.5s cubic-bezier(.5,0,.3,1) calc(var(--d) + var(--g) * .72) forwards}
+.intro .s{position:absolute;top:0;bottom:0;left:calc(var(--sw) * var(--i));width:calc(var(--sw) + 1px);
+  background:#2A000B url(assets/velvet.webp) no-repeat;background-size:var(--bw) auto;
+  background-position:calc(var(--pw) - var(--bw) - var(--sw) * var(--i)) 100%;
+  transform-origin:0 50%;will-change:transform;
+  animation:gather var(--g) var(--e) calc(var(--d) + (9 - var(--i)) * 45ms) both}
+/* a soft shadow where one strip folds over the next */
+.intro .s::before{content:"";position:absolute;inset:0 auto 0 -10px;width:22px;opacity:0;
+  background:linear-gradient(90deg,transparent,rgba(12,0,4,.4) 55%,transparent);
+  animation:fold var(--g) var(--e) calc(var(--d) + (9 - var(--i)) * 45ms) both}
+.intro .s:first-child::before{display:none}
+/* the leading edge turns back like a real fold and casts a soft shadow */
+.intro .s:last-child{width:var(--sw);box-shadow:10px 0 26px -6px rgba(8,0,3,.7)}
+.intro .s:last-child::after{content:"";position:absolute;inset:0 0 0 auto;width:42%;
+  background:linear-gradient(90deg,transparent,rgba(255,170,170,.05) 45%,rgba(14,0,5,.5) 85%,rgba(8,0,3,.8))}
+/* light falling on the closed curtain, fading as it opens */
+.intro .lt{position:absolute;inset:0;background:radial-gradient(42% 60% at 50% 30%,rgba(255,200,180,.08),transparent 70%),linear-gradient(180deg,rgba(10,0,3,.5),transparent 16%,transparent 86%,rgba(10,0,3,.35));
+  animation:fadeLt 1.6s ease calc(var(--d) + .2s) forwards}
+@keyframes gather{to{transform:translateX(calc(var(--sw) * var(--i) * -.7)) scaleX(.3)}}
+@keyframes fold{0%,30%{opacity:0}75%,100%{opacity:1}}
+@keyframes leave{60%{opacity:1}to{transform:translateX(calc(var(--pw) * -.36));opacity:0}}
+@keyframes fadeLt{to{opacity:0}}
 @keyframes fadeOut{to{opacity:0;transform:scale(.97)}}
 @keyframes gone{to{visibility:hidden}}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -272,8 +293,9 @@ html:not(.anim) .stepsw .ln{transform:none}
 </head>
 <body>
 <div class="intro" aria-hidden="true">
-  <div class="c r"></div><div class="c l"></div>
-  <div class="mk"><img src="assets/emblem.webp" alt="" width="520" height="653"><p>FAHDAH PLANNER</p></div>
+  <div class="c l"><div class="p"><i class="s" style="--i:0"></i><i class="s" style="--i:1"></i><i class="s" style="--i:2"></i><i class="s" style="--i:3"></i><i class="s" style="--i:4"></i><i class="s" style="--i:5"></i><i class="s" style="--i:6"></i><i class="s" style="--i:7"></i><i class="s" style="--i:8"></i><i class="s" style="--i:9"></i></div></div>
+  <div class="c r"><div class="p"><i class="s" style="--i:0"></i><i class="s" style="--i:1"></i><i class="s" style="--i:2"></i><i class="s" style="--i:3"></i><i class="s" style="--i:4"></i><i class="s" style="--i:5"></i><i class="s" style="--i:6"></i><i class="s" style="--i:7"></i><i class="s" style="--i:8"></i><i class="s" style="--i:9"></i></div></div>
+  <div class="lt"></div>
 </div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -492,7 +514,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduced){
     gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
   }else addEventListener('scroll',()=>onScroll(scrollY),{passive:true});
   /* hero, once the curtain opens */
-  gsap.timeline({delay:1.75,defaults:{ease:E}})
+  gsap.timeline({delay:2,defaults:{ease:E}})
     .from('#mark .frame',{autoAlpha:0,scale:.94,duration:1.2})
     .from('#h1 .w',{autoAlpha:0,y:26,filter:'blur(10px)',duration:.9,stagger:.09,clearProps:'filter'},'-=.5')
     .from('.copy .lead,.copy .place',{autoAlpha:0,y:18,duration:.8,stagger:.1},'-=.55')
