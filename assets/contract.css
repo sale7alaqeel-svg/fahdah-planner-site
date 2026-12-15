@@ -239,3 +239,8 @@ h1 .l2{display:block}
 .share .hint{display:block;margin-top:8px;min-height:1em}
 .contact{display:inline-block;margin-top:20px;font-size:14px;color:var(--gold);text-underline-offset:5px}
 @media(max-width:600px){.done .ok-h{font-size:24px}.ok{width:32px;height:32px}.share .actions .btn{width:100%}}
+.hrt{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.18em;margin-inline-start:6px;fill:none;stroke:var(--gold);stroke-width:1.7;stroke-linejoin:round}
+.share .btn.ghost .hrt{margin-inline-start:2px}
+.socs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.socs a,.socs button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(201,163,106,.45);background:transparent;color:var(--cream);font:500 14px var(--sans);text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+.nw{white-space:nowrap}.share .btn.ghost{font-size:15.5px;padding-inline:18px}

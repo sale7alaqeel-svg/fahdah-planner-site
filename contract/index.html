@@ -122,16 +122,16 @@
 
   <section class="card done" id="done" role="status">
     <img src="/assets/emblem.webp" alt="" width="84" height="105">
-    <h2 class="ok-h"><svg class="ok" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7.5 7.5L37.5 19"/></svg>أُتمّ العقد بنجاح</h2>
+    <h2 class="ok-h"><span>أُتمّ العقد بنجاح</span><svg class="ok" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7.5 7.5L37.5 19"/></svg></h2>
     <p class="msg">نسعد في فهدة بلانر بأن نكون جزءًا من مناسبتك، ورفقاءَ الدرب في تفاصيلها الجميلة، ونسأل الله أن يجعلها مناسبةً عامرةً بالفرح والسرور.</p>
     <p class="mail">سيصلك العقد موقّعًا على إيميلك خلال أقل من دقيقة.</p>
     <p class="refl">رقم العقد: <b id="doneRef"></b></p>
     <div class="share">
-      <p>نسعد بمشاركة تجربتك في فهدة بلانر مع مَن تحب، ونفخر بأننا من توصياتك 🤍</p>
-      <div class="actions"><button type="button" class="btn" id="shareBtn"><svg><use href="#i-share"/></svg>شارك فهدة بلانر</button><a class="btn ghost" id="shareWa" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>عبر واتساب</a></div>
+      <p>نسعد بمشاركة تجربتك في فهدة بلانر مع مَن تحب، ونفخر بأننا من توصياتك <svg class="hrt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg></p>
+      <div class="actions"><button type="button" class="btn" id="shareBtn"><svg><use href="#i-share"/></svg>شارك فهدة بلانر</button><a class="btn ghost" href="https://wa.me/966531307477" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span class="nw">الواتساب، لأي شيء تحتاجينه<svg class="hrt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg></span></a></div>
+      <div class="socs" id="socs" hidden></div>
       <span class="hint" id="shareSt" aria-live="polite"></span>
     </div>
-    <a class="contact" href="https://wa.me/966531307477" target="_blank" rel="noopener">لأي استفسار تواصل معنا عبر واتساب</a>
   </section>
 </div>
 <p class="foot">جميع الحقوق محفوظة لمؤسسة فهدة بلانر للحفلات والمناسبات <span dir="ltr">2026</span> · السجل التجاري <span dir="ltr">7055584366</span></p>
@@ -391,11 +391,14 @@ f.addEventListener('submit',async e=>{
   finally{$('#busy').classList.remove('on')}
 });
 /* ---------- مشاركة التجربة ---------- */
-const SHARE_URL='https://fahdahplanner.sa/',SHARE_TXT='أنصحكم بـ فهدة بلانر لتنسيق الحفلات والمناسبات وتأجير مستلزماتها في القصيم ✨';
-$('#shareWa').href='https://wa.me/?text='+encodeURIComponent(SHARE_TXT+'\n'+SHARE_URL);
+/* في الجوال تفتح قائمة المشاركة الأصلية، وتعرض أول ما تعرض التطبيقات الأكثر استخدامًا عند العميل */
+const SHARE_URL='https://fahdahplanner.sa/',SHARE_TXT='أنصحكم بـ فهدة بلانر لتنسيق الحفلات والمناسبات وتأجير مستلزماتها في القصيم ✨',T=encodeURIComponent(SHARE_TXT),U=encodeURIComponent(SHARE_URL),TU=encodeURIComponent(SHARE_TXT+'\n'+SHARE_URL);
+const SOCS=[['واتساب','https://wa.me/?text='+TU],['سناب شات','https://www.snapchat.com/share?link='+U],['إكس','https://twitter.com/intent/tweet?text='+T+'&url='+U],['تيليجرام','https://t.me/share/url?url='+U+'&text='+T],['فيسبوك','https://www.facebook.com/sharer/sharer.php?u='+U]];
+$('#socs').innerHTML=SOCS.map(([n,h])=>`<a href="${h}" target="_blank" rel="noopener">${n}</a>`).join('')+'<button type="button" id="copyL">نسخ الرابط</button>';
+$('#copyL').onclick=async()=>{try{await navigator.clipboard.writeText(SHARE_TXT+'\n'+SHARE_URL);$('#shareSt').textContent='نُسخ الرابط، شاركه مع مَن تحب'}catch(_){}};
 $('#shareBtn').onclick=async()=>{
-  if(navigator.share){try{await navigator.share({title:'فهدة بلانر',text:SHARE_TXT,url:SHARE_URL});$('#shareSt').textContent='شكرًا لمشاركتك 🤍'}catch(_){}return}
-  try{await navigator.clipboard.writeText(SHARE_TXT+'\n'+SHARE_URL);$('#shareSt').textContent='نُسخ الرابط، شاركه مع مَن تحب 🤍'}catch(_){location.href=$('#shareWa').href}};
+  if(navigator.share&&coarse){try{await navigator.share({title:'فهدة بلانر',text:SHARE_TXT,url:SHARE_URL});$('#shareSt').textContent='شكرًا لمشاركتك'}catch(e){if(e&&e.name!=='AbortError')$('#socs').hidden=false}return}
+  $('#socs').hidden=!$('#socs').hidden};
 </script>
 </body>
 </html>
