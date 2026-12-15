@@ -69,18 +69,52 @@ h2{font-size:clamp(30px,4.2vw,46px)}
 .w{display:inline-block}
 html.anim .rv{visibility:hidden}
 
-/* intro curtain: CSS only, so it can never trap the page */
-.intro{position:fixed;inset:0;z-index:100;pointer-events:none;display:grid;place-items:center;animation:gone 0s linear 2.6s forwards}
-.intro .c{position:absolute;top:0;bottom:0;width:50.5%;animation:openR 1s var(--ease) 1.55s forwards}
-.intro .c.r{right:0;background:radial-gradient(120% 80% at 100% 50%,#4E0718,var(--wine) 60%)}
-.intro .c.l{left:0;background:radial-gradient(120% 80% at 0 50%,#4E0718,var(--wine) 60%);animation-name:openL}
-.intro .c::after{content:"";position:absolute;top:0;bottom:0;width:1px;background:linear-gradient(transparent,var(--gold),transparent);opacity:.6}
-.intro .c.r::after{left:0}.intro .c.l::after{right:0}
-.intro .mk{position:relative;text-align:center;color:var(--goldL);animation:fadeOut .5s var(--ease) 1.35s forwards}
-.intro .mk img{width:min(34vw,150px);margin:0 auto;opacity:0;animation:rise 1s var(--ease) .15s forwards}
-.intro .mk p{font:600 13px/1 var(--latin);letter-spacing:.42em;margin:18px 0 0;padding-left:.42em;direction:ltr;opacity:0;animation:rise .9s var(--ease) .55s forwards}
-@keyframes openR{to{transform:translateX(102%)}}
-@keyframes openL{to{transform:translateX(-102%)}}
+/* intro: a wine velvet stage curtain, CSS only so it can never trap the page.
+   Pleats are gradients, the opening is transform + clip-path (the panels gather and drape to the sides, then leave). */
+.intro{position:fixed;inset:0;z-index:100;pointer-events:none;display:grid;place-items:center;overflow:hidden;--f:clamp(44px,7.2vw,112px);--o:cubic-bezier(.6,.02,.22,1);animation:gone 0s linear 3.5s forwards}
+.intro .c{position:absolute;top:0;bottom:0;width:50.6%;will-change:transform,clip-path;
+  background:
+   linear-gradient(180deg,rgba(14,0,4,.62) 0,rgba(14,0,4,0) 24%,rgba(255,214,190,.04) 52%,rgba(14,0,4,0) 72%,rgba(10,0,3,.55) 100%),
+   repeating-linear-gradient(90deg,#24000A 0,#3D0413 calc(var(--f)*.16),#64132A calc(var(--f)*.38),#7C2237 calc(var(--f)*.46),#55091F calc(var(--f)*.62),#330010 calc(var(--f)*.84),#24000A var(--f))}
+.intro .c.l{left:0;transform-origin:0 50%;animation:drapeL 2.3s var(--o) 1.3s forwards}
+.intro .c.r{right:0;transform-origin:100% 50%;animation:drapeR 2.3s var(--o) 1.3s forwards;background-position:0 0,calc(var(--f)*.5) 0}
+/* gold hem with a fine fringe */
+.intro .c::after{content:"";position:absolute;inset:auto 0 0;height:clamp(14px,2.2vh,22px);
+  background:linear-gradient(#E9CF9A,#A9814B) top/100% 3px no-repeat,repeating-linear-gradient(90deg,rgba(233,207,154,.95) 0 1.5px,transparent 1.5px 4px) 0 3px/100% 100% no-repeat;
+  -webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+/* gold trim along the meeting edge */
+.intro .c i{position:absolute;top:0;bottom:0;width:18px;background:linear-gradient(90deg,rgba(14,0,4,.5),transparent);
+  -webkit-mask:linear-gradient(#000 24%,transparent 38%,transparent 66%,#000 80%);mask:linear-gradient(#000 24%,transparent 38%,transparent 66%,#000 80%)}
+.intro .c i::after{content:"";position:absolute;top:0;bottom:0;width:3px;background:linear-gradient(90deg,#8A6534,#F1DDC4 50%,#8A6534)}
+.intro .c.l i{transform:scaleX(-1)}.intro .c i::after{left:0}
+.intro .c.l i{right:0}.intro .c.r i{left:0}
+/* the gold rope that ties each panel back */
+.intro .c b{position:absolute;top:65.4%;height:clamp(10px,1.5vh,14px);width:40%;border-radius:4px;opacity:0;
+  background:linear-gradient(180deg,#6E4E26,#C9A36A 22%,#FFF0D4 45%,#C9A36A 65%,#5E421F);box-shadow:0 4px 8px rgba(0,0,0,.5);animation:tie .5s ease 2.05s forwards}
+.intro .c.l b{left:0}.intro .c.r b{right:0}
+/* valance with scalloped gold edge */
+.intro .val{position:absolute;inset:0 0 auto;height:clamp(56px,11vh,112px);z-index:2;--s:clamp(34px,4.6vw,64px);
+  background:linear-gradient(90deg,#8A6534,#F1DDC4 30%,#C9A36A 55%,#F1DDC4 75%,#8A6534);
+  -webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - var(--s)/2) no-repeat,radial-gradient(calc(var(--s)/2) at 50% 0,#000 98%,transparent) bottom/var(--s) calc(var(--s)/2) repeat-x;
+  mask:linear-gradient(#000,#000) top/100% calc(100% - var(--s)/2) no-repeat,radial-gradient(calc(var(--s)/2) at 50% 0,#000 98%,transparent) bottom/var(--s) calc(var(--s)/2) repeat-x;
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,.5));animation:lift .9s var(--o) 2.75s forwards}
+.intro .val::before{content:"";position:absolute;inset:0 0 3px;
+  background:linear-gradient(180deg,rgba(10,0,3,.55),rgba(10,0,3,0) 70%),repeating-linear-gradient(90deg,#2C000C 0,#6A162C calc(var(--s)*.5),#2C000C var(--s));
+  -webkit-mask:inherit;mask:inherit;-webkit-mask-position:top,bottom;mask-position:top,bottom}
+.intro .mk{position:relative;z-index:3;text-align:center;color:var(--goldL);animation:fadeOut .55s var(--ease) 1.15s forwards}
+.intro .mk::before{content:"";position:absolute;inset:-60% -80%;z-index:-1;background:radial-gradient(closest-side,rgba(255,214,170,.16),transparent);opacity:0;animation:rise 1.2s var(--ease) .1s forwards}
+.intro .mk img{width:min(34vw,150px);margin:0 auto;opacity:0;animation:rise 1s var(--ease) .15s forwards;filter:drop-shadow(0 6px 16px rgba(0,0,0,.45))}
+.intro .mk p{font:600 13px/1 var(--latin);letter-spacing:.42em;margin:18px 0 0;padding-left:.42em;direction:ltr;opacity:0;animation:rise .9s var(--ease) .5s forwards}
+@keyframes drapeL{
+  0%{transform:none;clip-path:polygon(0 0,100% 0,100% 8%,100% 20%,100% 33%,100% 46%,100% 57%,100% 66%,100% 76%,100% 88%,100% 100%,0 100%)}
+  58%{transform:scaleX(.34);clip-path:polygon(0 0,100% 0,96% 8%,86% 20%,70% 33%,52% 46%,38% 57%,33% 66%,38% 76%,46% 88%,52% 100%,0 100%)}
+  100%{transform:translateX(-102%) scaleX(.3);clip-path:polygon(0 0,100% 0,96% 8%,86% 20%,70% 33%,52% 46%,38% 57%,33% 66%,38% 76%,46% 88%,52% 100%,0 100%)}}
+@keyframes drapeR{
+  0%{transform:none;clip-path:polygon(100% 0,0 0,0 8%,0 20%,0 33%,0 46%,0 57%,0 66%,0 76%,0 88%,0 100%,100% 100%)}
+  58%{transform:scaleX(.34);clip-path:polygon(100% 0,0 0,4% 8%,14% 20%,30% 33%,48% 46%,62% 57%,67% 66%,62% 76%,54% 88%,48% 100%,100% 100%)}
+  100%{transform:translateX(102%) scaleX(.3);clip-path:polygon(100% 0,0 0,4% 8%,14% 20%,30% 33%,48% 46%,62% 57%,67% 66%,62% 76%,54% 88%,48% 100%,100% 100%)}}
+@keyframes tie{to{opacity:1}}
+@keyframes lift{to{transform:translateY(-110%)}}
 @keyframes fadeOut{to{opacity:0;transform:scale(.97)}}
 @keyframes gone{to{visibility:hidden}}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -272,7 +306,8 @@ html:not(.anim) .stepsw .ln{transform:none}
 </head>
 <body>
 <div class="intro" aria-hidden="true">
-  <div class="c r"></div><div class="c l"></div>
+  <div class="c r"><i></i><b></b></div><div class="c l"><i></i><b></b></div>
+  <div class="val"></div>
   <div class="mk"><img src="assets/emblem.webp" alt="" width="520" height="653"><p>FAHDAH PLANNER</p></div>
 </div>
 
@@ -492,7 +527,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduced){
     gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
   }else addEventListener('scroll',()=>onScroll(scrollY),{passive:true});
   /* hero, once the curtain opens */
-  gsap.timeline({delay:1.75,defaults:{ease:E}})
+  gsap.timeline({delay:1.7,defaults:{ease:E}})
     .from('#mark .frame',{autoAlpha:0,scale:.94,duration:1.2})
     .from('#h1 .w',{autoAlpha:0,y:26,filter:'blur(10px)',duration:.9,stagger:.09,clearProps:'filter'},'-=.5')
     .from('.copy .lead,.copy .place',{autoAlpha:0,y:18,duration:.8,stagger:.1},'-=.55')
