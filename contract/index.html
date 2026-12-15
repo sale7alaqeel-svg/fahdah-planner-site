@@ -127,7 +127,7 @@
     <p class="refl">رقم العقد: <b id="doneRef"></b></p>
     <div class="share">
       <p>نسعد بمشاركة تجربتك في فهدة بلانر مع مَن تحب، ونفخر بأننا من توصياتك <svg class="hrt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg></p>
-      <div class="actions"><button type="button" class="btn" id="shareBtn"><svg><use href="#i-share"/></svg>شارك فهدة بلانر</button><a class="btn ghost" href="https://wa.me/966531307477" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span class="nw">الواتساب، لأي شيء تحتاجينه<svg class="hrt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg></span></a></div>
+      <div class="actions"><button type="button" class="btn" id="shareBtn"><svg><use href="#i-share"/></svg>شاركي فهدة بلانر</button><a class="btn ghost" href="https://wa.me/966531307477" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span class="nw">الواتساب، لأي شيء تحتاجينه<svg class="hrt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg></span></a></div>
       <div class="socs" id="socs" hidden></div>
       <span class="hint" id="shareSt" aria-live="polite"></span>
     </div>
@@ -394,12 +394,16 @@ f.addEventListener('submit',async e=>{
 });
 /* ---------- مشاركة التجربة ---------- */
 /* في الجوال تفتح قائمة المشاركة الأصلية، وتعرض أول ما تعرض التطبيقات الأكثر استخدامًا عند العميل */
-const SHARE_URL='https://fahdahplanner.sa/',SHARE_TXT='أنصحكم بـ فهدة بلانر لتنسيق الحفلات والمناسبات وتأجير مستلزماتها في القصيم ✨',T=encodeURIComponent(SHARE_TXT),U=encodeURIComponent(SHARE_URL),TU=encodeURIComponent(SHARE_TXT+'\n'+SHARE_URL);
-const SOCS=[['واتساب','https://wa.me/?text='+TU],['سناب شات','https://www.snapchat.com/share?link='+U],['إكس','https://twitter.com/intent/tweet?text='+T+'&url='+U],['تيليجرام','https://t.me/share/url?url='+U+'&text='+T],['فيسبوك','https://www.facebook.com/sharer/sharer.php?u='+U]];
-$('#socs').innerHTML=SOCS.map(([n,h])=>`<a href="${h}" target="_blank" rel="noopener">${n}</a>`).join('')+'<button type="button" id="copyL">نسخ الرابط</button>';
-$('#copyL').onclick=async()=>{try{await navigator.clipboard.writeText(SHARE_TXT+'\n'+SHARE_URL);$('#shareSt').textContent='نُسخ الرابط، شاركه مع مَن تحب'}catch(_){}};
+/* النص فيه رابط الموقع، فيُشارك نصًا واحدًا بلا تكرار. واتساب عبر api.whatsapp.com لأن wa.me يُتلف الرموز التعبيرية في واتساب ويب */
+const SHARE_URL='https://fahdahplanner.sa/',SHARE_TXT='اللي تبي أي شيء يتعلق بتجهيز الحفلات والمناسبات لا تفوتكم فهدة بلانر fahdahplanner.sa تضبّط لكم كل شيء✨',T=encodeURIComponent(SHARE_TXT),U=encodeURIComponent(SHARE_URL);
+const SOCS=[['WhatsApp','https://api.whatsapp.com/send?text='+T],['Snapchat','https://www.snapchat.com/share?link='+U],['Instagram','ig'],['Telegram','https://t.me/share/url?url='+U+'&text='+T],['X','https://x.com/intent/tweet?text='+T]];
+$('#socs').innerHTML=SOCS.map(([n,h])=>h==='ig'?`<button type="button" id="igL" lang="en">${n}</button>`:`<a href="${h}" target="_blank" rel="noopener" lang="en">${n}</a>`).join('')+'<button type="button" id="copyL" lang="en">Copy link</button>';
+const copyTxt=async()=>{try{await navigator.clipboard.writeText(SHARE_TXT);return true}catch(_){return false}};
+$('#copyL').onclick=async()=>{if(await copyTxt())$('#shareSt').textContent='نُسخت الرسالة مع الرابط، شاركيها مع مَن تحبين'};
+/* إنستقرام لا يوفّر رابط مشاركة من الويب: تُنسخ الرسالة ويُفتح التطبيق لتلصقها العميلة */
+$('#igL').onclick=()=>{copyTxt().then(ok=>{if(ok)$('#shareSt').textContent='نُسخت الرسالة، الصقيها في إنستقرام'});window.open('https://www.instagram.com/','_blank','noopener')};
 $('#shareBtn').onclick=async()=>{
-  if(navigator.share&&coarse){try{await navigator.share({title:'فهدة بلانر',text:SHARE_TXT,url:SHARE_URL});$('#shareSt').textContent='شكرًا لمشاركتك'}catch(e){if(e&&e.name!=='AbortError')$('#socs').hidden=false}return}
+  if(navigator.share&&coarse){try{await navigator.share({title:'فهدة بلانر',text:SHARE_TXT});$('#shareSt').textContent='شكرًا لمشاركتك'}catch(e){if(e&&e.name!=='AbortError')$('#socs').hidden=false}return}
   $('#socs').hidden=!$('#socs').hidden};
 </script>
 </body>
