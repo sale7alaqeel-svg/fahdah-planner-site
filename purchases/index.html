@@ -202,12 +202,18 @@ async function api(action,body={},tries=2){
   if(r&&r.status==='unauthorized'){logout('رمز الإدارة غير صحيح، تأكد منه وأعد المحاولة.');return null}
   return r;
 }
+const str=v=>v==null?'':String(v),nm=v=>{const n=+v;return isFinite(n)?n:0};
+function clean(d){
+  const sections=(Array.isArray(d&&d.sections)?d.sections:[]).filter(x=>x&&x.id!=null&&x.id!=='').map(x=>({id:str(x.id),name:str(x.name)||'قسم',icon:str(x.icon)||'box',order:nm(x.order),kind:str(x.kind),desc:str(x.desc)}));
+  const items=(Array.isArray(d&&d.items)?d.items:[]).filter(x=>x&&x.id).map(x=>({id:str(x.id),section:str(x.section),name:str(x.name),qty:nm(x.qty),price:nm(x.price),total:nm(x.total),date:/^\d{4}-\d{2}-\d{2}/.test(str(x.date))?str(x.date).slice(0,10):'',vendor:str(x.vendor),payer:str(x.payer),kind:str(x.kind),notes:str(x.notes),files:Array.isArray(x.files)?x.files.filter(f=>f&&f.id):[],createdAt:str(x.createdAt),updatedAt:str(x.updatedAt),by:str(x.by)}));
+  return {sections,items,sheet:str(d&&d.sheet)};
+}
 function saveCache(){ls(LS.cache,JSON.stringify({t:Date.now(),...S}))}
 async function load(quiet){
   const r=await api('p_load');
   if(!r){if(!quiet)toast('تعذّر الاتصال، نعرض آخر نسخة محفوظة',true);return false}
   if(r.status!=='ok'){toast('تعذّر تحميل البيانات',true);return false}
-  S={sections:r.sections||[],items:r.items||[],sheet:r.sheet||''};lastSync=Date.now();saveCache();route();return true;
+  S=clean(r);lastSync=Date.now();saveCache();route();return true;
 }
 
 /* ---------- الدخول ---------- */
@@ -221,7 +227,7 @@ $('#lockF').addEventListener('submit',async e=>{
   const r=await api('p_load');b.disabled=false;
   if(!r){if(!KEY)return;$('#lockErr').textContent=$('#lockErr').textContent||'تعذّر الاتصال، تحقق من الإنترنت وحاول مرة أخرى.';KEY='';return}
   if(r.status!=='ok'){$('#lockErr').textContent='تعذّر فتح المنصة، حاول بعد قليل.';return}
-  ls(LS.key,k);ls(LS.who,w);S={sections:r.sections||[],items:r.items||[],sheet:r.sheet||''};lastSync=Date.now();saveCache();start();
+  ls(LS.key,k);ls(LS.who,w);S=clean(r);lastSync=Date.now();saveCache();start();
 });
 function start(){$('#lock').hidden=true;$('#app').hidden=false;$('#whoName').textContent=WHO;route()}
 
@@ -374,7 +380,8 @@ function route(){
   if(!KEY)return;
   const h=decodeURIComponent(location.hash.slice(1))||'home',[r,arg]=h.split('/');
   const v=$('#view'),prev=v.dataset.r;
-  v.innerHTML=r==='s'?vSection(arg):r==='all'?vAll():r==='receipts'?vReceipts():r==='more'?vMore():vHome();
+  try{v.innerHTML=r==='s'?vSection(arg):r==='all'?vAll():r==='receipts'?vReceipts():r==='more'?vMore():vHome()}
+  catch(err){console.error(err);v.innerHTML=`<div class="view"><section class="pc" style="text-align:center"><h2 style="justify-content:center">تعذّر عرض هذه الصفحة</h2><p class="hint">أرسل لقطة لهذه الرسالة لـ Claude، ثم اضغط إعادة التحميل.</p><p dir="ltr" style="font:12px/1.6 monospace;color:#F0C08E;word-break:break-word">${esc(String(err&&err.message||err))}<br>${esc(String(err&&err.stack||'').split('\n').slice(1,3).join(' | '))}</p><button type="button" class="mini gold" id="doReset"><svg><use href="#i-sync"/></svg>إعادة التحميل من الخادم</button></section></div>`}
   v.dataset.r=h;
   const nk=['all','receipts','more'].includes(r)?r:'home';$$('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===nk));
   if(prev!==h)scrollTo({top:0,behavior:'instant'});
@@ -386,7 +393,8 @@ addEventListener('hashchange',route);
 
 /* أحداث العرض */
 $('#view').addEventListener('click',e=>{
-  const t=e.target.closest('[data-item],[data-add],[data-editsec],[data-newsec],[data-m],[data-pay],[data-mv],[data-file],[data-f],#fRc,#fClr,#doCsv,#doPrint,#doSync,#doLock');if(!t)return;
+  const t=e.target.closest('[data-item],[data-add],[data-editsec],[data-newsec],[data-m],[data-pay],[data-mv],[data-file],[data-f],#fRc,#fClr,#doCsv,#doPrint,#doSync,#doLock,#doReset');if(!t)return;
+  if(t.id==='doReset'){ls(LS.cache,null);location.hash='#home';return load().then(ok=>ok&&toast('تم تحديث البيانات'))}
   if(t.dataset.item)return openItem(t.dataset.item);
   if(t.dataset.add!==undefined)return openItem(null,t.dataset.add);
   if(t.dataset.editsec)return openSec(t.dataset.editsec);
@@ -490,7 +498,7 @@ async function saveItem(again){
     const r=await api('p_save_item',{item});busy(false);
     if(!KEY)return;
     if(!r||r.status!=='ok'){err.textContent=r&&r.status==='bad-section'?'القسم لم يعد موجودًا، اختر قسمًا آخر.':'تعذّر الحفظ، تحقق من الإنترنت وحاول مرة أخرى. لم يضِع شيء مما كتبته.';return}
-    const i=S.items.findIndex(x=>x.id===r.item.id);if(i>=0)S.items[i]=r.item;else S.items.push(r.item);saveCache();
+    r.item=clean({items:[r.item]}).items[0]||r.item;const i=S.items.findIndex(x=>x.id===r.item.id);if(i>=0)S.items[i]=r.item;else S.items.push(r.item);saveCache();
     toast(EDIT?'حُفظ التعديل':'أُضيف «'+r.item.name+'»');
     if(again){const keep={section:F.section.value,date:F.date.value,vendor:F.vendor.value,payer:radio('payer'),kind:radio('kind')};openItem(null,keep.section);F.date.value=keep.date;F.vendor.value=keep.vendor;setRadio('payer',keep.payer);setRadio('kind',keep.kind);F.name.focus()}
     else closeOv($('#itemOv'));
@@ -526,18 +534,18 @@ SF.addEventListener('submit',async e=>{
   const btn=$('#secSave');btn.disabled=true;
   const r=await api('p_save_section',{section:{id:SEDIT?SEDIT.id:'',name,desc:SF.desc.value.trim(),kind:(SF.querySelector('input[name=skind]:checked')||{}).value||'',icon:(SF.querySelector('input[name=icon]:checked')||{}).value||'box'}});btn.disabled=false;
   if(!KEY)return;if(!r||r.status!=='ok'){$('#secErr').textContent='تعذّر الحفظ، حاول مرة أخرى.';return}
-  S.sections=r.sections;saveCache();closeOv($('#secOv'));route();toast(SEDIT?'حُفظ القسم':'أُضيف قسم «'+name+'»');
+  S.sections=clean(r).sections;saveCache();closeOv($('#secOv'));route();toast(SEDIT?'حُفظ القسم':'أُضيف قسم «'+name+'»');
 });
 $('#secDel').addEventListener('click',async e=>{
   const b=e.currentTarget;if(!SEDIT)return;
   if(!b.dataset.confirm){b.dataset.confirm='1';b.classList.remove('icon');b.textContent='تأكيد حذف القسم';return}
   const r=await api('p_delete_section',{id:SEDIT.id});b.classList.add('icon');b.innerHTML='<svg><use href="#i-trash"/></svg>';
   if(!r||r.status!=='ok'){$('#secErr').textContent=r&&r.status==='not-empty'?'لا يُحذف قسم فيه منتجات.':'تعذّر الحذف.';return}
-  S.sections=r.sections;saveCache();closeOv($('#secOv'));location.hash='#more';route();toast('حُذف القسم');
+  S.sections=clean(r).sections;saveCache();closeOv($('#secOv'));location.hash='#more';route();toast('حُذف القسم');
 });
 async function moveSec(i,d){
   const a=S.sections.slice(),j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];S.sections=a;route();
-  const r=await api('p_order_sections',{ids:a.map(s=>s.id)});if(r&&r.status==='ok'){S.sections=r.sections;saveCache()}else toast('تعذّر حفظ الترتيب',true);
+  const r=await api('p_order_sections',{ids:a.map(s=>s.id)});if(r&&r.status==='ok'){S.sections=clean(r).sections;saveCache()}else toast('تعذّر حفظ الترتيب',true);
 }
 
 /* ---------- عارض الفواتير ---------- */
@@ -587,10 +595,11 @@ function busy(on,t,s){$('#busy').classList.toggle('on',!!on);if(t)$('#busyT').te
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&KEY&&Date.now()-lastSync>60000&&!$('.ov.on'))load(true)});
 
 /* ---------- البدء ---------- */
+addEventListener('error',e=>{const v=$('#view');if(KEY&&v&&!v.innerHTML.trim())v.innerHTML=`<div class="view"><section class="pc" style="text-align:center"><h2 style="justify-content:center">تعذّر عرض المنصة</h2><p dir="ltr" style="font:12px/1.6 monospace;color:#F0C08E">${esc(e.message)} @${e.lineno}:${e.colno}</p><button type="button" class="mini gold" id="doReset">إعادة التحميل من الخادم</button></section></div>`});
 (function init(){
   KEY=ls(LS.key)||'';WHO=ls(LS.who)||'';
   if(!KEY||!WHO)return showLock('');
-  try{const c=JSON.parse(ls(LS.cache)||'null');if(c&&c.sections){S={sections:c.sections,items:c.items||[],sheet:c.sheet||''};lastSync=c.t||0}}catch(_){}
+  try{const c=JSON.parse(ls(LS.cache)||'null');if(c&&c.sections){S=clean(c);lastSync=c.t||0}}catch(_){}
   start();load(true);
 })();
 </script>
