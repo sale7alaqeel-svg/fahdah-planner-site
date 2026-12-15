@@ -156,49 +156,6 @@ html.anim .rv{visibility:hidden}
 
 .mark{justify-self:center;align-self:center;width:min(100%,420px,calc((100svh - 170px)*.8));text-align:center;white-space:nowrap}
 .frame{position:relative;width:100%;aspect-ratio:430/540}
-/* إطار ذهبي كلاسيكي على حواف الشاشة: زخارف من إطار شعار FP نفسه */
-.edge{position:fixed;z-index:25;pointer-events:none;--ed:10px;--gap:6px;--cw:56px;--kw:124px;--g:rgba(201,163,106,.85);--g2:rgba(201,163,106,.4);
-  inset:calc(var(--ed) + var(--sat)) calc(var(--ed) + var(--sar)) calc(var(--ed) + var(--sab)) calc(var(--ed) + var(--sal))}
-.edge .ln{position:absolute;overflow:hidden;--d:1.7s}
-.edge .ln.t,.edge .ln.b{left:0;right:0;height:calc(var(--gap) + 1px);
-  background:linear-gradient(var(--g),var(--g)) 0 0/100% 1px no-repeat,linear-gradient(var(--g2),var(--g2)) 0 100%/100% 1px no-repeat;
-  -webkit-mask:linear-gradient(90deg,#000 calc(50% - var(--kw)*.42),transparent calc(50% - var(--kw)*.36),transparent calc(50% + var(--kw)*.36),#000 calc(50% + var(--kw)*.42));
-  mask:linear-gradient(90deg,#000 calc(50% - var(--kw)*.42),transparent calc(50% - var(--kw)*.36),transparent calc(50% + var(--kw)*.36),#000 calc(50% + var(--kw)*.42))}
-.edge .ln.t{top:0}.edge .ln.b{bottom:0;rotate:180deg;-webkit-mask:linear-gradient(90deg,#000 calc(50% - 9px),transparent calc(50% - 8px),transparent calc(50% + 8px),#000 calc(50% + 9px));mask:linear-gradient(90deg,#000 calc(50% - 9px),transparent calc(50% - 8px),transparent calc(50% + 8px),#000 calc(50% + 9px))}
-.edge .ln.l,.edge .ln.r{top:0;bottom:0;width:calc(var(--gap) + 1px);
-  background:linear-gradient(var(--g),var(--g)) 0 0/1px 100% no-repeat,linear-gradient(var(--g2),var(--g2)) 100% 0/1px 100% no-repeat}
-.edge .ln.l{left:0}.edge .ln.r{right:0;background-position:100% 0,0 0}
-.edge .ln.l::after{animation-direction:reverse}
-/* خيط ضوء يطوف حول الإطار */
-.edge .ln::after{content:"";position:absolute;opacity:0;animation:var(--run) 14s linear var(--rd) infinite}
-.edge .ln.t::after,.edge .ln.b::after{top:0;height:1px;width:26%;left:-26%;background:linear-gradient(90deg,transparent,#FFF3DC,transparent)}
-.edge .ln.l::after,.edge .ln.r::after{left:0;width:1px;height:26%;top:-26%;background:linear-gradient(180deg,transparent,#FFF3DC,transparent)}
-.edge .ln.t{--run:runX;--rd:5s}.edge .ln.r{--run:runY;--rd:8.5s}.edge .ln.b{--run:runX;--rd:12s}.edge .ln.l{--run:runY;--rd:15.5s}
-@keyframes runX{0%{opacity:0;transform:none}2%{opacity:1}23%{opacity:1}25%,100%{opacity:0;transform:translateX(500%)}}
-@keyframes runY{0%{opacity:0;transform:none}2%{opacity:1}23%{opacity:1}25%,100%{opacity:0;transform:translateY(500%)}}
-/* رسم الخطوط بعد الستارة */
-.edge .ln.t,.edge .ln.b{transform:scaleX(0);animation:growX var(--d) var(--ease) forwards}
-.edge .ln.l,.edge .ln.r{transform:scaleY(0);transform-origin:top;animation:growY var(--d) var(--ease) forwards}
-.edge .ln.t{animation-delay:2.1s}.edge .ln.l,.edge .ln.r{animation-delay:2.7s}.edge .ln.b{animation-delay:3.3s}
-.edge .ln.t::after,.edge .ln.r::after,.edge .ln.b::after,.edge .ln.l::after{animation-name:var(--run)}
-@keyframes growX{to{transform:scaleX(1)}}@keyframes growY{to{transform:scaleY(1)}}
-/* الزخارف: ذهب متدرّج متحرك مثل الشعار */
-.edge .o{position:absolute;opacity:0;
-  background:linear-gradient(115deg,#B8915A 0%,#E6C98F 22%,#FFF3DC 32%,#D9B676 44%,#A9814B 58%,#E9CF9A 72%,#FFF0D4 80%,#C9A36A 100%);background-size:300% 300%;
-  -webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;
-  animation:bloom 2s var(--ease) var(--od) forwards,gold 9s ease-in-out var(--od) infinite alternate}
-.edge .c{--m:url(assets/orn-corner.webp);width:var(--cw);aspect-ratio:340/502;top:calc(var(--gap) + 3px);left:calc(var(--gap) + 3px)}
-.edge .c.tr{left:auto;right:calc(var(--gap) + 3px);scale:-1 1}
-.edge .c.bl{top:auto;bottom:calc(var(--gap) + 3px);scale:1 -1}
-.edge .c.br{top:auto;left:auto;bottom:calc(var(--gap) + 3px);right:calc(var(--gap) + 3px);scale:-1 -1}
-.edge .k{--m:url(assets/orn-crown.webp);width:var(--kw);aspect-ratio:440/276;left:calc(50% - var(--kw)/2)}
-.edge .k{top:-1px;scale:1 -1}
-.edge .dm{position:absolute;left:50%;bottom:calc(var(--gap)/2 + .5px);width:9px;height:9px;margin:0 0 -4.5px -4.5px;rotate:45deg;border:1px solid var(--g);background:var(--wine);opacity:0;animation:bloom 1.4s var(--ease) 3.8s forwards}
-.edge .dm::after{content:"";position:absolute;inset:2px;background:var(--gold)}
-.edge .k{--od:1.9s}.edge .c.tl,.edge .c.tr{--od:2.6s}.edge .c.bl,.edge .c.br{--od:3.3s}
-@keyframes bloom{from{opacity:0;transform:scale(.6) rotate(-4deg);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
-@media(max-width:600px){.top{padding-left:max(42px,var(--sal));padding-right:max(42px,var(--sar))}.edge{--ed:6px;--gap:4px;--cw:30px;--kw:0px}.edge .k{display:none}.edge .ln.t{-webkit-mask:linear-gradient(90deg,#000 calc(50% - 9px),transparent calc(50% - 8px),transparent calc(50% + 8px),#000 calc(50% + 9px));mask:linear-gradient(90deg,#000 calc(50% - 9px),transparent calc(50% - 8px),transparent calc(50% + 8px),#000 calc(50% + 9px))}.edge .dm.up{bottom:auto;top:calc(var(--gap)/2 + .5px);margin:-4.5px 0 0 -4.5px;animation-delay:1.9s}}
-@media(min-width:601px){.edge .dm.up{display:none}.top{padding-left:max(5vw,84px,var(--sal));padding-right:max(5vw,84px,var(--sar))}}
 .glow{position:absolute;inset:16% 10%;border-radius:50%;background:radial-gradient(closest-side,rgba(241,221,196,.2),transparent);filter:blur(12px)}
 .emb{position:absolute;inset:13% 12% 6%;-webkit-mask:url(assets/logo-full.webp) center/contain no-repeat;mask:url(assets/logo-full.webp) center/contain no-repeat;background:linear-gradient(115deg,#B8915A 0%,#E6C98F 22%,#FFF3DC 32%,#D9B676 44%,#A9814B 58%,#E9CF9A 72%,#FFF0D4 80%,#C9A36A 100%);background-size:300% 300%;animation:gold 9s ease-in-out infinite alternate}
 @keyframes gold{from{background-position:0% 50%}to{background-position:100% 50%}}
@@ -330,11 +287,10 @@ html:not(.anim) .stepsw .ln{transform:none}
 
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .intro{display:none}.edge .ln{transform:none}.edge .o,.edge .dm{opacity:1}#dust{display:none}html.anim .rv{visibility:visible}}
+  .intro{display:none}#dust{display:none}html.anim .rv{visibility:visible}}
 </style>
 </head>
 <body>
-<div class="edge" aria-hidden="true"><b class="ln t"></b><b class="ln r"></b><b class="ln b"></b><b class="ln l"></b><i class="o k"></i><i class="dm up"></i><i class="o c tl"></i><i class="o c tr"></i><i class="o c bl"></i><i class="o c br"></i><i class="dm"></i></div>
 <div class="intro" aria-hidden="true">
   <div class="c l"><div class="p"><i class="f"></i><i class="s" style="--i:0"></i><i class="s" style="--i:1"></i><i class="s" style="--i:2"></i><i class="s" style="--i:3"></i><i class="s" style="--i:4"></i><i class="s" style="--i:5"></i><i class="s" style="--i:6"></i><i class="s" style="--i:7"></i><i class="s" style="--i:8"></i><i class="s" style="--i:9"></i></div></div>
   <div class="c r"><div class="p"><i class="f"></i><i class="s" style="--i:0"></i><i class="s" style="--i:1"></i><i class="s" style="--i:2"></i><i class="s" style="--i:3"></i><i class="s" style="--i:4"></i><i class="s" style="--i:5"></i><i class="s" style="--i:6"></i><i class="s" style="--i:7"></i><i class="s" style="--i:8"></i><i class="s" style="--i:9"></i></div></div>
