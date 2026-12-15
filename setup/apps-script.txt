@@ -2,6 +2,7 @@
  * فهدة بلانر: سكربت الموقع (fahdahplanner.sa)
  * 1) طلبات التوظيف من /careers
  * 2) عقود التأجير من /contract: تسجيل تفاصيل الحجز، ثم استلام العقد الموقّع وإرسال نسخته للعميل و info@
+ * 3) منصة مشتريات فهدة من /purchases (للمالكين فقط بنفس رمز الإدارة): البيانات في جدول Google باسم "مشتريات فهدة بلانر" والفواتير في مجلد Drive بنفس الحساب
  * يُلصق في https://script.google.com وأنت مسجّل بحساب info@fahdahplanner.sa
  * يلزم إضافة خاصية ADMIN_KEY في Project Settings > Script Properties (رمز إنشاء العقود، لا يُكتب هنا)
  */
@@ -78,6 +79,7 @@ function doPost(e) {
     if (d.action === 'register') return registerBooking(d);
     if (d.action === 'reset') return resetForLaunch(d);
     if (d.action === 'contract') return signContract(d);
+    if (/^p_/.test(String(d.action || ''))) return purchases(d);
     return careers(d);
   } catch (err) {
     console.error(err);
@@ -235,9 +237,173 @@ function resetForLaunch(d) {
   } finally { lock.releaseLock(); }
 }
 
-/* شغّلها مرة واحدة من المحرر بعد لصق هذا الإصدار: تطلب صلاحية الإرسال عبر Gmail */
+/* شغّلها مرة واحدة من المحرر بعد لصق هذا الإصدار: تطلب صلاحيات Gmail والجداول وDrive، وتجهّز جدول المشتريات ومجلد الفواتير */
 function authorize() {
   GmailApp.getInboxUnreadCount();
   MailApp.getRemainingDailyQuota();
-  console.log('تم منح الصلاحيات. المتبقي من حصة الإرسال اليوم: ' + MailApp.getRemainingDailyQuota());
+  const ss = pBook(); pFolder();
+  console.log('تم منح الصلاحيات. جدول المشتريات: ' + ss.getUrl());
+}
+
+/* ---------- منصة مشتريات فهدة (للمالكين فقط) ---------- */
+const P_HEAD = ['المعرّف', 'رمز القسم', 'القسم', 'المنتج', 'العدد', 'سعر الوحدة', 'الإجمالي', 'تاريخ الشراء', 'المتجر', 'دفعها', 'النوع', 'ملاحظات', 'الفواتير', 'أُضيف', 'عُدّل', 'بواسطة'];
+const P_SEC_HEAD = ['رمز القسم', 'القسم', 'الأيقونة', 'الترتيب', 'النوع الافتراضي', 'وصف'];
+const P_SECTIONS = [
+  ['gov', 'الأمور النظامية والحكومية', 'gov', 'رسوم حكومية', 'السجل التجاري، حجز الاسم التجاري، الرخص والاشتراكات الرسمية'],
+  ['flowers', 'الورد', 'flower', 'مستهلك', 'الورد الطبيعي والصناعي وتنسيقاته'],
+  ['store', 'أدوات المستودع وتجهيزاته', 'box', 'أصل ثابت', 'الرفوف والصناديق وأدوات التخزين والنقل'],
+  ['white', 'الهوية البيضاء', 'white', 'أصل ثابت', 'القطع الأساسية للهوية البيضاء بدون ملحقاتها'],
+  ['white-acc', 'ملحقات الهوية البيضاء', 'spark', 'أصل ثابت', ''],
+  ['green', 'الهوية الخضراء', 'leaf', 'أصل ثابت', 'القطع الأساسية للهوية الخضراء بدون ملحقاتها'],
+  ['green-acc', 'ملحقات الهوية الخضراء', 'spark', 'أصل ثابت', ''],
+  ['trays', 'صواني الحلا', 'tray', 'أصل ثابت', 'صواني الحلا والشوكلت'],
+  ['tables', 'طاولات الخدمة والحلا', 'table', 'أصل ثابت', 'طاولات الخدمة والضيافة وطاولة الحلا'],
+  ['incense', 'المباخر والضيافة', 'incense', 'أصل ثابت', 'المباخر والدلال والفناجيل وأدوات الضيافة'],
+  ['tech', 'الاشتراكات والتقنية', 'chip', 'اشتراك', 'اشتراكات الذكاء الاصطناعي، النطاق، البريد، التطبيقات'],
+  ['marketing', 'التسويق والتصوير', 'camera', 'خدمة', 'التصوير والطباعة والإعلانات']
+];
+const P_MAX_FILE = 10 * 1024 * 1024;
+
+function purchases(d) {
+  const props = PropertiesService.getScriptProperties();
+  const key = props.getProperty('ADMIN_KEY');
+  if (!key || String(d.key || '') !== key) return out('unauthorized');
+  const a = d.action;
+  if (a === 'p_load') return pLoad();
+  if (a === 'p_file') return pFile(d);
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    if (a === 'p_save_item') return pSaveItem(d);
+    if (a === 'p_delete_item') return pDeleteItem(d);
+    if (a === 'p_save_section') return pSaveSection(d);
+    if (a === 'p_delete_section') return pDeleteSection(d);
+    if (a === 'p_order_sections') return pOrderSections(d);
+    if (a === 'p_upload') return pUpload(d);
+    return out('bad-action');
+  } finally { lock.releaseLock(); }
+}
+
+function pBook() {
+  const props = PropertiesService.getScriptProperties();
+  const id = props.getProperty('P_SHEET');
+  if (id) { try { return SpreadsheetApp.openById(id); } catch (e) { console.error(e); } }
+  const ss = SpreadsheetApp.create('مشتريات فهدة بلانر');
+  const it = ss.getSheets()[0].setName('المشتريات');
+  it.getRange(1, 1, 1, P_HEAD.length).setValues([P_HEAD]).setFontWeight('bold');
+  it.setFrozenRows(1); it.setRightToLeft(true);
+  it.getRange('A:A').setNumberFormat('@'); it.getRange('B:D').setNumberFormat('@'); it.getRange('H:P').setNumberFormat('@');
+  const sec = ss.insertSheet('الأقسام');
+  sec.getRange(1, 1, 1, P_SEC_HEAD.length).setValues([P_SEC_HEAD]).setFontWeight('bold');
+  sec.setFrozenRows(1); sec.setRightToLeft(true); sec.getRange('A:C').setNumberFormat('@'); sec.getRange('E:F').setNumberFormat('@');
+  sec.getRange(2, 1, P_SECTIONS.length, 6).setValues(P_SECTIONS.map((r, i) => [r[0], r[1], r[2], i + 1, r[3], r[4]]));
+  const del = ss.insertSheet('المحذوفات');
+  del.getRange(1, 1, 1, P_HEAD.length + 1).setValues([P_HEAD.concat(['حُذف'])]).setFontWeight('bold');
+  del.setFrozenRows(1); del.setRightToLeft(true); del.getRange('A:Q').setNumberFormat('@');
+  props.setProperty('P_SHEET', ss.getId());
+  return ss;
+}
+function pFolder() {
+  const props = PropertiesService.getScriptProperties();
+  const id = props.getProperty('P_FOLDER');
+  if (id) { try { return DriveApp.getFolderById(id); } catch (e) { console.error(e); } }
+  const f = DriveApp.createFolder('فواتير مشتريات فهدة بلانر');
+  props.setProperty('P_FOLDER', f.getId());
+  return f;
+}
+const pNum = v => { const n = Number(String(v == null ? '' : v).replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[٫,]/g, '.')); return isFinite(n) ? Math.round(n * 100) / 100 : 0; };
+const pTxt = (v, n) => String(v == null ? '' : v).replace(/[<>]/g, '').trim().slice(0, n || 300);
+const pNow = () => Utilities.formatDate(new Date(), 'Asia/Riyadh', "yyyy-MM-dd'T'HH:mm");
+const pId = () => Utilities.getUuid().replace(/-/g, '').slice(0, 12);
+
+function pRows(sh) { const v = sh.getDataRange().getValues(); v.shift(); return v; }
+function pSections(ss) {
+  return pRows(ss.getSheetByName('الأقسام')).filter(r => r[0]).map(r => ({ id: String(r[0]), name: String(r[1]), icon: String(r[2] || 'box'), order: Number(r[3]) || 99, kind: String(r[4] || ''), desc: String(r[5] || '') }))
+    .sort((a, b) => a.order - b.order);
+}
+function pItem(r) {
+  let files = []; try { files = r[12] ? JSON.parse(r[12]) : []; } catch (e) { files = []; }
+  return { id: String(r[0]), section: String(r[1]), name: String(r[3]), qty: Number(r[4]) || 0, price: Number(r[5]) || 0, total: Number(r[6]) || 0, date: String(r[7] || ''),
+    vendor: String(r[8] || ''), payer: String(r[9] || ''), kind: String(r[10] || ''), notes: String(r[11] || ''), files: files, createdAt: String(r[13] || ''), updatedAt: String(r[14] || ''), by: String(r[15] || '') };
+}
+function pLoad() {
+  const ss = pBook();
+  const items = pRows(ss.getSheetByName('المشتريات')).filter(r => r[0]).map(pItem);
+  return json({ status: 'ok', sections: pSections(ss), items: items, sheet: ss.getUrl() });
+}
+function pSaveItem(d) {
+  const ss = pBook(), sh = ss.getSheetByName('المشتريات'), x = d.item || {};
+  const secs = pSections(ss), sec = secs.filter(s => s.id === String(x.section))[0];
+  if (!sec) return out('bad-section');
+  const name = pTxt(x.name, 160); if (!name) return out('bad-name');
+  const qty = Math.max(0, pNum(x.qty)), price = Math.max(0, pNum(x.price));
+  const total = x.total !== undefined && x.total !== '' ? Math.max(0, pNum(x.total)) : Math.round(qty * price * 100) / 100;
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(String(x.date)) ? String(x.date) : '';
+  const files = (Array.isArray(x.files) ? x.files : []).filter(f => f && /^[\w-]{10,}$/.test(String(f.id))).slice(0, 12)
+    .map(f => ({ id: String(f.id), name: pTxt(f.name, 120), mime: pTxt(f.mime, 60), size: Number(f.size) || 0 }));
+  const rows = sh.getDataRange().getValues();
+  let at = -1; const id = /^[a-z0-9]{12}$/.test(String(x.id || '')) ? String(x.id) : '';
+  if (id) for (let i = 1; i < rows.length; i++) if (String(rows[i][0]) === id) { at = i; break; }
+  const now = pNow(), by = pTxt(d.by, 30);
+  const row = [id && at > 0 ? id : pId(), sec.id, sec.name, name, qty, price, total, date, pTxt(x.vendor, 120), pTxt(x.payer, 40), pTxt(x.kind, 40), pTxt(x.notes, 2000), JSON.stringify(files),
+    at > 0 ? String(rows[at][13]) : now, now, at > 0 ? (String(rows[at][15]) + (rows[at][15] && String(rows[at][15]).indexOf(by) < 0 && by ? '، ' + by : '')) : by];
+  if (at > 0) sh.getRange(at + 1, 1, 1, row.length).setValues([row]); else sh.appendRow(row);
+  return json({ status: 'ok', item: pItem(row) });
+}
+function pDeleteItem(d) {
+  const ss = pBook(), sh = ss.getSheetByName('المشتريات'), rows = sh.getDataRange().getValues();
+  for (let i = 1; i < rows.length; i++) if (String(rows[i][0]) === String(d.id)) {
+    ss.getSheetByName('المحذوفات').appendRow(rows[i].map(String).concat([pNow() + ' ' + pTxt(d.by, 30)]));
+    sh.deleteRow(i + 1);
+    return out('ok');
+  }
+  return out('not-found');
+}
+function pSaveSection(d) {
+  const ss = pBook(), sh = ss.getSheetByName('الأقسام'), x = d.section || {}, rows = sh.getDataRange().getValues();
+  const name = pTxt(x.name, 60); if (!name) return out('bad-name');
+  const icon = /^[a-z]{2,12}$/.test(String(x.icon)) ? String(x.icon) : 'box';
+  let at = -1; for (let i = 1; i < rows.length; i++) if (String(rows[i][0]) === String(x.id)) { at = i; break; }
+  if (at > 0) {
+    sh.getRange(at + 1, 2, 1, 5).setValues([[name, icon, rows[at][3], pTxt(x.kind, 40), pTxt(x.desc, 200)]]);
+    if (String(rows[at][1]) !== name) { // حدّث اسم القسم في المشتريات ليبقى الجدول مقروءًا
+      const it = ss.getSheetByName('المشتريات'), v = it.getDataRange().getValues();
+      for (let j = 1; j < v.length; j++) if (String(v[j][1]) === String(x.id)) it.getRange(j + 1, 3).setValue(name);
+    }
+  } else {
+    const max = rows.slice(1).reduce((m, r) => Math.max(m, Number(r[3]) || 0), 0);
+    sh.appendRow(['s' + pId().slice(0, 7), name, icon, max + 1, pTxt(x.kind, 40), pTxt(x.desc, 200)]);
+  }
+  return json({ status: 'ok', sections: pSections(ss) });
+}
+function pDeleteSection(d) {
+  const ss = pBook(), id = String(d.id);
+  if (pRows(ss.getSheetByName('المشتريات')).some(r => String(r[1]) === id)) return out('not-empty');
+  const sh = ss.getSheetByName('الأقسام'), rows = sh.getDataRange().getValues();
+  for (let i = 1; i < rows.length; i++) if (String(rows[i][0]) === id) { sh.deleteRow(i + 1); break; }
+  return json({ status: 'ok', sections: pSections(ss) });
+}
+function pOrderSections(d) {
+  const ss = pBook(), sh = ss.getSheetByName('الأقسام'), rows = sh.getDataRange().getValues(), ids = (d.ids || []).map(String);
+  for (let i = 1; i < rows.length; i++) { const k = ids.indexOf(String(rows[i][0])); sh.getRange(i + 1, 4).setValue(k < 0 ? 99 : k + 1); }
+  return json({ status: 'ok', sections: pSections(ss) });
+}
+function pUpload(d) {
+  const mime = String(d.mime || '');
+  if (!/^(image\/(jpeg|png|webp|heic|heif)|application\/pdf)$/.test(mime)) return out('bad-type');
+  const bytes = Utilities.base64Decode(String(d.data || ''));
+  if (!bytes.length || bytes.length > P_MAX_FILE) return out('too-big');
+  const name = (pNow().replace(/[T:]/g, '-') + ' ' + pTxt(d.name, 100)).replace(/[\\/]/g, '-');
+  const f = pFolder().createFile(Utilities.newBlob(bytes, mime, name));
+  f.setDescription(pTxt(d.item, 160));
+  return json({ status: 'ok', file: { id: f.getId(), name: pTxt(d.name, 120), mime: mime, size: bytes.length } });
+}
+function pFile(d) {
+  try {
+    const folder = pFolder(), f = DriveApp.getFileById(String(d.id));
+    const parents = f.getParents(); let inside = false;
+    while (parents.hasNext()) if (parents.next().getId() === folder.getId()) inside = true;
+    if (!inside) return out('not-found');
+    const b = f.getBlob();
+    return json({ status: 'ok', mime: b.getContentType(), data: Utilities.base64Encode(b.getBytes()) });
+  } catch (e) { console.error(e); return out('not-found'); }
 }
