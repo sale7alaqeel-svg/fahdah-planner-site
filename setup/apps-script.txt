@@ -3,6 +3,8 @@
  * 1) طلبات التوظيف من /careers
  * 2) عقود التأجير من /contract: تسجيل تفاصيل الحجز، ثم استلام العقد الموقّع وإرسال نسخته للعميل و info@
  * 3) منصة مشتريات فهدة من /purchases (للمالكين فقط بنفس رمز الإدارة): البيانات في جدول Google باسم "مشتريات فهدة بلانر" والفواتير في مجلد Drive بنفس الحساب
+ * 4) منصة الملاك من /owners: تخزين عام مرن (التقويم، الملاحظات، الروابط، وأي قسم يُضاف لاحقًا) في جدول "منصة ملاك فهدة بلانر"،
+ *    فلا يحتاج أي قسم جديد في المنصة تعديلًا على هذا السكربت
  * يُلصق في https://script.google.com وأنت مسجّل بحساب info@fahdahplanner.sa
  * يلزم إضافة خاصية ADMIN_KEY في Project Settings > Script Properties (رمز إنشاء العقود، لا يُكتب هنا)
  */
@@ -80,6 +82,7 @@ function doPost(e) {
     if (d.action === 'reset') return resetForLaunch(d);
     if (d.action === 'contract') return signContract(d);
     if (/^p_/.test(String(d.action || ''))) return purchases(d);
+    if (/^o_/.test(String(d.action || ''))) return owners(d);
     return careers(d);
   } catch (err) {
     console.error(err);
@@ -149,6 +152,7 @@ function signContract(d) {
   const lock = LockService.getScriptLock(); lock.waitLock(10000);
   const already = props.getProperty('s_' + b.ref);
   if (!already) props.setProperty('s_' + b.ref, new Date().toISOString());
+  props.setProperty('c_' + b.ref, JSON.stringify({ name: clean(c.name).slice(0, 80), phone: clean(c.phone).slice(0, 20) })); // للتقويم في منصة الملاك
   lock.releaseLock();
 
   const signedAt = Utilities.formatDate(new Date(), 'Asia/Riyadh', 'yyyy-MM-dd HH:mm:ss') + ' (توقيت الرياض)';
@@ -232,7 +236,7 @@ function resetForLaunch(d) {
   const lock = LockService.getScriptLock(); lock.waitLock(15000);
   try {
     const all = props.getProperties(); let removed = 0;
-    Object.keys(all).forEach(k => { if (/^(b_|id_|n_|s_)/.test(k) || k === 'seq') { props.deleteProperty(k); removed++; } });
+    Object.keys(all).forEach(k => { if (/^(b_|id_|n_|s_|c_)/.test(k) || k === 'seq') { props.deleteProperty(k); removed++; } });
     return json({ status: 'ok', removed: removed });
   } finally { lock.releaseLock(); }
 }
@@ -241,7 +245,7 @@ function resetForLaunch(d) {
 function authorize() {
   GmailApp.getInboxUnreadCount();
   MailApp.getRemainingDailyQuota();
-  const ss = pBook(); pFolder();
+  const ss = pBook(); pFolder(); oBook(); pFolder('files');
   console.log('تم منح الصلاحيات. جدول المشتريات: ' + ss.getUrl());
 }
 
@@ -302,12 +306,13 @@ function pBook() {
   props.setProperty('P_SHEET', ss.getId());
   return ss;
 }
-function pFolder() {
+function pFolder(kind) {
+  const prop = kind === 'files' ? 'O_FOLDER' : 'P_FOLDER', title = kind === 'files' ? 'ملفات منصة ملاك فهدة بلانر' : 'فواتير مشتريات فهدة بلانر';
   const props = PropertiesService.getScriptProperties();
-  const id = props.getProperty('P_FOLDER');
+  const id = props.getProperty(prop);
   if (id) { try { return DriveApp.getFolderById(id); } catch (e) { console.error(e); } }
-  const f = DriveApp.createFolder('فواتير مشتريات فهدة بلانر');
-  props.setProperty('P_FOLDER', f.getId());
+  const f = DriveApp.createFolder(title);
+  props.setProperty(prop, f.getId());
   return f;
 }
 const pNum = v => { const n = Number(String(v == null ? '' : v).replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[٫,]/g, '.')); return isFinite(n) ? Math.round(n * 100) / 100 : 0; };
@@ -393,17 +398,129 @@ function pUpload(d) {
   const bytes = Utilities.base64Decode(String(d.data || ''));
   if (!bytes.length || bytes.length > P_MAX_FILE) return out('too-big');
   const name = (pNow().replace(/[T:]/g, '-') + ' ' + pTxt(d.name, 100)).replace(/[\\/]/g, '-');
-  const f = pFolder().createFile(Utilities.newBlob(bytes, mime, name));
+  const f = pFolder(d.folder === 'files' ? 'files' : '').createFile(Utilities.newBlob(bytes, mime, name));
   f.setDescription(pTxt(d.item, 160));
   return json({ status: 'ok', file: { id: f.getId(), name: pTxt(d.name, 120), mime: mime, size: bytes.length } });
 }
 function pFile(d) {
   try {
-    const folder = pFolder(), f = DriveApp.getFileById(String(d.id));
+    const ok = [pFolder().getId(), pFolder('files').getId()], f = DriveApp.getFileById(String(d.id));
     const parents = f.getParents(); let inside = false;
-    while (parents.hasNext()) if (parents.next().getId() === folder.getId()) inside = true;
+    while (parents.hasNext()) if (ok.indexOf(parents.next().getId()) >= 0) inside = true;
     if (!inside) return out('not-found');
     const b = f.getBlob();
     return json({ status: 'ok', mime: b.getContentType(), data: Utilities.base64Encode(b.getBytes()) });
   } catch (e) { console.error(e); return out('not-found'); }
+}
+
+/* ---------- منصة الملاك (/owners): تخزين عام مرن ----------
+ * كل قسم "مجموعة" (notes, events, links, settings، أو أي اسم إنجليزي جديد) تُنشأ ورقتها تلقائيًا عند أول حفظ.
+ * السجل يُحفظ كاملًا JSON، فإضافة حقول أو أقسام جديدة في الصفحة لا تحتاج تعديل هذا السكربت.
+ */
+const O_HEAD = ['المعرّف', 'العنوان', 'التاريخ', 'البيانات', 'أُضيف', 'عُدّل', 'بواسطة'];
+const O_MAX = 45000;
+function owners(d) {
+  const props = PropertiesService.getScriptProperties();
+  const key = props.getProperty('ADMIN_KEY');
+  if (!key || String(d.key || '') !== key) return out('unauthorized');
+  const a = d.action;
+  if (a === 'o_all') return oAll(d);
+  if (a === 'o_list') return json({ status: 'ok', items: oList(d.col) });
+  if (a === 'o_file') return pFile(d);
+  if (a === 'o_bookings') return json({ status: 'ok', bookings: oBookings() });
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    if (a === 'o_save') return oSave(d);
+    if (a === 'o_delete') return oDelete(d);
+    if (a === 'o_upload') { d.folder = 'files'; return pUpload(d); }
+    if (a === 'o_booking_delete') return oBookingDelete(d);
+    return out('bad-action');
+  } finally { lock.releaseLock(); }
+}
+const oCol = c => /^[a-z][a-z0-9_]{1,30}$/.test(String(c || '')) ? String(c) : '';
+function oBook() {
+  const props = PropertiesService.getScriptProperties();
+  const id = props.getProperty('O_SHEET');
+  if (id) { try { return SpreadsheetApp.openById(id); } catch (e) { console.error(e); } }
+  const ss = SpreadsheetApp.create('منصة ملاك فهدة بلانر');
+  const sh = ss.getSheets()[0].setName('deleted');
+  sh.getRange(1, 1, 1, O_HEAD.length + 2).setValues([['المجموعة'].concat(O_HEAD, ['حُذف'])]).setFontWeight('bold');
+  sh.setFrozenRows(1); sh.setRightToLeft(true); sh.getRange('A:I').setNumberFormat('@');
+  props.setProperty('O_SHEET', ss.getId());
+  return ss;
+}
+function oSheet(ss, col, create) {
+  let sh = ss.getSheetByName(col);
+  if (!sh && create) {
+    sh = ss.insertSheet(col);
+    sh.getRange(1, 1, 1, O_HEAD.length).setValues([O_HEAD]).setFontWeight('bold');
+    sh.setFrozenRows(1); sh.setRightToLeft(true); sh.getRange('A:G').setNumberFormat('@');
+  }
+  return sh;
+}
+function oRec(r) {
+  let x = {}; try { x = JSON.parse(String(r[3] || '{}')); } catch (e) { x = {}; }
+  x.id = String(r[0]); x.createdAt = String(r[4] || ''); x.updatedAt = String(r[5] || ''); x.by = String(r[6] || '');
+  return x;
+}
+function oList(c) {
+  const col = oCol(c); if (!col) return [];
+  const sh = oSheet(oBook(), col, false); if (!sh) return [];
+  return pRows(sh).filter(r => r[0]).map(oRec);
+}
+function oSave(d) {
+  const col = oCol(d.col); if (!col || col === 'deleted') return out('bad-col');
+  const x = d.rec && typeof d.rec === 'object' ? d.rec : null; if (!x) return out('bad-rec');
+  const id = /^[a-z0-9]{12}$/.test(String(x.id || '')) ? String(x.id) : '';
+  ['id', 'createdAt', 'updatedAt', 'by'].forEach(k => delete x[k]);
+  const data = JSON.stringify(x).replace(/</g, '\\u003c'); if (data.length > O_MAX) return out('too-big');
+  const ss = oBook(), sh = oSheet(ss, col, true), rows = sh.getDataRange().getValues();
+  let at = -1; if (id) for (let i = 1; i < rows.length; i++) if (String(rows[i][0]) === id) { at = i; break; }
+  const now = pNow(), by = pTxt(d.by, 30);
+  const row = [at > 0 ? id : pId(), pTxt(x.title || x.name || '', 200), pTxt(x.date || '', 20), data, at > 0 ? String(rows[at][4]) : now, now, at > 0 ? String(rows[at][6]) : by];
+  if (at > 0) sh.getRange(at + 1, 1, 1, row.length).setValues([row]); else sh.appendRow(row);
+  return json({ status: 'ok', rec: oRec(row) });
+}
+function oDelete(d) {
+  const col = oCol(d.col); if (!col) return out('bad-col');
+  const ss = oBook(), sh = oSheet(ss, col, false); if (!sh) return out('not-found');
+  const rows = sh.getDataRange().getValues();
+  for (let i = 1; i < rows.length; i++) if (String(rows[i][0]) === String(d.id)) {
+    ss.getSheetByName('deleted').appendRow([col].concat(rows[i].map(String), [pNow() + ' ' + pTxt(d.by, 30)]));
+    sh.deleteRow(i + 1);
+    return out('ok');
+  }
+  return out('not-found');
+}
+function oBookings() {
+  const all = PropertiesService.getScriptProperties().getProperties(), list = [];
+  Object.keys(all).forEach(k => {
+    if (k.indexOf('b_') !== 0) return;
+    let b = {}; try { b = JSON.parse(all[k]); } catch (e) { return; }
+    let c = {}; try { c = JSON.parse(all['c_' + b.ref] || '{}'); } catch (e) { c = {}; }
+    list.push({ ref: b.ref, id: b.id, type: b.type, date: b.date, from: b.from, to: b.to, city: b.city, venue: b.venue, area: b.area, items: b.items, notes: b.notes,
+      total: b.total, paid: b.paid, deposit: b.deposit, createdAt: b.createdAt, signed: all['s_' + b.ref] || '', client: c.name || '', phone: c.phone || '' });
+  });
+  return list;
+}
+function oBookingDelete(d) {
+  if (d.confirm !== 'حذف') return out('not-confirmed');
+  const props = PropertiesService.getScriptProperties(), ref = String(d.ref || ''), raw = props.getProperty('b_' + ref);
+  if (!raw) return out('not-found');
+  let b = {}; try { b = JSON.parse(raw); } catch (e) { b = {}; }
+  ['b_', 's_', 'c_'].forEach(p => props.deleteProperty(p + ref));
+  if (b.id) props.deleteProperty('id_' + b.id);
+  return out('ok');
+}
+function oPurchasesSummary() {
+  const id = PropertiesService.getScriptProperties().getProperty('P_SHEET'); if (!id) return { total: 0, count: 0, noReceipt: 0 };
+  try {
+    const items = pRows(SpreadsheetApp.openById(id).getSheetByName('المشتريات')).filter(r => r[0]).map(pItem);
+    return { total: items.reduce((t, x) => t + (Number(x.total) || 0), 0), count: items.length, noReceipt: items.filter(x => !x.files.length).length };
+  } catch (e) { console.error(e); return { total: 0, count: 0, noReceipt: 0 }; }
+}
+function oAll(d) {
+  const cols = (Array.isArray(d.cols) ? d.cols : ['events', 'notes', 'links', 'settings']).map(oCol).filter(Boolean).slice(0, 12);
+  const data = {}; cols.forEach(c => data[c] = oList(c));
+  return json({ status: 'ok', data: data, bookings: oBookings(), purchases: oPurchasesSummary(), sheet: oBook().getUrl() });
 }

@@ -20,6 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/contract.css">
 <link rel="stylesheet" href="../assets/purchases.css">
+<link rel="stylesheet" href="../assets/owners.css">
 </head>
 <body class="pp">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -87,7 +88,7 @@
 <div id="app" hidden>
   <header class="top">
     <a class="brand" href="#home" aria-label="الرئيسية"><img src="../assets/emblem.webp" alt="" width="32" height="40"><span class="wm" role="img" aria-label="فهدة بلانر FAHDAH PLANNER"></span></a>
-    <span class="who"><span id="whoName"></span><i class="sync" id="sync" title="متزامن"></i></span>
+    <span class="who"><a class="back2" href="../owners/" aria-label="منصة الملاك"><svg><use href="#i-home"/></svg>المنصة</a><span id="whoName"></span><i class="sync" id="sync" title="متزامن"></i></span>
   </header>
   <main class="main" id="view"></main>
   <nav class="nav" aria-label="التنقل">
@@ -601,6 +602,7 @@ addEventListener('error',e=>{const v=$('#view');if(KEY&&v&&!v.innerHTML.trim())v
   if(!KEY||!WHO)return showLock('');
   try{const c=JSON.parse(ls(LS.cache)||'null');if(c&&c.sections){S=clean(c);lastSync=c.t||0}}catch(_){}
   start();load(true);
+  if(location.hash==='#add'){history.replaceState(null,'','#home');route();setTimeout(()=>openItem(null,''),250)}
 })();
 </script>
 </body>

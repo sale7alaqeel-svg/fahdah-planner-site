@@ -3,5 +3,6 @@ Allow: /
 Disallow: /contract/
 Disallow: /setup/
 Disallow: /purchases/
+Disallow: /owners/
 
 Sitemap: https://fahdahplanner.sa/sitemap.xml

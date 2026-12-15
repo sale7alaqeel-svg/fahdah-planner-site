@@ -1,0 +1,15 @@
+{
+  "name": "منصة ملاك فهدة بلانر",
+  "short_name": "ملاك فهدة",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/owners/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#250009",
+  "theme_color": "#250009",
+  "icons": [
+    { "src": "/assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/assets/favicon.png", "type": "image/png" }
+  ]
+}
