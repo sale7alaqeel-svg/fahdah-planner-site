@@ -149,6 +149,8 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 const watch=()=>$$('.rv:not(.in)').forEach(el=>io.observe(el));
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const AR=n=>Number(n).toLocaleString('ar-SA');
+const HD=n=>String(n).replace(/\d/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]); /* هجري: أرقام عربية بلا فاصلة */
+const DN=n=>cal==='h'?HD(n):String(n); /* ميلادي: أرقام إنجليزية */
 const money=v=>v===''||v==null?'':AR(v)+' ر.س';
 const coarse=matchMedia('(pointer:coarse)').matches;
 const f=$('#form');
@@ -171,7 +173,7 @@ function render(){
   $('#load').hidden=true;f.hidden=false;
   $('#refTag').textContent=B.ref;$('#refNo').textContent=B.ref;$('#doneRef').textContent=B.ref;
   $('#tkType').textContent=B.type||'مناسبة';
-  if(B.date){$('#tkDate').textContent=new Date(B.date+'T12:00').toLocaleDateString('ar-SA-u-ca-gregory',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  if(B.date){$('#tkDate').textContent=new Date(B.date+'T12:00').toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
     const h=hijriOf(B.date);$('#tkHijri').textContent=h?'الموافق '+h:''}
   if(B.from&&B.to){$('#tkTime').hidden=false;$('#tkTime span').textContent=`من ${tm(B.from)} إلى ${tm(B.to)}`}
   const items=String(B.items||'').split(/\n+/).map(s=>s.trim()).filter(Boolean);
@@ -217,9 +219,9 @@ const opt=(v,t,sel)=>`<option value="${v}"${sel?' selected':''}>${t}</option>`;
 function fillDob(keep){
   const [d,mo,y]=['dobD','dobM','dobY'].map(n=>keep?f[n].value:'');
   const months=cal==='h'?HM:GM,top=cal==='h'?nowH-17:nowY-17,bot=cal==='h'?nowH-95:nowY-92;
-  f.dobD.innerHTML=opt('','اليوم')+Array.from({length:cal==='h'?30:31},(_,i)=>opt(i+1,AR(i+1),+d===i+1)).join('');
-  f.dobM.innerHTML=opt('','الشهر')+months.map((n,i)=>opt(i+1,AR(i+1)+' · '+n,+mo===i+1)).join('');
-  let ys='';for(let k=top;k>=bot;k--)ys+=opt(k,AR(k)+(cal==='h'?' هـ':' م'),+y===k);
+  f.dobD.innerHTML=opt('','اليوم')+Array.from({length:cal==='h'?30:31},(_,i)=>opt(i+1,DN(i+1),+d===i+1)).join('');
+  f.dobM.innerHTML=opt('','الشهر')+months.map((n,i)=>opt(i+1,DN(i+1)+' · '+n,+mo===i+1)).join('');
+  let ys='';for(let k=top;k>=bot;k--)ys+=opt(k,DN(k)+(cal==='h'?' هـ':' م'),+y===k);
   f.dobY.innerHTML=opt('','السنة')+ys;
   $$('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cal===cal));
   dobHint();
@@ -233,11 +235,12 @@ function dobHint(){
   const x=dobDate(),h=$('#dobHint');
   if(x===undefined){h.innerHTML=cal==='h'?'اختر تاريخ ميلادك كما في الهوية الوطنية.':'اختر تاريخ ميلادك كما في الإقامة أو الهوية.';return}
   if(!x){h.innerHTML='هذا التاريخ غير صحيح، تأكد من اليوم والشهر.';return}
-  h.innerHTML=cal==='h'?'الموافق <b>'+x.toLocaleDateString('ar-SA-u-ca-gregory',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})+'</b>':'الموافق <b>'+hijriOf(iso(x))+'</b>';
+  h.innerHTML=cal==='h'?'الموافق <b>'+x.toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})+'</b>':'الموافق <b>'+hijriOf(iso(x))+'</b>';
 }
 function age(x){const n=new Date();let a=n.getFullYear()-x.getUTCFullYear();if(n<new Date(n.getFullYear(),x.getUTCMonth(),x.getUTCDate()))a--;return a}
-function dobText(){const x=dobDate();if(!x)return '';const d=+f.dobD.value,m=+f.dobM.value,y=+f.dobY.value;
-  return cal==='h'?`${d} ${HM[m-1]} ${y}هـ (الموافق ${iso(x)}م)`:`${iso(x)}م (الموافق ${hParts(x).day||''} ${HM[(hParts(x).month||1)-1]} ${hParts(x).year||''}هـ)`}
+function dobText(){const x=dobDate();if(!x)return '';const d=+f.dobD.value,m=+f.dobM.value,y=+f.dobY.value,p=hParts(x);
+  const hs=cal==='h'?`${HD(d)} ${HM[m-1]} ${HD(y)}هـ`:`${HD(p.day)} ${HM[p.month-1]} ${HD(p.year)}هـ`;
+  return cal==='h'?`${hs} (الموافق ${iso(x)}م)`:`${iso(x)}م (الموافق ${hs})`}
 function setCal(c,user){if(c===cal)return;
   const x=dobDate();cal=c;if(user)calTouched=true;fillDob(false);
   if(x){if(c==='h'&&fmtH){const p=hParts(x);f.dobD.value=p.day;f.dobM.value=p.month;f.dobY.value=p.year}else{f.dobD.value=x.getUTCDate();f.dobM.value=x.getUTCMonth()+1;f.dobY.value=x.getUTCFullYear()}}
