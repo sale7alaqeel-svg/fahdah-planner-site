@@ -63,11 +63,11 @@
     <section class="card rv" data-step="1">
       <h2><span class="n">٢</span>بيانات العميل</h2>
       <div class="grid">
-        <label class="f full" data-f="name"><span class="lab">الاسم الكامل (كما في الهوية) <i>*</i></span><input type="text" name="name" autocomplete="name" enterkeyhint="next" required></label>
-        <label class="f" data-f="nid"><span class="lab">رقم الهوية أو الإقامة <i>*</i></span><input type="text" name="nid" dir="ltr" inputmode="numeric" pattern="[0-9]*" maxlength="10" autocomplete="off" enterkeyhint="next" placeholder="1XXXXXXXXX" required></label>
+        <label class="f full" data-f="name"><span class="lab">الاسم كاملًا كما في الهوية الوطنية <i>*</i></span><input type="text" name="name" autocomplete="name" enterkeyhint="next" required></label>
+        <label class="f" data-f="nid"><span class="lab">رقم الهوية الوطنية <i>*</i></span><input type="text" name="nid" dir="ltr" inputmode="numeric" pattern="[0-9]*" maxlength="10" autocomplete="off" enterkeyhint="next" placeholder="1XXXXXXXXX" required></label>
         <label class="f" data-f="phone"><span class="lab">رقم الجوال <i>*</i></span><input type="tel" name="phone" dir="ltr" inputmode="tel" autocomplete="tel-national" enterkeyhint="next" maxlength="14" placeholder="05X XXX XXXX" required></label>
-        <label class="f" data-f="phone2"><span class="lab">رقم جوال احتياطي <i>*</i></span><input type="tel" name="phone2" dir="ltr" inputmode="tel" autocomplete="off" enterkeyhint="next" maxlength="14" placeholder="05X XXX XXXX" required><span class="hint">لمن توكّله بالتواصل معنا بدلًا عنك عند الحاجة (البند ٧).</span></label>
-        <label class="f" data-f="phone2Name"><span class="lab">اسم صاحب الرقم الاحتياطي</span><input type="text" name="phone2Name" autocomplete="off" enterkeyhint="next" placeholder="اختياري"></label>
+        <label class="f" data-f="phone2"><span class="lab">رقم جوال احتياطي <i>*</i></span><input type="tel" name="phone2" dir="ltr" inputmode="tel" autocomplete="off" enterkeyhint="next" maxlength="14" placeholder="05X XXX XXXX" required><span class="hint">بنتواصل معه كبديل عنّك في حال انشغلت أو حصل ظرف لك<svg class="hrt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg></span></label>
+        <label class="f" data-f="email"><span class="lab">البريد الإلكتروني <i>*</i></span><input type="email" name="email" dir="ltr" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="name@example.com" required><span class="hint">هذا الّلي بيجيك عليه العقد موقّع<svg class="hrt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg></span></label>
         <div class="f full" data-f="dob" role="group" aria-labelledby="dobL">
           <span class="lab" id="dobL">تاريخ الميلاد <i>*</i></span>
           <div class="dob">
@@ -76,7 +76,6 @@
             <span class="hint" id="dobHint"></span>
           </div>
         </div>
-        <label class="f full" data-f="email"><span class="lab">البريد الإلكتروني <i>*</i></span><input type="email" name="email" dir="ltr" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="name@example.com" required><span class="hint">تصلك عليه نسخة العقد الموقّع.</span></label>
       </div>
     </section>
 
@@ -257,7 +256,7 @@ f.nid.addEventListener('input',()=>{const v=digits(f.nid.value).replace(/\D/g,''
 f.email.addEventListener('blur',()=>{f.email.value=f.email.value.trim()});
 f.addEventListener('input',e=>{const w=e.target.closest('[data-f]');if(w)ok(w.dataset.f);save()});
 f.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox'){e.preventDefault();
-  const list=[f.name,f.nid,f.phone,f.phone2,f.phone2Name,f.dobD,f.email],i=list.indexOf(e.target);if(i>-1&&list[i+1])list[i+1].focus();else e.target.blur()}});
+  const list=[f.name,f.nid,f.phone,f.phone2,f.email,f.dobD],i=list.indexOf(e.target);if(i>-1&&list[i+1])list[i+1].focus();else e.target.blur()}});
 
 /* ---------- التوقيع ---------- */
 let strokes=[],srcW=1;
@@ -340,12 +339,12 @@ $('#frm').onclick=()=>removeFile();
 
 /* ---------- الحفظ المؤقت (لو خرج العميل لتطبيق البنك ورجع) ---------- */
 const DK=()=>'fp-contract-'+ID;
-function save(){if(!B)return;try{localStorage.setItem(DK(),JSON.stringify({t:Date.now(),name:f.name.value,nid:f.nid.value,phone:f.phone.value,phone2:f.phone2.value,phone2Name:f.phone2Name.value,email:f.email.value,cal,calTouched,
+function save(){if(!B)return;try{localStorage.setItem(DK(),JSON.stringify({t:Date.now(),name:f.name.value,nid:f.nid.value,phone:f.phone.value,phone2:f.phone2.value,email:f.email.value,cal,calTouched,
   d:f.dobD.value,m:f.dobM.value,y:f.dobY.value,strokes,srcW}))}catch(_){}}
 function clearDraft(){try{localStorage.removeItem(DK())}catch(_){}}
 function restore(){let o=null;try{o=JSON.parse(localStorage.getItem(DK())||'null')}catch(_){}
   if(!o||Date.now()-o.t>7*864e5)return;
-  ['name','nid','phone','phone2','phone2Name','email'].forEach(k=>{if(o[k])f[k].value=o[k]});
+  ['name','nid','phone','phone2','email'].forEach(k=>{if(o[k])f[k].value=o[k]});
   if(o.cal&&o.cal!==cal){cal=o.cal;fillDob(false)}calTouched=!!o.calTouched;f.dobD.value=o.d||'';f.dobM.value=o.m||'';f.dobY.value=o.y||'';dobHint();
   if(o.strokes&&o.strokes.length){strokes=o.strokes;if(coarse)preview();else{const k=pad.getBoundingClientRect().width/(o.srcW||1);strokes=strokes.map(st=>st.map(p=>[p[0]*k,p[1]*k,p[2]]));inline.resize(false);sig.classList.add('has')}sigState()}
   if(o.name||o.nid)$('#restored').textContent='أكملنا لك ما عبّأته سابقًا. أرفق الإيصال ثم وقّع.'}
@@ -356,8 +355,8 @@ function ok(k){const w=$(`[data-f="${k}"]`);if(!w)return;w.classList.remove('bad
 function bad(k,msg){const w=$(`[data-f="${k}"]`);w.classList.add('bad');let e=w.querySelector('.fe');if(!e){e=document.createElement('span');e.className='fe';e.setAttribute('role','alert');w.appendChild(e)}e.textContent=msg;return w}
 function check(){
   const v=n=>(f[n].value||'').trim(),errs=[];
-  if(v('name').split(/\s+/).filter(Boolean).length<3)errs.push(['name','اكتب اسمك الكامل كما في الهوية (ثلاثي على الأقل).']);
-  if(!/^[12]\d{9}$/.test(v('nid')))errs.push(['nid','رقم الهوية أو الإقامة ١٠ أرقام، ويبدأ بالرقم ١ أو ٢.']);
+  if(v('name').split(/\s+/).filter(Boolean).length<3)errs.push(['name','اكتب اسمك كاملًا كما في الهوية الوطنية (ثلاثي على الأقل).']);
+  if(!/^1\d{9}$/.test(v('nid')))errs.push(['nid','رقم الهوية الوطنية ١٠ أرقام، ويبدأ بالرقم ١.']);
   if(!/^05\d{8}$/.test(v('phone').replace(/\s/g,'')))errs.push(['phone','اكتب رقم جوال صحيح من ١٠ أرقام يبدأ بـ ٠٥.']);
   const p2=v('phone2').replace(/\s/g,'');
   if(!/^05\d{8}$/.test(p2))errs.push(['phone2','اكتب رقم جوال احتياطي صحيح من ١٠ أرقام يبدأ بـ ٠٥.']);else if(p2===v('phone').replace(/\s/g,''))errs.push(['phone2','الرقم الاحتياطي يجب أن يختلف عن رقم جوالك.']);
@@ -380,7 +379,7 @@ f.addEventListener('submit',async e=>{
   if(f.website.value)return;
   const v=n=>(f[n].value||'').trim(),btn=$('#send');btn.disabled=true;$('#busy').classList.add('on');
   try{
-    const client={name:v('name').replace(/\s+/g,' '),nid:v('nid'),dob:dobText(),phone:v('phone').replace(/\s/g,''),phone2:v('phone2').replace(/\s/g,''),phone2Name:v('phone2Name').replace(/\s+/g,' '),email:v('email').toLowerCase()};
+    const client={name:v('name').replace(/\s+/g,' '),nid:v('nid'),dob:dobText(),phone:v('phone').replace(/\s/g,''),phone2:v('phone2').replace(/\s/g,''),email:v('email').toLowerCase()};
     const d={action:'contract',termsVersion:TERMS_VERSION,booking:B,client,signedAtClient:new Date().toISOString(),ua:navigator.userAgent.slice(0,200),
       sig:sigPng(),receipt:await b64(FILE),receiptName:FILE.name,receiptType:FILE.type||'application/pdf'};
     d.fingerprint=await sha(JSON.stringify([TERMS_VERSION,B,client,d.sig]));

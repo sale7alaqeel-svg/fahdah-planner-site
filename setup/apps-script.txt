@@ -206,7 +206,7 @@ function contractHtml(b, c, sig, signedAt, fp) {
     '<div style="color:#8A6534">مؤسسة فهدة بلانر للحفلات والمناسبات · السجل التجاري 7055584366 · fahdahplanner.sa</div>' +
     '<div style="font-size:12px;color:#6B4A4F">رقم العقد: <b>' + esc(b.ref) + '</b> · نسخة البنود ' + TERMS.version + '</div></div>' +
     '<h3 style="color:#39000F;margin:0">بيانات العميل</h3><table ' + box + '>' +
-    row('الاسم الكامل', c.name) + row('رقم الهوية/الإقامة', nid) + row('تاريخ الميلاد', c.dob) + row('رقم الجوال', c.phone) + row('الرقم الاحتياطي', [c.phone2, c.phone2Name].filter(Boolean).join(' - ')) + row('البريد الإلكتروني', c.email) + '</table>' +
+    row('الاسم الكامل', c.name) + row('رقم الهوية الوطنية', nid) + row('تاريخ الميلاد', c.dob) + row('رقم الجوال', c.phone) + row('الرقم الاحتياطي', [c.phone2, c.phone2Name].filter(Boolean).join(' - ')) + row('البريد الإلكتروني', c.email) + '</table>' +
     '<h3 style="color:#39000F;margin:0">تفاصيل الحجز</h3><table ' + box + '>' +
     row('نوع المناسبة', b.type) + row('تاريخ المناسبة', b.date) + row('مدة التأجير', b.from && b.to ? 'من ' + b.from + ' إلى ' + b.to : '') +
     row('الموقع', [b.venue, b.city, b.area].filter(Boolean).join('، ')) + row('المقتنيات والخدمات', b.items) +
