@@ -138,7 +138,7 @@ function careers(d) {
   const rows = [
     ['الاسم الكامل', d.name], ['رقم الجوال', d.phone], ['البريد الإلكتروني', d.email],
     ['المدينة', d.city], ['الوظيفة', d.job], ['الجنسية', d.nationality], ['الجنس', d.gender],
-    ['سنوات الخبرة', d.experience], ['اللغات', d.languages], ['الذكاء الاصطناعي', d.ai]
+    ['سنوات الخبرة', d.experience], ['اللغات', d.languages]
   ];
   if (!d.name || !d.email || !d.cv) return out('missing');
   const bytes = Utilities.base64Decode(d.cv);

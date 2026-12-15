@@ -185,16 +185,6 @@ input[dir=ltr]{text-align:right}
           <label class="f reveal" id="langOtherW" style="margin-top:10px"><span class="lab">اللغة الأخرى <i>*</i></span><input type="text" name="langOther" id="langOther" placeholder="اكتب اللغة"></label>
         </fieldset>
 
-        <fieldset class="f full" style="border:0;margin:0;padding:0">
-          <legend class="lab" style="margin-bottom:8px">استخدامك للذكاء الاصطناعي <i>*</i></legend>
-          <div class="chips">
-            <label class="chip"><input type="radio" name="ai" value="لا أستخدمه" required><span>لا أستخدمه</span></label>
-            <label class="chip"><input type="radio" name="ai" value="أمارسه أحيانًا"><span>أمارسه أحيانًا</span></label>
-            <label class="chip"><input type="radio" name="ai" value="أمارسه كثيرًا"><span>أمارسه كثيرًا</span></label>
-            <label class="chip"><input type="radio" name="ai" value="متقدم فيه ولدي ملف أعمال"><span>متقدم فيه ولدي ملف أعمال</span></label>
-          </div>
-        </fieldset>
-
         <div class="f full">
           <span class="lab">السيرة الذاتية (PDF حتى 5 ميجابايت) <i>*</i></span>
           <label class="drop" id="drop"><svg><use href="#i-clip"/></svg><span id="dropT">أرفق سيرتك الذاتية هنا، ولا تنسَ تخلّي كل ملفاتك في ملف PDF واحد</span><input type="file" name="cv" id="cv" accept="application/pdf,.pdf" required></label>
@@ -254,7 +244,6 @@ function check(){
   if(!f.exp.value)return 'اختر سنوات الخبرة.';
   if(!f.querySelector('input[name=langs]:checked'))return 'اختر لغة واحدة على الأقل.';
   if($('#langOtherC').checked&&!v('langOther'))return 'اكتب اللغة الأخرى.';
-  if(!f.ai.value)return 'اختر مستوى استخدامك للذكاء الاصطناعي.';
   const x=cv.files[0];
   if(!x)return 'أرفق سيرتك الذاتية.';
   if(x.type!=='application/pdf'&&!/\.pdf$/i.test(x.name))return 'السيرة الذاتية يجب أن تكون بصيغة PDF.';
@@ -268,7 +257,7 @@ function data(){
   return {name:v('name'),phone:v('phone'),email:v('email'),city:v('city'),
     job:f.job.value==='تقديم عام'?'تقديم عام: '+v('jobOther'):f.job.value,
     nationality:f.saudi.value==='نعم'?'سعودي':v('nationality'),gender:f.gender.value,
-    experience:f.exp.value,languages:langs.join('، '),ai:f.ai.value};
+    experience:f.exp.value,languages:langs.join('، ')};
 }
 const b64=file=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(file)});
 
@@ -278,7 +267,7 @@ f.addEventListener('submit',async e=>{
   if(f.website.value)return;
   const d=data(),btn=$('#send');
   if(!ENDPOINT){
-    const body=`الاسم: ${d.name}\nالجوال: ${d.phone}\nالبريد: ${d.email}\nالمدينة: ${d.city}\nالوظيفة: ${d.job}\nالجنسية: ${d.nationality}\nالجنس: ${d.gender}\nسنوات الخبرة: ${d.experience}\nاللغات: ${d.languages}\nالذكاء الاصطناعي: ${d.ai}\n\n(أرفقت سيرتي الذاتية مع هذه الرسالة)`;
+    const body=`الاسم: ${d.name}\nالجوال: ${d.phone}\nالبريد: ${d.email}\nالمدينة: ${d.city}\nالوظيفة: ${d.job}\nالجنسية: ${d.nationality}\nالجنس: ${d.gender}\nسنوات الخبرة: ${d.experience}\nاللغات: ${d.languages}\n\n(أرفقت سيرتي الذاتية مع هذه الرسالة)`;
     location.href=`mailto:${TO}?subject=${encodeURIComponent('طلب توظيف: '+d.job+' - '+d.name)}&body=${encodeURIComponent(body)}`;
     $('#status').textContent='فُتح بريدك برسالة جاهزة. أرفق ملف سيرتك الذاتية ثم اضغط إرسال.';
     return;
