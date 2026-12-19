@@ -77,6 +77,14 @@ watch();
 const g=$('#g');
 const newRef=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0'),r=crypto.getRandomValues(new Uint32Array(1))[0].toString(36).toUpperCase().slice(0,4).padStart(4,'0');return `FP-${String(d.getFullYear()).slice(2)}${p(d.getMonth()+1)}${p(d.getDate())}-${r}`};
 g.ref.value=newRef();
+// تعبئة تلقائية من عرض سعر في منصة التسعير (تُمرَّر داخل الجهاز عبر sessionStorage لا عبر الرابط)
+(()=>{let p=null;try{p=JSON.parse(sessionStorage.getItem('fp-contract-prefill')||'null');sessionStorage.removeItem('fp-contract-prefill')}catch(_){}
+  if(!p||typeof p!=='object')return;
+  const setSel=(n,v)=>{if(!v)return;const el=g[n];if([...el.options].some(o=>o.value===v||o.text===v))el.value=v};
+  setSel('type',p.type);setSel('city',p.city);setSel('venue',p.venue);
+  ['date','from','to','area','items','total','paid','deposit','notes'].forEach(n=>{if(p[n]!==undefined&&p[n]!==null&&p[n]!=='')g[n].value=p[n]});
+  const h=document.createElement('p');h.className='hint';h.style.cssText='margin:0 0 14px;color:var(--gold)';h.textContent='عُبّئت التفاصيل من عرض السعر. راجعها واكتب اسم العميل في الرابط.';g.prepend(h);
+})();
 const KEY='fp-admin-key';
 try{g.key.value=localStorage.getItem(KEY)||''}catch(_){}
 const slugOf=t=>t.toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,20);
