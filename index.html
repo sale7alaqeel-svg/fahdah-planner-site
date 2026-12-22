@@ -257,7 +257,27 @@ html:not(.anim) .stepsw .ln{transform:none}
   background:radial-gradient(70% 55% at 50% 28%,rgba(241,221,196,.22),transparent 70%),linear-gradient(170deg,#5A0A1E,#250009)}
 .ph .pic::before{content:"";position:absolute;inset:10px;border-radius:190px 190px 16px 16px;border:1px solid rgba(201,163,106,.35)}
 .ph .pic img{width:36%;opacity:.5;transition:transform 1.2s var(--ease)}
+.ph .pic img.real{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1}
+.ph .pic.real::before{z-index:1;border-color:rgba(241,221,196,.45)}
+.ph button{all:unset;display:block;width:100%;box-sizing:border-box;cursor:zoom-in;border-radius:200px 200px 24px 24px}
+.ph button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 @media(hover:hover){.ph:hover .pic img{transform:scale(1.06)}}
+.gtabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:26px 2px 0;margin-bottom:-14px}
+.gtabs::-webkit-scrollbar{display:none}
+.gtabs button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(201,163,106,.45);background:transparent;color:var(--ink);font:500 15px var(--sans);cursor:pointer;white-space:nowrap;transition:background .3s,color .3s}
+.gtabs button small{font-size:12px;color:var(--gold);margin-inline-start:6px}
+.gtabs button[aria-selected=true]{background:linear-gradient(135deg,#F1DDC4,#C9A36A);color:#39000F;border-color:transparent}
+.gtabs button[aria-selected=true] small{color:#5A0A1E}
+.lb{position:fixed;inset:0;z-index:200;background:#14000A;display:none;grid-template-rows:auto 1fr auto;touch-action:pan-y}
+.lb.on{display:grid}
+.lb .bar{display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 16px 10px;color:var(--ink)}
+.lb .bar b{font:500 17px var(--serif)}.lb .bar span{font-size:13px;color:var(--mute);margin-inline-start:10px}
+.lb .stage{position:relative;display:grid;place-items:center;min-height:0;padding:0 8px}
+.lb .stage{overflow:hidden}
+.lb .stage img{position:absolute;inset:0;margin:auto;max-width:calc(100% - 16px);max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:12px;box-shadow:0 30px 80px -30px #000}
+.lb .x,.lb .nv{width:48px;height:48px;border-radius:50%;border:1px solid rgba(201,163,106,.55);background:rgba(57,0,15,.6);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.lb .x svg,.lb .nv svg{width:20px;height:20px}
+.lb .nvs{display:flex;justify-content:center;gap:16px;padding:12px 0 calc(16px + env(safe-area-inset-bottom))}
 .ph .soon{position:absolute;bottom:20px;inset-inline:0;text-align:center;font-size:13px;color:#D8BBA6}
 .ph figcaption{margin-top:14px;font:500 19px var(--serif)}
 .prog{height:1px;background:var(--line);margin-top:6px;position:relative;overflow:hidden}
@@ -414,13 +434,14 @@ html:not(.anim) .stepsw .ln{transform:none}
       <div>
         <div class="orn rv"><i></i></div>
         <h2 class="rv">معرض أعمالنا</h2>
-        <p class="note rv">صور حفل الإطلاق قريبًا. الإطارات الحالية مؤقتة وستُستبدل بالصور الحقيقية.</p>
+        <p class="note rv">من حفل إطلاق فهدة بلانر. اختاري القسم، واضغطي أي صورة لعرضها كاملة.</p>
       </div>
       <div class="ctrl rv">
         <button type="button" id="prev" aria-label="الصورة السابقة"><svg style="transform:scaleX(-1)"><use href="#i-ar"/></svg></button>
         <button type="button" id="next" aria-label="الصورة التالية"><svg><use href="#i-ar"/></svg></button>
       </div>
     </div>
+    <div class="gtabs rv" id="gtabs" role="tablist" aria-label="أقسام المعرض"></div>
     <div class="gal" id="gal" tabindex="0" aria-label="معرض الصور، استخدمي الأسهم للتنقل" data-lenis-prevent-horizontal></div>
     <div class="prog" aria-hidden="true"><i id="prog"></i></div>
   </div>
@@ -465,9 +486,27 @@ const hero=$('#home');
 /* content */
 $('#occ').innerHTML=[['o-grad','حفلات التخرّج'],['o-eid','الأعياد'],['o-baby','استقبال المواليد'],['o-ring','حفلة شبكة (ملكة)'],['o-wed','زواجات مختصرة'],['o-party','حفلات عامة']]
   .map(([i,t])=>`<li class="rv"><svg><use href="#${i}"/></svg>${t}</li>`).join('');
-const gal=['طاولة الضيافة','ركن القهوة','تنسيق الورد','ستاند الترحيب','صواني الحلا والشوكلت','استقبال المولود'];
-const g=$('#gal');
-g.innerHTML=gal.map(t=>`<figure class="ph rv"><div class="pic"><img src="assets/emblem.webp" alt="" loading="lazy" width="520" height="653"><span class="soon">الصورة قريبًا</span></div><figcaption>${t}</figcaption></figure>`).join('');
+const GAL=[["reception","الاستقبال",[[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[900,838,2268,2111]]],["service-tables","طاولات الخدمة",[[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400]]],["center-table","طاولة المنتصف",[[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400]]],["dessert-table","طاولة الحلا",[[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400]]],["hostesses","المضيفات",[[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400]]],["stands","الستاندات",[[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400],[506,900,1350,2400]]]];
+const g=$('#gal'),gt=$('#gtabs'),pad=n=>String(n).padStart(2,'0');let gi=0;
+gt.innerHTML=GAL.map(([k,n,a],i)=>`<button type="button" role="tab" aria-selected="${i===0}" data-gi="${i}">${n}<small>${a.length}</small></button>`).join('');
+function showGal(i){gi=i;const [k,n,a]=GAL[i];
+  gt.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+  g.innerHTML=a.map(([w,h],j)=>`<figure class="ph"><button type="button" data-lb="${j}" aria-label="${n}، صورة ${j+1} من ${a.length}"><div class="pic real"><img class="real" src="assets/gallery/${k}/${pad(j+1)}-t.webp" alt="${n} من تنسيق فهدة بلانر" loading="${j<4?'eager':'lazy'}" decoding="async" width="${w}" height="${h}"></div></button></figure>`).join('');
+  g.scrollTo({left:0});if(typeof onGal==='function')onGal();}
+gt.addEventListener('click',e=>{const b=e.target.closest('[data-gi]');if(b)showGal(+b.dataset.gi)});
+/* lightbox */
+const lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','عرض الصورة');
+lb.innerHTML='<div class="bar"><div><b id="lbT"></b><span id="lbN"></span></div><button type="button" class="x" id="lbX" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></button></div><div class="stage"><img id="lbI" alt=""></div><div class="nvs"><button type="button" class="nv" id="lbP" aria-label="السابقة"><svg style="transform:scaleX(-1)"><use href="#i-ar"/></svg></button><button type="button" class="nv" id="lbNx" aria-label="التالية"><svg><use href="#i-ar"/></svg></button></div>';
+document.body.appendChild(lb);let li=0,lastF=null;
+const lbShow=j=>{const [k,n,a]=GAL[gi];li=(j+a.length)%a.length;const im=$('#lbI');im.src=`assets/gallery/${k}/${pad(li+1)}.webp`;im.alt=`${n}، صورة ${li+1}`;$('#lbT').textContent=n;$('#lbN').textContent=`${li+1} من ${a.length}`;
+  const nx=new Image();nx.src=`assets/gallery/${k}/${pad((li+1)%a.length+1)}.webp`};
+const lbOpen=j=>{lastF=document.activeElement;lbShow(j);lb.classList.add('on');document.documentElement.style.overflow='hidden';$('#lbX').focus()};
+const lbClose=()=>{lb.classList.remove('on');document.documentElement.style.overflow='';lastF&&lastF.focus&&lastF.focus({preventScroll:true})};
+g.addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(b)lbOpen(+b.dataset.lb)});
+$('#lbX').onclick=lbClose;$('#lbNx').onclick=()=>lbShow(li+1);$('#lbP').onclick=()=>lbShow(li-1);
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('stage'))lbClose()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lbClose();if(e.key==='ArrowLeft')lbShow(li+1);if(e.key==='ArrowRight')lbShow(li-1)});
+let sx=null;lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>45)lbShow(li+(dx<0?1:-1))},{passive:true});
 /* split the statement into words, never letters: Arabic letters join */
 const st=$('#stmt');st.innerHTML=st.textContent.trim().split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(' ');
 
@@ -477,7 +516,7 @@ $('#next').onclick=()=>step(-1);$('#prev').onclick=()=>step(1);
 g.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
 const prog=$('#prog');
 const onGal=()=>{const max=g.scrollWidth-g.clientWidth;const p=max>0?Math.abs(g.scrollLeft)/max:1;prog.style.transform=`scaleX(${.2+.8*p})`};
-g.addEventListener('scroll',onGal,{passive:true});onGal();
+g.addEventListener('scroll',onGal,{passive:true});showGal(0);
 
 /* header + floating button */
 const top=$('#top'),fab=$('#fab');let lastY=0;
