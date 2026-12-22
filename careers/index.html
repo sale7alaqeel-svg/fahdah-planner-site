@@ -187,7 +187,7 @@ input[dir=ltr]{text-align:right}
 
         <div class="f full">
           <span class="lab">السيرة الذاتية (PDF حتى 5 ميجابايت) <i>*</i></span>
-          <label class="drop" id="drop"><svg><use href="#i-clip"/></svg><span id="dropT">أرفق سيرتك الذاتية هنا، ولا تنسَ تخلّي كل ملفاتك في ملف PDF واحد</span><input type="file" name="cv" id="cv" accept="application/pdf,.pdf" required></label>
+          <label class="drop" id="drop"><svg><use href="#i-clip"/></svg><span id="dropT">أرفق سيرتك الذاتية هنا، ولا تنسَ جمع كل ملفاتك في ملف PDF واحد.</span><input type="file" name="cv" id="cv" accept="application/pdf,.pdf" required></label>
         </div>
 
         <label class="agree f full"><input type="checkbox" name="agree" id="agree" required><span>أوافق أنا المتقدِّم على معالجة بياناتي الشخصية والوظيفية لأغراض طلب الانضمام إلى فهدة بلانر، وأُقرّ بأن تقديم الطلب يُعدّ إبداءً أوليًّا للرغبة في الانضمام، ولا يترتب عليه التزام بالتوظيف أو وعد بالقبول، على أن يكون تقديمي حسب الفرص والشواغر الوظيفية المتاحة.</span></label>
@@ -228,7 +228,7 @@ $('#langOtherC').addEventListener('change',e=>show($('#langOtherW'),e.target.che
 const drop=$('#drop'),cv=$('#cv');
 ['dragenter','dragover'].forEach(t=>drop.addEventListener(t,()=>drop.classList.add('over')));
 ['dragleave','drop'].forEach(t=>drop.addEventListener(t,()=>drop.classList.remove('over')));
-cv.addEventListener('change',()=>{const x=cv.files[0];drop.classList.toggle('has',!!x);$('#dropT').textContent=x?x.name:'أرفق سيرتك الذاتية هنا، ولا تنسَ تخلّي كل ملفاتك في ملف PDF واحد'});
+cv.addEventListener('change',()=>{const x=cv.files[0];drop.classList.toggle('has',!!x);$('#dropT').textContent=x?x.name:'أرفق سيرتك الذاتية هنا، ولا تنسَ جمع كل ملفاتك في ملف PDF واحد.'});
 
 function check(){
   const v=n=>(f[n].value||'').trim();

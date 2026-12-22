@@ -66,8 +66,8 @@
         <label class="f full" data-f="name"><span class="lab">الاسم كاملًا كما في الهوية الوطنية <i>*</i></span><input type="text" name="name" autocomplete="name" enterkeyhint="next" required></label>
         <label class="f" data-f="nid"><span class="lab">رقم الهوية الوطنية <i>*</i></span><input type="text" name="nid" dir="ltr" inputmode="numeric" pattern="[0-9]*" maxlength="10" autocomplete="off" enterkeyhint="next" placeholder="1XXXXXXXXX" required></label>
         <label class="f" data-f="phone"><span class="lab">رقم الجوال <i>*</i></span><input type="tel" name="phone" dir="ltr" inputmode="tel" autocomplete="tel-national" enterkeyhint="next" maxlength="14" placeholder="05X XXX XXXX" required></label>
-        <label class="f" data-f="phone2"><span class="lab">رقم جوال احتياطي <i>*</i></span><input type="tel" name="phone2" dir="ltr" inputmode="tel" autocomplete="off" enterkeyhint="next" maxlength="14" placeholder="05X XXX XXXX" required><span class="hint">بنتواصل معه كبديل عنّك في حال انشغلت أو حصل ظرف لك<svg class="hrt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg></span></label>
-        <label class="f" data-f="email"><span class="lab">البريد الإلكتروني <i>*</i></span><input type="email" name="email" dir="ltr" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="name@example.com" required><span class="hint">هذا الّلي بيجيك عليه العقد موقّع<svg class="hrt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg></span></label>
+        <label class="f" data-f="phone2"><span class="lab">رقم جوال احتياطي <i>*</i></span><input type="tel" name="phone2" dir="ltr" inputmode="tel" autocomplete="off" enterkeyhint="next" maxlength="14" placeholder="05X XXX XXXX" required><span class="hint">نتواصل معه بديلًا عنك عند انشغالك أو حدوث ظرف طارئ<svg class="hrt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg></span></label>
+        <label class="f" data-f="email"><span class="lab">البريد الإلكتروني <i>*</i></span><input type="email" name="email" dir="ltr" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="name@example.com" required><span class="hint">تصلك عليه نسخة العقد موقّعة<svg class="hrt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg></span></label>
         <div class="f full" data-f="dob" role="group" aria-labelledby="dobL">
           <span class="lab" id="dobL">تاريخ الميلاد <i>*</i></span>
           <div class="dob">
@@ -123,11 +123,11 @@
     <img src="/assets/emblem.webp" alt="" width="84" height="105">
     <h2 class="ok-h"><span>أُتمّ العقد بنجاح</span><svg class="ok" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7.5 7.5L37.5 19"/></svg></h2>
     <p class="msg">نسعد في فهدة بلانر بأن نكون جزءًا من مناسبتك، ورفقاءَ الدرب في تفاصيلها الجميلة، ونسأل الله أن يجعلها مناسبةً عامرةً بالفرح والسرور.</p>
-    <p class="mail">سيصلك العقد موقّعًا على إيميلك خلال أقل من دقيقة.</p>
+    <p class="mail">سيصلك العقد موقّعًا على بريدك الإلكتروني خلال أقل من دقيقة.</p>
     <p class="refl">رقم العقد: <b id="doneRef"></b></p>
     <div class="share">
       <p>نسعد بمشاركة تجربتك في فهدة بلانر مع مَن تحب، ونفخر بأننا من توصياتك <svg class="hrt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg></p>
-      <div class="actions"><button type="button" class="btn" id="shareBtn"><svg><use href="#i-share"/></svg>شاركي فهدة بلانر</button><a class="btn ghost" href="https://wa.me/966531307477" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span class="nw">الواتساب، لأي شيء تحتاجه<svg class="hrt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg></span></a></div>
+      <div class="actions"><button type="button" class="btn" id="shareBtn"><svg><use href="#i-share"/></svg>شارك فهدة بلانر</button><a class="btn ghost" href="https://wa.me/966531307477" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span class="nw">الواتساب، لأي شيء تحتاجه<svg class="hrt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg></span></a></div>
       <div class="socs" id="socs" hidden></div>
       <span class="hint" id="shareSt" aria-live="polite"></span>
     </div>
@@ -140,7 +140,7 @@
   <div class="board" id="board"><canvas id="bigPad"></canvas><span class="base"></span><span class="ph">وقّع بإصبعك داخل المساحة</span></div>
   <footer><button type="button" class="btn ghost" id="bigClear">مسح</button><button type="button" class="btn" id="bigOk">اعتماد التوقيع</button></footer>
 </div>
-<div class="busy" id="busy" role="status" aria-live="polite"><div><img src="/assets/emblem.webp" alt=""><p>جارٍ توقيع العقد وإرساله</p><small>لا تغلق الصفحة، يستغرق ذلك ثوانٍ</small></div></div>
+<div class="busy" id="busy" role="status" aria-live="polite"><div><img src="/assets/emblem.webp" alt=""><p>جارٍ توقيع العقد وإرساله</p><small>لا تغلق الصفحة، يستغرق ذلك بضع ثوانٍ</small></div></div>
 <script>
 const ENDPOINT='https://script.google.com/macros/s/AKfycbyyWjzrjzuyqARPLOeGN5-42L3O702pqTRxmJU9Rg21RzlAd1blOKR1GtwfPZjpzeOm/exec';
 const TERMS_VERSION='2.0 (2026-12-15)';
@@ -378,7 +378,7 @@ f.addEventListener('submit',async e=>{
   const errs=check();$$('[data-f]').forEach(w=>ok(w.dataset.f));errs.forEach(([k,m])=>bad(k,m));
   if(errs.length){const w=$(`[data-f="${errs[0][0]}"]`);w.scrollIntoView({behavior:'smooth',block:'center'});
     const inp=w.querySelector('input:not([type=checkbox]):not([type=file]),select');if(inp&&!coarse)setTimeout(()=>inp.focus({preventScroll:true}),400);
-    $('#err').textContent=errs.length>1?`بقي ${AR(errs.length)} خانات تحتاج إكمال.`:'';return}
+    $('#err').textContent=errs.length>1?`بقي ${AR(errs.length)} خانات تحتاج إلى إكمال.`:'';return}
   if(f.website.value)return;
   const v=n=>(f[n].value||'').trim(),btn=$('#send');btn.disabled=true;$('#busy').classList.add('on');
   try{
@@ -401,7 +401,7 @@ $('#socs').innerHTML=SOCS.map(([n,h])=>h==='ig'?`<button type="button" id="igL" 
 const copyTxt=async()=>{try{await navigator.clipboard.writeText(SHARE_TXT);return true}catch(_){return false}};
 $('#copyL').onclick=async()=>{if(await copyTxt())$('#shareSt').textContent='نُسخت الرسالة مع الرابط، شاركها مع مَن تحب'};
 /* إنستقرام لا يوفّر رابط مشاركة من الويب: تُنسخ الرسالة ويُفتح التطبيق لتلصقها العميلة */
-$('#igL').onclick=()=>{copyTxt().then(ok=>{if(ok)$('#shareSt').textContent='نُسخت الرسالة، الصقيها في إنستقرام'});window.open('https://www.instagram.com/','_blank','noopener')};
+$('#igL').onclick=()=>{copyTxt().then(ok=>{if(ok)$('#shareSt').textContent='نُسخت الرسالة، الصقها في إنستقرام'});window.open('https://www.instagram.com/','_blank','noopener')};
 $('#shareBtn').onclick=async()=>{
   if(navigator.share&&coarse){try{await navigator.share({title:'فهدة بلانر',text:SHARE_TXT});$('#shareSt').textContent='شكرًا لمشاركتك'}catch(e){if(e&&e.name!=='AbortError')$('#socs').hidden=false}return}
   $('#socs').hidden=!$('#socs').hidden};

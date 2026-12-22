@@ -133,7 +133,7 @@ html.anim .rv{visibility:hidden}
 .copy{white-space:normal}
 .kicker{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:15px;margin:0 0 14px}
 .kicker::before{content:"";width:28px;height:1px;background:currentColor}
-.hero h1{font-size:clamp(38px,5.2vw,62px);line-height:1.22;color:#F7E8D9}
+.hero h1{white-space:nowrap;font-size:clamp(28px,min(8.4vw,5.2vw + 14px),62px);line-height:1.22;color:#F7E8D9}
 .hero h1 .gl{background:linear-gradient(100deg,#E9CFA9 20%,#FFF4E4 45%,#C9A36A 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .lead{font-size:18px;margin-top:18px;color:#D8BBA6}
 .place{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:15px;color:#D8BBA6}
@@ -366,7 +366,7 @@ html:not(.anim) .stepsw .ln{transform:none}
   <canvas id="dust" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="copy">
-      <h1 id="h1"><span class="w">فخامة</span> <span class="w">تليق</span><br><span class="w gl">بمناسبتك</span></h1>
+      <h1 id="h1"><span class="w">فخامة</span> <span class="w">تليق</span> <span class="w gl">بمناسبتك</span></h1>
       <p class="lead">لكل مناسبة حكاية تستحق أن تُروى بجمالها، ونحن نهتم بتفاصيلها من أول لمسة حتى اكتمال المشهد، ننسّق لك مناسبتك بعناية وشغف، ونمنح كل زاوية لمسة من الجمال، لتبقى لحظاتك ذكرى لا تُنسى.</p>
       <span class="place"><svg><use href="#i-pin"/></svg>بريدة، ونغطي محافظات القصيم</span>
       <ul class="links" id="links">
@@ -433,7 +433,6 @@ html:not(.anim) .stepsw .ln{transform:none}
       <div>
         <div class="orn rv"><i></i></div>
         <h2 class="rv">معرض أعمالنا</h2>
-        <p class="note rv">من حفل إطلاق فهدة بلانر. اختر القسم، واضغط أي صورة لعرضها كاملة.</p>
       </div>
       <div class="ctrl rv">
         <button type="button" id="prev" aria-label="الصورة السابقة"><svg style="transform:scaleX(-1)"><use href="#i-ar"/></svg></button>
