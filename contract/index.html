@@ -127,7 +127,7 @@
     <p class="refl">رقم العقد: <b id="doneRef"></b></p>
     <div class="share">
       <p>نسعد بمشاركة تجربتك في فهدة بلانر مع مَن تحب، ونفخر بأننا من توصياتك <svg class="hrt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg></p>
-      <div class="actions"><button type="button" class="btn" id="shareBtn"><svg><use href="#i-share"/></svg>شاركي فهدة بلانر</button><a class="btn ghost" href="https://wa.me/966531307477" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span class="nw">الواتساب، لأي شيء تحتاجينه<svg class="hrt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg></span></a></div>
+      <div class="actions"><button type="button" class="btn" id="shareBtn"><svg><use href="#i-share"/></svg>شاركي فهدة بلانر</button><a class="btn ghost" href="https://wa.me/966531307477" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span class="nw">الواتساب، لأي شيء تحتاجه<svg class="hrt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg></span></a></div>
       <div class="socs" id="socs" hidden></div>
       <span class="hint" id="shareSt" aria-live="polite"></span>
     </div>
@@ -399,7 +399,7 @@ const SHARE_URL='https://fahdahplanner.sa/',SHARE_TXT='اللي تبي أي شي
 const SOCS=[['WhatsApp','https://api.whatsapp.com/send?text='+T],['Snapchat','https://www.snapchat.com/share?link='+U],['Instagram','ig'],['Telegram','https://t.me/share/url?url='+U+'&text='+T],['X','https://x.com/intent/tweet?text='+T]];
 $('#socs').innerHTML=SOCS.map(([n,h])=>h==='ig'?`<button type="button" id="igL" lang="en">${n}</button>`:`<a href="${h}" target="_blank" rel="noopener" lang="en">${n}</a>`).join('')+'<button type="button" id="copyL" lang="en">Copy link</button>';
 const copyTxt=async()=>{try{await navigator.clipboard.writeText(SHARE_TXT);return true}catch(_){return false}};
-$('#copyL').onclick=async()=>{if(await copyTxt())$('#shareSt').textContent='نُسخت الرسالة مع الرابط، شاركيها مع مَن تحبين'};
+$('#copyL').onclick=async()=>{if(await copyTxt())$('#shareSt').textContent='نُسخت الرسالة مع الرابط، شاركها مع مَن تحب'};
 /* إنستقرام لا يوفّر رابط مشاركة من الويب: تُنسخ الرسالة ويُفتح التطبيق لتلصقها العميلة */
 $('#igL').onclick=()=>{copyTxt().then(ok=>{if(ok)$('#shareSt').textContent='نُسخت الرسالة، الصقيها في إنستقرام'});window.open('https://www.instagram.com/','_blank','noopener')};
 $('#shareBtn').onclick=async()=>{
