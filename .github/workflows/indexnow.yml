@@ -2,17 +2,18 @@
 # المفتاح عام بطبيعته: يثبت ملكية الموقع بوجود ملفه في الجذر، وليس سرًا.
 name: IndexNow
 on:
-  workflow_run:
-    workflows: ["pages build and deployment"]
-    types: [completed]
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   submit:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
+      - name: Wait for the Pages deployment
+        if: github.event_name == 'push'
+        run: sleep 150
       - name: Check live pages and submit them
         run: |
           set -euo pipefail
