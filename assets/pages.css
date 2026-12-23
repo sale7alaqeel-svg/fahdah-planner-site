@@ -47,6 +47,10 @@ figcaption{margin-top:8px;font-size:14px;line-height:1.6;color:var(--mute)}
 .qa dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,5vw,72px);margin:22px 0 0}
 .qa dt{font-weight:600;color:var(--cream)}
 .qa dd{margin:4px 0 0;color:var(--mute)}
+.qa.ab{margin-top:clamp(36px,5vw,64px)}
+.acc a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:6px;text-decoration-color:rgba(201,163,106,.6)}
+.inc .acc li{padding-block:0}
+.inc .acc li::before{top:19px}
 .sec{padding:clamp(32px,4vw,52px) 0 0}
 .sec .shots{margin-top:22px}
 .sh{display:flex;align-items:center;justify-content:space-between;gap:16px}

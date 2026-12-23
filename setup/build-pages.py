@@ -14,7 +14,9 @@ from PIL import Image
 SITE = "https://fahdahplanner.sa"
 TODAY = datetime.date.today().isoformat()
 WA = "https://wa.me/966531307477"
-CSS_VERSION = "2"
+CSS_VERSION = "3"
+# كل كتابات الاسم التي يبحث بها الناس. الرسمي بالتاء المربوطة، والبقية تعريف لمحركات البحث
+ALT_NAMES = ["فهده بلانر", "Fahdah Planner", "FAHDAH PLANNER", "فهدة بلانر للحفلات والمناسبات", "فهده بلانر للحفلات والمناسبات"]
 
 # slug, مجلد الصور, الاسم المختصر, العنوان, عنوان جوجل, الوصف, المقدمة, ما يشمله, ملاحظات, رقم صورة المشاركة وموضع قصها, وصف كل صورة
 SERVICES = [
@@ -217,7 +219,7 @@ def image_ld(s, n):
 
 def business():
     """تعريف مختصر، والتعريف الكامل في الصفحة الرئيسية بنفس @id."""
-    return {"@type": "LocalBusiness", "@id": SITE + "/#business", "name": "فهدة بلانر", "alternateName": "Fahdah Planner",
+    return {"@type": "LocalBusiness", "@id": SITE + "/#business", "name": "فهدة بلانر", "alternateName": ALT_NAMES,
             "url": SITE + "/", "image": SITE + "/assets/logo-square.png", "telephone": "+966531307477",
             "address": {"@type": "PostalAddress", "addressLocality": "بريدة", "addressRegion": "القصيم", "addressCountry": "SA"}}
 
@@ -228,6 +230,8 @@ def foot(current):
         links += '<a href="/occasions/">مناسباتك</a>'
     if current != "gallery":
         links += '<a href="/gallery/">معرض أعمالنا</a>'
+    if current != "about":
+        links += '<a href="/about/">عن فهدة بلانر</a>'
     return f"""</main>
 <footer class="foot">
   <nav class="more" aria-label="خدمات فهدة بلانر">{links}</nav>
@@ -350,12 +354,57 @@ def occasions_page():
 """ + foot("occasions"))
 
 
+ABOUT = [
+    ("هل فهده بلانر هي نفسها فهدة بلانر؟", "نعم. اسمنا الرسمي «فهدة بلانر» بالتاء المربوطة، ويكتبه البعض «فهده بلانر» بالهاء، وبالإنجليزية Fahdah Planner. كلها مؤسسة واحدة."),
+    ("أين تقع فهدة بلانر؟", "في مدينة بريدة بمنطقة القصيم، ونصل إلى عنيزة والرس والبكيرية وبقية محافظات القصيم."),
+    ("ما الذي تقدمه فهدة بلانر؟", "تنسيق مداخل الاستقبال، وطاولات الضيافة والخدمة، وطاولة المنتصف، وستاندات الأسماء، والمضيفات وباقات الضيافة."),
+    ("كيف أتواصل مع فهدة بلانر؟", "عبر واتساب على الرقم 0531307477، على مدار الساعة."),
+]
+ACCOUNTS = [("إنستقرام", "https://www.instagram.com/fahdah.planner"), ("تيك توك", "https://www.tiktok.com/@fahdah.planner"),
+            ("سناب شات", "https://www.snapchat.com/add/fahdah.planner"), ("إكس", "https://x.com/fahdah_planner")]
+
+
+def about_page():
+    url = f"{SITE}/about/"
+    title = "عن فهدة بلانر (فهده بلانر) | تنسيق مناسبات في بريدة"
+    desc = "فهدة بلانر، ويكتبها البعض فهده بلانر، مؤسسة لتنسيق الحفلات والمناسبات في بريدة والقصيم. تعرّف علينا وعلى حساباتنا الرسمية وطريقة الحجز."
+    trail = [("فهدة بلانر", "/"), ("عن فهدة بلانر", "/about/")]
+    by_slug = {s["slug"]: s for s in SERVICES}
+    graph = [
+        {"@type": "AboutPage", "@id": url, "url": url, "name": title, "description": desc, "inLanguage": "ar",
+         "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": SITE + "/#business"}, "mainEntity": {"@id": SITE + "/#business"},
+         "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": SITE + "/assets/share.jpg", "width": 1200, "height": 630}},
+        business(), crumbs_ld(trail)]
+    pics = [("hospitality-table", 7), ("reception", 7), ("hostesses", 6), ("name-stand", 11)]
+    shots = "\n".join(figure(by_slug[k], n, i == 0) for i, (k, n) in enumerate(pics))
+    qs = "".join(f"<div><dt>{e(q)}</dt><dd>{e(a)}</dd></div>" for q, a in ABOUT)
+    acc = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{e(n)}</a></li>' for n, u in ACCOUNTS)
+    write("about/index.html", head(title, desc, url, "/assets/share.jpg", "شعار فهدة بلانر FAHDAH PLANNER", graph) + crumbs(trail) + f"""
+<section class="intro">
+  <div>
+    <h1>عن فهدة بلانر</h1>
+    <p class="lead">فهدة بلانر مؤسسة لتنسيق الحفلات والمناسبات في بريدة والقصيم، نتولى تفاصيل مناسبتك من التخطيط والتنسيق إلى التجهيز والتنفيذ.</p>
+    <div class="acts"><a class="btn" href="{wa_link('السلام عليكم، أرغب بالاستفسار عن خدمات فهدة بلانر')}" target="_blank" rel="noopener">تواصل عبر واتساب</a><a class="btn ghost" href="/gallery/">شاهد أعمالنا</a></div>
+  </div>
+  <div class="inc">
+    <h2>حساباتنا الرسمية</h2>
+    <ul class="acc">{acc}</ul>
+    <p>الاسم النظامي: مؤسسة فهدة بلانر للحفلات والمناسبات، سجل تجاري <span dir="ltr">7055584366</span>.</p>
+  </div>
+</section>
+<section class="shots" aria-label="من أعمال فهدة بلانر">
+{shots}
+</section>
+<section class="qa ab"><h2>أسئلة عن فهدة بلانر</h2><dl>{qs}</dl></section>
+""" + foot("about"))
+
+
 def sitemap():
     def entry(path, images=()):
         pics = "".join(f"<image:image><image:loc>{SITE}{p}</image:loc></image:image>" for p in images)
         return f"  <url><loc>{SITE}{path}</loc><lastmod>{TODAY}</lastmod>{pics}</url>"
     rows = [entry("/", ["/assets/logo-square.png", "/assets/share.jpg"] + [f"/assets/share/{s['slug']}.jpg" for s in SERVICES]),
-            entry("/gallery/"), entry("/occasions/")]
+            entry("/about/"), entry("/gallery/"), entry("/occasions/")]
     rows += [entry(f"/{s['slug']}/", [img_path(s, n) for n in range(1, len(s["alts"]) + 1)]) for s in SERVICES]
     rows += [entry("/careers/"), entry("/services.pdf")]
     with open("sitemap.xml", "w", encoding="utf-8") as f:
@@ -370,5 +419,6 @@ if __name__ == "__main__":
         service_page(s)
     gallery_page()
     occasions_page()
+    about_page()
     sitemap()
-    print("تم بناء", len(SERVICES) + 2, "صفحات وخريطة الموقع")
+    print("تم بناء", len(SERVICES) + 3, "صفحات وخريطة الموقع")
