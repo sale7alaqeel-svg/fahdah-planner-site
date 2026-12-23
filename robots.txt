@@ -6,4 +6,17 @@ Disallow: /purchases/
 Disallow: /owners/
 Disallow: /pricing/
 
+# نسخ الشعار الشفافة تظهر على خلفية سوداء في صور البحث، فيُستخدم بدلها assets/logo-square.png بالعنابي
+User-agent: Googlebot-Image
+Allow: /
+Disallow: /contract/
+Disallow: /setup/
+Disallow: /purchases/
+Disallow: /owners/
+Disallow: /pricing/
+Disallow: /assets/emblem.webp
+Disallow: /assets/lockup.webp
+Disallow: /assets/logo-full.webp
+Disallow: /assets/wordmark.webp
+
 Sitemap: https://fahdahplanner.sa/sitemap.xml

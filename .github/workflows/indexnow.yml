@@ -1,0 +1,28 @@
+# يبلّغ بنق وياندكس وبقية محركات IndexNow بصفحات الموقع بعد كل نشر.
+# المفتاح عام بطبيعته: يثبت ملكية الموقع بوجود ملفه في الجذر، وليس سرًا.
+name: IndexNow
+on:
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  submit:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check live pages and submit them
+        run: |
+          set -euo pipefail
+          SITE=https://fahdahplanner.sa
+          KEY=e09d7b9f1cd33f4b5069e4123cf37e1c
+          curl -fsS --retry 3 "$SITE/$KEY.txt" | grep -qx "$KEY"
+          curl -fsS --retry 3 "$SITE/sitemap.xml" -o sitemap.xml
+          grep -oP '(?<=<url><loc>)[^<]+' sitemap.xml > urls.txt
+          while read -r u; do echo "$(curl -s -o /dev/null -w '%{http_code}' "$u") $u"; done < urls.txt
+          jq -Rn --arg k "$KEY" --arg s "$SITE" '{host:"fahdahplanner.sa",key:$k,keyLocation:($s+"/"+$k+".txt"),urlList:[inputs]}' urls.txt > body.json
+          code=$(curl -sS -o out.txt -w '%{http_code}' -H 'Content-Type: application/json; charset=utf-8' --data @body.json https://api.indexnow.org/indexnow)
+          echo "IndexNow: $code"; cat out.txt
+          case "$code" in 200|202) ;; *) exit 1;; esac
