@@ -361,7 +361,7 @@ ABOUT = [
     ("كيف أتواصل مع فهدة بلانر؟", "عبر واتساب على الرقم 0531307477، على مدار الساعة."),
 ]
 ACCOUNTS = [("إنستقرام", "https://www.instagram.com/fahdah.planner"), ("تيك توك", "https://www.tiktok.com/@fahdah.planner"),
-            ("سناب شات", "https://www.snapchat.com/add/fahdah.planner"), ("إكس", "https://x.com/fahdah_planner")]
+            ("سناب شات", "https://www.snapchat.com/add/fahdah.planner")]
 
 
 def about_page():
