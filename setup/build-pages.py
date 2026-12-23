@@ -14,7 +14,7 @@ from PIL import Image
 SITE = "https://fahdahplanner.sa"
 TODAY = datetime.date.today().isoformat()
 WA = "https://wa.me/966531307477"
-CSS_VERSION = "1"
+CSS_VERSION = "2"
 
 # slug, مجلد الصور, الاسم المختصر, العنوان, عنوان جوجل, الوصف, المقدمة, ما يشمله, ملاحظات, رقم صورة المشاركة وموضع قصها, وصف كل صورة
 SERVICES = [
@@ -100,6 +100,22 @@ SERVICES = [
               "ستاند الاسم الأبيض في مدخل المناسبة ليلًا"]),
 ]
 
+# العنوان، النص، والصور المعروضة (مجلد الخدمة، رقم الصورة)
+OCCASIONS = [
+    ("الزواجات المختصرة", "نجهّز الزواج المختصر من مدخل الاستقبال حتى طاولة الضيافة: ستاند يحمل اسم العروسين، وطاولات خدمة منسّقة بالورد، ومضيفات يستقبلن الضيوف بالقهوة والبخور.", [("hospitality-table", 7), ("hostesses", 3)]),
+    ("حفلات الشبكة والملكة", "تنسيق هادئ وأنيق يليق بليلة الملكة: كوشة بالورد الطبيعي، وطاولة ضيافة، وطاولة منتصف بالفازات والفواحات.", [("center-table", 1), ("service-tables", 9)]),
+    ("حفلات التخرج", "احتفال بالنجاح يبدأ من ستاند الاسم عند المدخل، وطاولة حلا وضيافة تكفي ضيوفك، بالهوية البيضاء أو الباستيل.", [("name-stand", 1), ("hospitality-table", 2)]),
+    ("استقبال المواليد", "نرتّب استقبال المولود بتفاصيل ناعمة: ستاند يحمل اسم المولود، وطاولات خدمة، وتقديم القهوة والحلا للضيوف.", [("hostesses", 7), ("name-stand", 7)]),
+    ("الأعياد", "نهيّئ مجلسك للعيد بطاولة ضيافة متكاملة وطاولات خدمة منسّقة، مع القهوة العربية والمباخر.", [("hospitality-table", 1), ("hostesses", 4)]),
+    ("الحفلات العامة والاجتماعات العائلية", "لكل مناسبة تنسيقها: اختر ما يناسبك من قائمة خدماتنا، ونرتّب لك الباقة كاملة أو القطع التي تحتاجها.", [("reception", 7), ("service-tables", 8)]),
+]
+QUESTIONS = [
+    ("كيف أحجز تنسيق مناسبتي؟", "أرسل لنا عبر واتساب تاريخ المناسبة ومكانها، ونرسل لك الخيارات المتاحة."),
+    ("ما المناطق التي تغطونها؟", "نحن في بريدة، ونغطي عنيزة والرس والبكيرية وبقية محافظات القصيم."),
+    ("هل يتوفر الورد الطبيعي؟", "نعم، يتوفر تنسيق الورد الطبيعي حسب الرغبة، ويُحدد سعره حسب نوع الورد والكمية."),
+    ("أين أجد الأسعار والبكجات؟", "في قائمة خدماتنا، وفيها أسعار القطع والبكجات وباقات الضيافة."),
+]
+
 e = html.escape
 
 
@@ -136,8 +152,8 @@ def figure(s, n, eager):
     w, h = size(img_path(s, n, True))
     alt = f"{s['alts'][n - 1]} من تنسيق فهدة بلانر"
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
-    return (f'<a class="shot" href="{img_path(s, n)}"><img src="{img_path(s, n, True)}" alt="{e(alt)}" '
-            f'width="{w}" height="{h}" {load} decoding="async"></a>')
+    return (f'<figure><a class="shot" href="{img_path(s, n)}"><img src="{img_path(s, n, True)}" alt="{e(alt)}" '
+            f'width="{w}" height="{h}" {load} decoding="async"></a><figcaption>{e(s["alts"][n - 1])}</figcaption></figure>')
 
 
 def head(title, desc, url, image, image_alt, graph):
@@ -208,6 +224,8 @@ def business():
 
 def foot(current):
     links = "".join(f'<a href="/{s["slug"]}/">{e(s["name"])}</a>' for s in SERVICES if s["slug"] != current)
+    if current != "occasions":
+        links += '<a href="/occasions/">مناسباتك</a>'
     if current != "gallery":
         links += '<a href="/gallery/">معرض أعمالنا</a>'
     return f"""</main>
@@ -296,12 +314,48 @@ def gallery_page():
 """ + "\n".join(parts) + "\n" + foot("gallery"))
 
 
+def occasions_page():
+    url = f"{SITE}/occasions/"
+    title = "تنسيق حفلات وزواجات ومناسبات في بريدة والقصيم | فهدة بلانر"
+    desc = "فهدة بلانر لتنسيق وتنظيم المناسبات في بريدة والقصيم: زواجات مختصرة، شبكة وملكة، حفلات تخرج، استقبال مواليد وأعياد. شاهد صور أعمالنا واحجز عبر واتساب."
+    trail = [("فهدة بلانر", "/"), ("مناسباتك", "/occasions/")]
+    by_slug = {s["slug"]: s for s in SERVICES}
+    share = "/assets/share/hospitality-table.jpg"
+    graph = [
+        {"@type": "WebPage", "@id": url, "url": url, "name": title, "description": desc, "inLanguage": "ar",
+         "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": SITE + "/#business"},
+         "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": SITE + share, "width": 1200, "height": 630}},
+        business(), crumbs_ld(trail)] + [image_ld(by_slug[k], n) for _, _, pics in OCCASIONS for k, n in pics]
+    parts = []
+    for i, (name, text, pics) in enumerate(OCCASIONS):
+        shots = "\n".join(figure(by_slug[k], n, i == 0 and j == 0) for j, (k, n) in enumerate(pics))
+        parts.append(f"""<section class="oc">
+  <div><h2>{e(name)}</h2><p class="lead">{e(text)}</p>
+  <a class="all" href="{wa_link(f'السلام عليكم، أرغب بالاستفسار عن تنسيق {name}')}" target="_blank" rel="noopener" aria-label="استفسر عن {e(name)} عبر واتساب">استفسر عبر واتساب</a></div>
+  <div class="shots two">
+{shots}
+  </div>
+</section>""")
+    qs = "".join(f"<div><dt>{e(q)}</dt><dd>{e(a)}</dd></div>" for q, a in QUESTIONS)
+    write("occasions/index.html", head(title, desc, url, share, "طاولة ضيافة من تنسيق فهدة بلانر", graph) + crumbs(trail) + """
+<section class="intro one">
+  <div>
+    <h1>تنسيق الحفلات والمناسبات في بريدة والقصيم</h1>
+    <p class="lead">من الزواجات المختصرة والملكة إلى التخرج واستقبال المواليد، ننسّق مناسبتك كاملة ونتولى التجهيز والتنفيذ.</p>
+    <div class="acts"><a class="btn" href="/gallery/">شاهد أعمالنا</a><a class="btn ghost" href="/services.pdf" target="_blank" rel="noopener">الأسعار وقائمة خدماتنا</a></div>
+  </div>
+</section>
+""" + "\n".join(parts) + f"""
+<section class="qa"><h2>أسئلة متكررة</h2><dl>{qs}</dl></section>
+""" + foot("occasions"))
+
+
 def sitemap():
     def entry(path, images=()):
         pics = "".join(f"<image:image><image:loc>{SITE}{p}</image:loc></image:image>" for p in images)
         return f"  <url><loc>{SITE}{path}</loc><lastmod>{TODAY}</lastmod>{pics}</url>"
     rows = [entry("/", ["/assets/logo-square.png", "/assets/share.jpg"] + [f"/assets/share/{s['slug']}.jpg" for s in SERVICES]),
-            entry("/gallery/")]
+            entry("/gallery/"), entry("/occasions/")]
     rows += [entry(f"/{s['slug']}/", [img_path(s, n) for n in range(1, len(s["alts"]) + 1)]) for s in SERVICES]
     rows += [entry("/careers/"), entry("/services.pdf")]
     with open("sitemap.xml", "w", encoding="utf-8") as f:
@@ -315,5 +369,6 @@ if __name__ == "__main__":
         assert len(files) == len(s["alts"]), f"{s['slug']}: {len(files)} صورة و{len(s['alts'])} وصفًا"
         service_page(s)
     gallery_page()
+    occasions_page()
     sitemap()
-    print("تم بناء", len(SERVICES) + 1, "صفحات وخريطة الموقع")
+    print("تم بناء", len(SERVICES) + 2, "صفحات وخريطة الموقع")
